@@ -67,6 +67,7 @@
 
   {% include "content_title.html" ignore missing %}
   {% if content.extra.repo_url or content.extra.home_url %}
+  {% set is_pt = content.language and content.language == "pt" %}
   <div class="br-project-banner">
     <div class="br-project-banner-info">
       {% if content.extra.language %}
@@ -78,12 +79,12 @@
     </div>
     <div class="br-project-banner-links">
       {% if content.extra.home_url %}
-      <a href="{{ content.extra.home_url }}" target="_blank" rel="noopener" class="br-btn br-btn-primary">Visit Project Home ↗</a>
+      <a href="{{ content.extra.home_url }}" target="_blank" rel="noopener" class="br-btn br-btn-primary">{% if is_pt %}Visitar Página do Projeto ↗{% else %}Visit Project Home ↗{% endif %}</a>
       {% endif %}
       {% if content.extra.repo_url %}
-      <a href="{{ content.extra.repo_url }}" target="_blank" rel="noopener" class="br-btn {% if content.extra.home_url %}br-btn-ghost{% else %}br-btn-primary{% endif %}">View on GitHub ↗</a>
+      <a href="{{ content.extra.repo_url }}" target="_blank" rel="noopener" class="br-btn {% if content.extra.home_url %}br-btn-ghost{% else %}br-btn-primary{% endif %}">{% if is_pt %}Ver no GitHub ↗{% else %}View on GitHub ↗{% endif %}</a>
       {% endif %}
-      <a href="{{ url_for(path='projects.html') }}" class="br-btn br-btn-ghost">← All Projects</a>
+      <a href="{{ url_for(path='projects.html') }}" class="br-btn br-btn-ghost">{% if is_pt %}← Todos os Projetos{% else %}← All Projects{% endif %}</a>
     </div>
   </div>
   {% endif %}

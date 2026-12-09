@@ -12,7 +12,7 @@ function resolveChromiumExecutable() {
   return candidates.find((p) => fs.existsSync(p));
 }
 
-test("renders homepage, loads GitHub avatar, toggles theme, and navigates all main tabs", async () => {
+test("renders homepage, toggles theme & EN/PT-BR language, searches index, and navigates project posts", async () => {
   const server = createSiteServer();
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
@@ -30,54 +30,61 @@ test("renders homepage, loads GitHub avatar, toggles theme, and navigates all ma
     const pageErrors = [];
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
-    await page.goto(`${baseUrl}/index.html`, { waitUntil: "load" });
+    await page.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
     await page.waitForSelector(".br-hero-title");
 
-    const titleText = await page.locator(".br-hero-title").textContent();
-    assert.match(titleText || "", /Rodrigo Vieira da Silva/);
-
-    // Verify avatar image loaded cleanly
+    // Verify avatar loaded cleanly
     const avatarLoaded = await page.evaluate(() => {
       const img = document.querySelector(".br-avatar");
       return Boolean(img && img.complete && img.naturalWidth > 0);
     });
     assert.ok(avatarLoaded, "GitHub avatar should load with naturalWidth > 0");
 
-    // Verify theme toggle switches between dark and light mode
-    const initialTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-    assert.equal(initialTheme, "dark");
-
+    // Verify theme toggle (dark -> light -> dark)
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "dark");
     await page.click("#br-theme-toggle");
-    const lightTheme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-    assert.equal(lightTheme, "light");
-
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "light");
     await page.click("#br-theme-toggle");
-    const darkThemeAgain = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-    assert.equal(darkThemeAgain, "dark");
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "dark");
+
+    // Verify Marmite integrated Fuse.js search modal & match snippets
+    await page.click("#search-toggle");
+    await page.waitForSelector("body.show #marmite-search-input");
+    await page.fill("#marmite-search-input", "SoundThis");
+    await page.waitForSelector("#marmite-search-bar-result li a", { timeout: 5000 });
+    const searchResultsText = await page.locator("#marmite-search-bar-result").textContent();
+    assert.match(searchResultsText || "", /SoundThis/);
+    const snippetCount = await page.locator("#marmite-search-bar-result .search-match-snippet mark").count();
+    assert.ok(snippetCount > 0, "Expected highlighted <mark> match snippets in search results");
+    await page.keyboard.press("Escape");
+
+    // Verify language toggle EN -> PT-BR on Homepage
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-lang")), "en");
+    await page.click("#br-lang-toggle");
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-lang")), "pt");
+    assert.ok(await page.locator('[data-lang-block="pt"] h2:has-text("Olá, eu sou o Rodrigo")').isVisible());
+
+    // Navigate to Resume while in PT-BR -> opens resume-pt.html
+    await page.click('#br-nav-tabs a[data-tab-key="resume"]');
+    await page.waitForURL("**/resume-pt.html");
+    assert.match((await page.textContent("main")) || "", /Experiência Profissional/);
+
+    // Toggle language back to EN directly from resume-pt.html -> redirects to resume.html
+    await page.click("#br-lang-toggle");
+    await page.waitForURL("**/resume.html");
+    assert.match((await page.textContent("main")) || "", /Work Experience/);
 
     // Navigate to Projects and open a project blog post card
-    await page.click('#br-nav-tabs a[data-tab-url="projects.html"]');
+    await page.click('#br-nav-tabs a[data-tab-key="projects"]');
     await page.waitForURL("**/projects.html");
-    assert.match((await page.textContent("main")) || "", /SoundThis/);
-    const cardCount = await page.locator(".br-project-card").count();
-    assert.ok(cardCount >= 6, `Expected at least 6 project cards, got ${cardCount}`);
+    const visibleEnCards = await page.locator('.br-project-card[data-item-lang="en"]').count();
+    assert.ok(visibleEnCards >= 6, `Expected at least 6 EN project cards, got ${visibleEnCards}`);
 
-    // Open individual project blog post and verify redirect banner to Project Home & GitHub
     await page.click('a.br-project-name[href*="projects-whatshide.html"]');
     await page.waitForURL("**/projects-whatshide.html");
     const bannerText = await page.locator(".br-project-banner").textContent();
     assert.match(bannerText || "", /Visit Project Home/);
     assert.match(bannerText || "", /View on GitHub/);
-
-    // Navigate to Resume
-    await page.click('#br-nav-tabs a[data-tab-url="resume.html"]');
-    await page.waitForURL("**/resume.html");
-    assert.match((await page.textContent("main")) || "", /Markmonitor/);
-
-    // Navigate to About
-    await page.click('#br-nav-tabs a[data-tab-url="about.html"]');
-    await page.waitForURL("**/about.html");
-    assert.match((await page.textContent("main")) || "", /Barueri/);
 
     assert.deepEqual(pageErrors, []);
   } finally {

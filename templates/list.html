@@ -23,11 +23,15 @@
         </div>
         <div class="br-hero-meta">
             <h1 class="br-hero-title">Rodrigo Vieira da Silva</h1>
-            <p class="br-hero-subtitle">{{ site.tagline }}</p>
-            <p class="br-hero-location">📍 {{ site.extra.location }} · 14+ years building scalable software</p>
+            <p class="br-hero-subtitle" data-lang-block="en">{{ site.tagline }}</p>
+            <p class="br-hero-subtitle" data-lang-block="pt">Engenheiro de Software · Full Stack · Cloud, Sistemas &amp; IA</p>
+            <p class="br-hero-location" data-lang-block="en">📍 {{ site.extra.location }} · 14+ years building scalable software</p>
+            <p class="br-hero-location" data-lang-block="pt">📍 Barueri, São Paulo, Brasil · 14+ anos construindo software escalável</p>
             <div class="br-hero-actions">
-                <a href="{{ url_for(path='resume.html') }}" class="br-btn br-btn-primary">View Resume</a>
-                <a href="{{ url_for(path='projects.html') }}" class="br-btn br-btn-ghost">Explore Projects</a>
+                <a href="{{ url_for(path='resume.html') }}" class="br-btn br-btn-primary" data-lang-block="en">View Resume</a>
+                <a href="{{ url_for(path='resume-pt.html') }}" class="br-btn br-btn-primary" data-lang-block="pt">Ver Currículo</a>
+                <a href="{{ url_for(path='projects.html') }}" class="br-btn br-btn-ghost" data-lang-block="en">Explore Projects</a>
+                <a href="{{ url_for(path='projects.html') }}" class="br-btn br-btn-ghost" data-lang-block="pt">Ver Projetos</a>
                 <a href="{{ site.extra.github }}" target="_blank" rel="noopener" class="br-btn br-btn-ghost">GitHub ↗</a>
             </div>
         </div>
@@ -35,23 +39,39 @@
 </div>
 
 <div class="br-content-body">
-    {% if hero is defined %}
-    <section class="br-intro-prose">
+    <section class="br-intro-prose" data-lang-block="en">
+        {% if hero is defined %}
         {{ hero }}
+        {% endif %}
     </section>
-    {% endif %}
+
+    <section class="br-intro-prose" data-lang-block="pt">
+        <h2>Olá, eu sou o Rodrigo</h2>
+        <p>Sou <strong>Engenheiro da Computação</strong> e <strong>Engenheiro de Software</strong> com mais de <strong>14 anos de experiência</strong> projetando, construindo e escalando soluções nos setores financeiro, jurídico, cloud e ferramentas de desenvolvimento.</p>
+        <p>Hoje atuo com equipes globais distribuídas na <strong>Markmonitor</strong>, desenvolvendo microsserviços resilientes, sistemas de certificados AWS e conformidade DNS, além de fluxos de engenharia assistidos por IA com <strong>MCP</strong> e <strong>AWS Bedrock</strong>. Fora do trabalho, construo ferramentas <em>local-first</em> em <strong>Rust</strong>, <strong>TypeScript</strong> e <strong>Python</strong>, exploro o ecossistema Linux (<strong>Omarchy</strong>) e crio problemas de algoritmos.</p>
+        <h3>Valores de Engenharia</h3>
+        <ul>
+            <li><strong>Clareza acima de complexidade</strong> — arquiteturas simples e legíveis duram mais.</li>
+            <li><strong>Medir antes de otimizar</strong> — performance e confiabilidade começam com observabilidade e fundamentos sólidos.</li>
+            <li><strong>Automatizar o repetitivo</strong> — CI/CD, IaC e boas ferramentas multiplicam o impacto do time.</li>
+            <li><strong>Curiosidade contínua</strong> — de compiladores e maratonas de programação a Cloud FinOps, Rust e IA aplicada.</li>
+        </ul>
+        <blockquote><em>"Simplicity is prerequisite for reliability."</em> — Edsger W. Dijkstra</blockquote>
+    </section>
 
     {% set project_streams = group(kind="stream") %}
     {% if project_streams.projects is defined and project_streams.projects | length > 0 %}
     <section class="br-section">
         <div class="br-section-head">
-            <h2>Featured Projects</h2>
-            <a href="{{ url_for(path='projects.html') }}" class="br-more-link">All projects ({{ project_streams.projects | length }}) →</a>
+            <h2 data-lang-block="en">Featured Projects</h2>
+            <h2 data-lang-block="pt">Projetos em Destaque</h2>
+            <a href="{{ url_for(path='projects.html') }}" class="br-more-link" data-lang-block="en">All projects →</a>
+            <a href="{{ url_for(path='projects.html') }}" class="br-more-link" data-lang-block="pt">Todos os projetos →</a>
         </div>
         <div class="br-project-grid">
             {% for project in project_streams.projects %}
             {% if project.extra.featured %}
-            <article class="br-project-card">
+            <article class="br-project-card" data-item-lang="{% if project.language == 'pt' %}pt{% else %}en{% endif %}">
                 <div class="br-project-top">
                     <a class="br-project-name" href="{{ url_for(path=project.slug ~ '.html') }}">{{ project.title }}</a>
                     {% if project.extra.language %}
@@ -60,10 +80,14 @@
                 </div>
                 <p>{{ project.description }}</p>
                 <div class="br-project-actions">
-                    <a class="br-card-link br-card-link-primary" href="{{ url_for(path=project.slug ~ '.html') }}">Read post →</a>
+                    <a class="br-card-link br-card-link-primary" href="{{ url_for(path=project.slug ~ '.html') }}">
+                        {% if project.language == "pt" %}Ler post →{% else %}Read post →{% endif %}
+                    </a>
                     <div class="br-project-ext-links">
                         {% if project.extra.home_url %}
-                        <a class="br-card-link" href="{{ project.extra.home_url }}" target="_blank" rel="noopener">Home ↗</a>
+                        <a class="br-card-link" href="{{ project.extra.home_url }}" target="_blank" rel="noopener">
+                            {% if project.language == "pt" %}Site ↗{% else %}Home ↗{% endif %}
+                        </a>
                         {% endif %}
                         {% if project.extra.repo_url %}
                         <a class="br-card-link" href="{{ project.extra.repo_url }}" target="_blank" rel="noopener">GitHub ↗</a>
@@ -80,12 +104,15 @@
     {% if content_list | length > 0 %}
     <section class="br-section">
         <div class="br-section-head">
-            <h2>Recent Writing</h2>
-            <a href="{{ url_for(path='archive.html') }}" class="br-more-link">Archive →</a>
+            <h2 data-lang-block="en">Recent Writing</h2>
+            <h2 data-lang-block="pt">Textos Recentes</h2>
+            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="en">Archive →</a>
+            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="pt">Arquivo →</a>
         </div>
         <div class="br-posts-list">
             {% for content in content_list %}
-            <article class="br-post-row">
+            {% if content.stream != "projects" %}
+            <article class="br-post-row" data-item-lang="{% if content.language == 'pt' %}pt{% else %}en{% endif %}">
                 <div class="br-post-meta">
                     {% if content.date %}
                     <time class="br-post-date">{{ content.date | default_date_format }}</time>
@@ -107,6 +134,7 @@
                     {% endif %}
                 </p>
             </article>
+            {% endif %}
             {% endfor %}
         </div>
     </section>
@@ -117,13 +145,15 @@
 
 <div class="br-content-body">
     <div class="br-section-head" style="margin-bottom: 0.5rem;">
-        <h1 class="br-list-heading" style="margin: 0;">Projects</h1>
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="en">Projects</h1>
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="pt">Projetos</h1>
     </div>
-    <p class="br-page-lead">Each project has its own dedicated write-up along with direct links to the project home and GitHub repository.</p>
+    <p class="br-page-lead" data-lang-block="en">Each project has its own dedicated write-up along with direct links to the project home and GitHub repository.</p>
+    <p class="br-page-lead" data-lang-block="pt">Cada projeto possui seu próprio post dedicado junto com links diretos para a página do projeto e o repositório no GitHub.</p>
 
     <div class="br-project-grid br-project-grid-page">
         {% for project in content_list %}
-        <article class="br-project-card">
+        <article class="br-project-card" data-item-lang="{% if project.language == 'pt' %}pt{% else %}en{% endif %}">
             <div class="br-project-top">
                 <a class="br-project-name" href="{{ url_for(path=project.slug ~ '.html') }}">{{ project.title }}</a>
                 {% if project.extra.language %}
@@ -139,10 +169,14 @@
             </div>
             {% endif %}
             <div class="br-project-actions">
-                <a class="br-card-link br-card-link-primary" href="{{ url_for(path=project.slug ~ '.html') }}">Read post →</a>
+                <a class="br-card-link br-card-link-primary" href="{{ url_for(path=project.slug ~ '.html') }}">
+                    {% if project.language == "pt" %}Ler post →{% else %}Read post →{% endif %}
+                </a>
                 <div class="br-project-ext-links">
                     {% if project.extra.home_url %}
-                    <a class="br-card-link" href="{{ project.extra.home_url }}" target="_blank" rel="noopener">Project Home ↗</a>
+                    <a class="br-card-link" href="{{ project.extra.home_url }}" target="_blank" rel="noopener">
+                        {% if project.language == "pt" %}Página ↗{% else %}Project Home ↗{% endif %}
+                    </a>
                     {% endif %}
                     {% if project.extra.repo_url %}
                     <a class="br-card-link" href="{{ project.extra.repo_url }}" target="_blank" rel="noopener">GitHub ↗</a>
@@ -183,6 +217,9 @@
             <div class="br-post-meta">
                 {% if content.date %}
                 <time class="br-post-date">{{ content.date | default_date_format }}</time>
+                {% endif %}
+                {% if content.language %}
+                <span class="br-pill">{{ content.language | upper }}</span>
                 {% endif %}
                 {% if content.tags %}
                 <div class="br-post-tags">

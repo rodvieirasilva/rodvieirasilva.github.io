@@ -1,4 +1,5 @@
 ---
+language: en
 title: About
 description: Background, interests, and contact information for Rodrigo Vieira da Silva.
 ---

@@ -643,12 +643,119 @@ article table {
   color: var(--br-accent);
 }
 
-/* Search Modal Override */
+/* Search Modal Override & Bilingual Visibility */
+html[data-lang="en"] [data-lang-block="pt"],
+html[data-lang="en"] [data-item-lang="pt"],
+html[data-lang="pt"] [data-lang-block="en"],
+html[data-lang="pt"] [data-item-lang="en"] {
+  display: none !important;
+}
+
+.br-lang-btn {
+  width: auto;
+  padding: 0 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.marmite-background-overlay {
+  background: rgba(4, 9, 24, 0.72) !important;
+  backdrop-filter: blur(4px);
+}
+
 .marmite-search-bar {
   background: var(--br-surface) !important;
   border: 1px solid var(--br-border-strong) !important;
   color: var(--br-text) !important;
-  border-radius: 14px !important;
+  border-radius: 16px !important;
+  box-shadow: var(--br-shadow) !important;
+  padding: 1.25rem !important;
+  max-width: 640px !important;
+  width: calc(100% - 2rem) !important;
+  z-index: 1001 !important;
+  top: 42% !important;
+}
+
+.show .marmite-search-bar {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.br-search-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.br-search-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--br-heading);
+}
+
+.marmite-close-button {
+  position: static !important;
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  background: var(--br-surface-elevated) !important;
+  border: 1px solid var(--br-border) !important;
+  color: var(--br-text) !important;
+  cursor: pointer;
+}
+
+#marmite-search-input {
+  width: 100%;
+  background: var(--br-surface-elevated);
+  border: 1px solid var(--br-border-strong);
+  color: var(--br-text);
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+#marmite-search-bar-result {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+#marmite-search-bar-result li {
+  list-style: none;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--br-border);
+  background: var(--br-surface-elevated);
+  margin-bottom: 0.5rem;
+}
+
+#marmite-search-bar-result li a {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--br-accent);
+  display: block;
+}
+
+.search-match-snippet {
+  margin: 0.3rem 0 0 !important;
+  font-size: 0.84rem;
+  color: var(--br-text-muted);
+  line-height: 1.45;
+}
+
+.search-match-snippet mark {
+  background: var(--br-pill-bg);
+  color: var(--br-accent-hover);
+  padding: 0.05rem 0.25rem;
+  border-radius: 4px;
 }
 
 /* Responsive */

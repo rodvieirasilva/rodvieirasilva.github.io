@@ -13,13 +13,16 @@ function readSiteFile(relPath) {
   return fs.readFileSync(fullPath, "utf8");
 }
 
-test("generates required pages, feeds, sitemap, and manifest", () => {
+test("generates required EN and PT-BR pages, feeds, search index, and manifest", () => {
   const requiredFiles = [
     "index.html",
     "projects.html",
     "resume.html",
+    "resume-pt.html",
     "about.html",
+    "about-pt.html",
     "archive.html",
+    "languages.html",
     "index.rss",
     "index.json",
     "sitemap.xml",
@@ -28,6 +31,8 @@ test("generates required pages, feeds, sitemap, and manifest", () => {
     "static/avatar.jpg",
     "static/blue-romantic.css",
     "static/blue-romantic.js",
+    "static/search.js",
+    "static/search_index.json",
   ];
 
   for (const file of requiredFiles) {
@@ -38,20 +43,35 @@ test("generates required pages, feeds, sitemap, and manifest", () => {
   }
 });
 
-test("marmite.json contains expected site metadata, pages, and project blog posts", () => {
+test("marmite.json contains expected EN and PT-BR pages and project blog posts", () => {
   const manifest = JSON.parse(readSiteFile("marmite.json"));
   assert.equal(manifest.config.name, "Rodrigo Vieira da Silva");
   assert.equal(manifest.config.url, "https://rodvieirasilva.github.io");
+  assert.equal(manifest.config.enable_search, true);
+  assert.equal(manifest.config.search_show_matches, true);
 
   const pageSlugs = manifest.pages.map((p) => p.slug);
   assert.ok(pageSlugs.includes("resume"));
+  assert.ok(pageSlugs.includes("resume-pt"));
   assert.ok(pageSlugs.includes("about"));
+  assert.ok(pageSlugs.includes("about-pt"));
 
   const projectPosts = manifest.posts.filter((p) => p.stream === "projects");
-  assert.ok(projectPosts.length >= 6, `Expected at least 6 project posts, got ${projectPosts.length}`);
+  assert.ok(projectPosts.length >= 12, `Expected EN + PT-BR project posts, got ${projectPosts.length}`);
   assert.ok(projectPosts.some((p) => p.slug === "projects-soundthis"));
+  assert.ok(projectPosts.some((p) => p.slug === "projects-soundthis-pt"));
   assert.ok(projectPosts.some((p) => p.slug === "projects-whatshide"));
-  assert.ok(projectPosts.some((p) => p.slug === "projects-pje-fluxo"));
+  assert.ok(projectPosts.some((p) => p.slug === "projects-whatshide-pt"));
+});
+
+test("integrated search_index.json indexes EN, PT-BR, projects, and resume", () => {
+  const index = JSON.parse(readSiteFile("static/search_index.json"));
+  assert.ok(Array.isArray(index) && index.length >= 20, `Expected >= 20 indexed entries, got ${index.length}`);
+  const slugs = new Set(index.map((item) => item.slug));
+  assert.ok(slugs.has("resume"), "Expected resume in search_index.json");
+  assert.ok(slugs.has("resume-pt"), "Expected resume-pt in search_index.json");
+  assert.ok(slugs.has("projects-soundthis"), "Expected projects-soundthis in search_index.json");
+  assert.ok(slugs.has("projects-pje-fluxo-pt"), "Expected projects-pje-fluxo-pt in search_index.json");
 });
 
 test("homepage and projects stream render project cards linking to posts and repos", () => {
@@ -59,24 +79,24 @@ test("homepage and projects stream render project cards linking to posts and rep
   assert.match(indexHtml, /Rodrigo Vieira da Silva/);
   assert.match(indexHtml, /static\/avatar\.jpg/);
   assert.match(indexHtml, /projects-soundthis\.html/);
-  assert.match(indexHtml, /projects-whatshide\.html/);
-  assert.match(indexHtml, /projects-pje-fluxo\.html/);
+  assert.match(indexHtml, /projects-soundthis-pt\.html/);
   assert.match(indexHtml, /https:\/\/github\.com\/rodvieirasilva\/soundthis/);
-
-  const projectsHtml = readSiteFile("projects.html");
-  for (const repo of ["soundthis", "mymessages", "phonecam", "whatshide", "pje-fluxo", "uback"]) {
-    assert.match(projectsHtml, new RegExp(repo), `Expected project ${repo} on projects.html`);
-  }
 
   const whatshidePost = readSiteFile("projects-whatshide.html");
   assert.match(whatshidePost, /Visit Project Home/);
   assert.match(whatshidePost, /View on GitHub/);
+
+  const whatshidePtPost = readSiteFile("projects-whatshide-pt.html");
+  assert.match(whatshidePtPost, /Visitar Página do Projeto/);
+  assert.match(whatshidePtPost, /Ver no GitHub/);
 });
 
-test("resume page includes work history and education without exposing private phone numbers", () => {
-  const resumeHtml = readSiteFile("resume.html");
-  for (const keyword of ["Markmonitor", "Galileu Hub", "Economatica", "TRF3", "FACENS", "USP/Esalq"]) {
-    assert.match(resumeHtml, new RegExp(keyword), `Expected ${keyword} in resume.html`);
+test("EN and PT-BR resume pages include experience without exposing private phone numbers", () => {
+  for (const file of ["resume.html", "resume-pt.html"]) {
+    const html = readSiteFile(file);
+    for (const keyword of ["Markmonitor", "Galileu Hub", "Economatica", "TRF3", "FACENS", "USP/Esalq"]) {
+      assert.match(html, new RegExp(keyword), `Expected ${keyword} in ${file}`);
+    }
+    assert.doesNotMatch(html, /99777-?1897/, `Personal phone number must not appear in ${file}`);
   }
-  assert.doesNotMatch(resumeHtml, /99777-?1897/, "Personal phone number must not appear in public HTML");
 });

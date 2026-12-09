@@ -3,8 +3,10 @@ tagline: "Software Engineer · Full Stack · Cloud, Systems & AI"
 url: "https://rodvieirasilva.github.io"
 https: true
 language: "en"
-pagination: 20
+pagination: 40
 enable_search: true
+search_show_matches: true
+search_match_count: 2
 enable_related_content: true
 toc: true
 json_feed: true
@@ -25,6 +27,12 @@ menu:
 streams:
   projects:
     display_name: "Projects"
+
+languages:
+  en:
+    display_name: "English"
+  pt:
+    display_name: "Português (BR)"
 
 authors:
   rodvieirasilva:

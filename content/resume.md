@@ -1,4 +1,5 @@
 ---
+language: en
 title: Resume
 description: Professional history, education, honors, and technical skills of Rodrigo Vieira da Silva.
 ---

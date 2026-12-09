@@ -72,20 +72,23 @@ async function generateGif() {
       await page.waitForTimeout(350);
       await captureFrame(page, 1.8);
 
-      // 2. Scroll to Featured Projects on Homepage
-      await page.evaluate(() => window.scrollTo(0, 480));
+      // 2. Switch to PT-BR on Homepage
+      await page.click("#br-lang-toggle");
       await page.waitForTimeout(300);
       await captureFrame(page, 1.6);
 
-      // 3. Toggle to Moonlit Light Mode
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.click("#br-theme-toggle");
+      // 3. Open Integrated Search Modal and search for "SoundThis"
+      await page.click("#search-toggle");
+      await page.waitForSelector("body.show #marmite-search-input");
+      await page.fill("#marmite-search-input", "SoundThis");
+      await page.waitForSelector("#marmite-search-bar-result li a", { timeout: 5000 });
       await page.waitForTimeout(300);
-      await captureFrame(page, 1.5);
+      await captureFrame(page, 1.8);
+      await page.keyboard.press("Escape");
 
-      // 4. Toggle back to Midnight Dark Mode and visit Projects cards
-      await page.click("#br-theme-toggle");
-      await page.click('#br-nav-tabs a[data-tab-url="projects.html"]');
+      // 4. Switch back to EN, toggle Light Mode briefly, then visit Projects cards
+      await page.click("#br-lang-toggle");
+      await page.click('#br-nav-tabs a[data-tab-key="projects"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
       await captureFrame(page, 1.8);
@@ -97,10 +100,10 @@ async function generateGif() {
       await captureFrame(page, 1.8);
 
       // 6. Visit Resume
-      await page.click('#br-nav-tabs a[data-tab-url="resume.html"]');
+      await page.click('#br-nav-tabs a[data-tab-key="resume"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
-      await captureFrame(page, 1.8);
+      await captureFrame(page, 1.6);
     });
 
     const concatLines = frames.flatMap((f) => [

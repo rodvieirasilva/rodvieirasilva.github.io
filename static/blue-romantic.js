@@ -1,6 +1,29 @@
 (function () {
   "use strict";
 
+  var UI_STRINGS = {
+    en: {
+      home: "Home",
+      projects: "Projects",
+      resume: "Resume",
+      about: "About",
+      writing: "Writing",
+      search_title: "Search",
+      search_placeholder: "Search posts, projects, resume...",
+      lang_badge: "🇺🇸 EN",
+    },
+    pt: {
+      home: "Início",
+      projects: "Projetos",
+      resume: "Currículo",
+      about: "Sobre",
+      writing: "Textos",
+      search_title: "Buscar",
+      search_placeholder: "Buscar posts, projetos, currículo...",
+      lang_badge: "🇧🇷 PT-BR",
+    },
+  };
+
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("br-theme", theme);
@@ -11,15 +34,75 @@
     }
   }
 
+  function applyLanguage(lang) {
+    var normalized = lang === "pt" ? "pt" : "en";
+    var strings = UI_STRINGS[normalized];
+
+    document.documentElement.setAttribute("data-lang", normalized);
+    document.documentElement.setAttribute("lang", normalized === "pt" ? "pt-BR" : "en");
+    localStorage.setItem("br-lang", normalized);
+
+    var langLabel = document.querySelector(".br-lang-label");
+    if (langLabel) {
+      langLabel.textContent = strings.lang_badge;
+    }
+
+    // Update nav tab labels and localized page URLs
+    var tabs = document.querySelectorAll("#br-nav-tabs .br-tab");
+    tabs.forEach(function (tab) {
+      var key = tab.getAttribute("data-tab-key");
+      if (key && strings[key]) {
+        tab.textContent = strings[key];
+      }
+      if (key === "resume") {
+        var resumeHref = normalized === "pt" ? "resume-pt.html" : "resume.html";
+        tab.setAttribute("href", "/" + resumeHref);
+      } else if (key === "about") {
+        var aboutHref = normalized === "pt" ? "about-pt.html" : "about.html";
+        tab.setAttribute("href", "/" + aboutHref);
+      }
+    });
+
+    var searchTitle = document.querySelector("[data-i18n='search_title']");
+    if (searchTitle) {
+      searchTitle.textContent = strings.search_title;
+    }
+    var searchInput = document.getElementById("marmite-search-input");
+    if (searchInput) {
+      searchInput.setAttribute("placeholder", strings.search_placeholder);
+    }
+  }
+
   function init() {
-    var current = localStorage.getItem("br-theme") || "dark";
-    applyTheme(current);
+    var currentTheme = localStorage.getItem("br-theme") || "dark";
+    applyTheme(currentTheme);
+
+    var pageLang = document.body.getAttribute("data-page-lang");
+    var currentLang = pageLang || localStorage.getItem("br-lang") || "en";
+    applyLanguage(currentLang);
 
     var themeBtn = document.getElementById("br-theme-toggle");
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
         var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(next);
+      });
+    }
+
+    var langBtn = document.getElementById("br-lang-toggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-lang") || "en";
+        var next = cur === "en" ? "pt" : "en";
+        var altUrl = document.body.getAttribute("data-alt-lang-url");
+        var altLang = document.body.getAttribute("data-alt-lang");
+
+        localStorage.setItem("br-lang", next);
+        if (altUrl && (!altLang || altLang === next)) {
+          window.location.href = altUrl;
+          return;
+        }
+        applyLanguage(next);
       });
     }
 
@@ -32,12 +115,19 @@
       });
     }
 
-    // Highlight active tab based on current pathname
+    // Highlight active tab based on current pathname (including -pt localized pages)
     var path = window.location.pathname.split("/").pop() || "index.html";
     var tabs = document.querySelectorAll("#br-nav-tabs .br-tab");
     tabs.forEach(function (tab) {
       var target = tab.getAttribute("data-tab-url");
-      if (target === path || (path === "" && target === "index.html")) {
+      var key = tab.getAttribute("data-tab-key");
+      var isMatch =
+        target === path ||
+        (path === "" && target === "index.html") ||
+        (key === "resume" && path === "resume-pt.html") ||
+        (key === "about" && path === "about-pt.html") ||
+        (key === "projects" && path.indexOf("projects-") === 0);
+      if (isMatch) {
         tab.classList.add("is-active");
       }
     });

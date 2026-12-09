@@ -1,0 +1,115 @@
+---
+title: Currículo
+slug: resume-pt
+language: pt
+translates: resume
+description: Experiência profissional, formação acadêmica, prêmios e habilidades técnicas de Rodrigo Vieira da Silva.
+---
+
+**Barueri, São Paulo, Brasil** · [GitHub](https://github.com/rodvieirasilva) · [LinkedIn](https://www.linkedin.com/in/rodrigo-v-6b35002a) · [rodvieirasilva@gmail.com](mailto:rodvieirasilva@gmail.com)
+
+---
+
+## Resumo
+
+Engenheiro de Software com mais de **14 anos de experiência** no desenvolvimento e implantação de soluções escaláveis nos setores financeiro, jurídico, cloud e tecnologia. Experiência sólida em infraestrutura em nuvem (**AWS**, **GCP**), pipelines de **CI/CD**, arquitetura de microsserviços, otimização de bancos de dados e ferramentas de desenvolvimento assistidas por IA. Proficiente em **Python**, **Java**, **Go**, **C#**, **TypeScript/JavaScript**, **Rust**, **Docker** e **Kubernetes**, com vivência em liderança técnica e entregas ágeis.
+
+---
+
+## Experiência Profissional
+
+### Markmonitor — Engenheiro de Software
+*Jan 2025 – Atual · Meridian, Idaho, Estados Unidos (Equipe Global Remota)*
+
+- Colaboração com equipes internacionais distribuídas (Brasil, Argentina, Estados Unidos e Colômbia) usando inglês como idioma principal em cerimônias Scrum e revisões de código.
+- Manutenção e depuração de microsserviços e sistemas legados em **Java (Spring Boot)**, **Python** e **HTMX/JavaScript** nos ambientes de desenvolvimento, homologação e produção.
+- Referência técnica em serviços críticos, liderando diagnósticos complexos e alinhamento com stakeholders externos (suporte DigiCert, MarkMonitor DPAs).
+- Desenvolvimento de sistemas de gerenciamento de certificados SSL/TLS na AWS, cobrindo todo o ciclo de vida (emissão, reemissão, limpeza) com regras de validação e integridade de dados.
+- Construção de motor de validação de conformidade de zonas e DNS (padrões RFC, registros PTR/TTL e certificados) com ampla cobertura de testes unitários e de integração.
+- Otimização de consultas SQL e definição de restrições de integridade em banco de dados (índices únicos, tratamento de nulos).
+- Conteinerização de microsserviços com **Docker** e orquestração multiambiente em **Kubernetes**.
+- Arquitetura de servidores **MCP (Model Context Protocol)** e ferramentas/skills de IA com Claude integradas ao **AWS Bedrock** para acelerar code reviews, documentação, análise arquitetural e testes automatizados.
+
+### Galileu Hub — Engenheiro de Software
+*Jan 2024 – Jan 2025 · São Paulo, Brasil*
+
+- Provisionamento de infraestrutura em nuvem (**Amazon AWS**) para API de dados financeiros usando Infrastructure as Code (**Terraform**, shell scripts, Bitbucket Pipelines).
+- Desenvolvimento de microsserviços serverless em **Python** e **AWS Lambda**, expostos via APIs RESTful com padrões cloud-native e orientados a eventos.
+- Arquitetura de segurança em nuvem: firewalls, VPNs, criptografia em trânsito e em repouso, VPC segura, políticas IAM de menor privilégio, gestão de segredos e isolamento de ambientes.
+
+### Economatica Brasil — Engenheiro de Software
+*Jan 2021 – Jan 2024 · São Paulo, Brasil*
+
+- Liderança de uma equipe de 8 desenvolvedores na construção de um terminal de ativos financeiros em tempo real, conduzindo cerimônias ágeis e alinhamento com produto e stakeholders.
+- Identificação e correção de vazamentos de memória e otimização de performance em aplicação **React** e **Next.js**.
+- Criação de design system com **ElasticUI** e **ViteJS** para padronizar componentes de interface.
+- Desenvolvimento de microsserviços REST de alta performance em **Go (Golang)** e manutenção de funções **AWS Lambda** e crawlers em **Python**.
+- Evolução do **Excel Add-In em C#** para atualizações em tempo real com **Redis** e **AWS DynamoDB**.
+- Criação de pipelines serverless com **Terraform**, **AWS SAM**, **GitHub Actions**, **Jenkins**, **Docker**, **Kubernetes**, **GCP** e **Bitbucket Pipelines**.
+- Arquitetura de indexação em larga escala para centenas de milhares de ativos financeiros usando **AWS CloudSearch**.
+
+### TRF3 (Tribunal Regional Federal da 3ª Região) — Engenheiro de Software
+*Jul 2018 – Fev 2021 · São Paulo, Brasil*
+
+- Integração e implantação de sistema de recomendação de modelos de documentos judiciais com **Python**, **SpaCy**, **TensorFlow**, **Scikit-learn** e **WebAnno**.
+- Implantação de solução escalável de **OCR** para milhões de documentos judiciais usando **Docker**, **Kubernetes**, **Rancher**, **MinIO** e **Java (Quarkus, Spring Boot)**.
+- Otimização de bancos **PostgreSQL** via tuning de queries e estratégias de indexação.
+- Desenvolvimento de plugins para **CKEditor** (JavaScript), **OTRS** (Perl), parser **Lucene** customizado em **C# (Irony)** e plugin **Apache Solr** para consultas SWAN.
+- Automação de pipelines de deploy para APIs de modelos de IA com **GitLab CI/CD**.
+
+### Economatica Brasil — Engenheiro de Software
+*Fev 2017 – Jul 2018 · São Paulo, Brasil*
+
+- Implementação de APIs REST assíncronas escaláveis com **AWS API Gateway**, **AWS Lambda (.NET Core 2.0)**, **SNS** e **SQS**.
+- Desenvolvimento de **Excel Add-In em C#** para acesso a dados financeiros em tempo real e scripts **PowerShell** de automação AWS.
+- Tuning de consultas **SQL Server**, crawlers em **Java (JSoup)** com testes **JUnit**, conformidade **SonarQube** e classificação **Naive Bayes** para balanços corporativos.
+
+### GreenD — Fábrica de Softwares — Engenheiro de Software
+*Set 2012 – Fev 2017 · Sorocaba, SP, Brasil*
+
+- Planejamento, estimativas e entrega de projetos em **C# .NET (Desktop Forms, ASP.NET MVC, WCF)** e **Delphi**.
+- Software embarcado em JavaScript para sistemas de impressão, indexação **Apache Lucene** para autopeças e OCR de placas veiculares com **Google Tesseract**.
+- Otimização de consultas **SQL Server** e **Oracle** e integração TCP/IP entre sistemas legados heterogêneos.
+
+### Falcon Tecnologia — Estagiário de Desenvolvimento de Software
+*Jan 2011 – Set 2012 · Sorocaba, SP, Brasil*
+
+- Migração de sistema legado C# para Delphi e desenvolvimento de software de gestão de manutenção de aeronaves.
+
+### ETEC Fernando Prestes — Estagiário
+*Dez 2009 – Dez 2010 · Sorocaba, SP, Brasil*
+
+- Estágio técnico inicial em computação e suporte a sistemas.
+
+---
+
+## Formação Acadêmica
+
+- **MBA em Gestão de Projetos** — **USP/Esalq** *(Abr 2025 – Nov 2026)*
+- **Bacharelado em Engenharia da Computação** — **FACENS (Faculdade de Engenharia de Sorocaba)** *(2011 – 2015)*
+  - Bolsa integral · Orador da turma · Representante de turma
+- **Disciplinas de Mestrado (Aluno Especial)** — **UFSCar (Universidade Federal de São Carlos)** *(2016 – 2017)*
+  - Machine Learning (96h) · Clustering (96h) · Tecnologias de Banco de Dados (96h) · e-Science (96h)
+- **Técnico em Programação de Computadores** — **ETEC Fernando Prestes** *(2009 – 2010)*
+
+---
+
+## Prêmios, Honrarias e Publicações
+
+- **1º Lugar** — Maratona de Programação Regional SBC (Sorocaba, 2014)
+- **Participação** — XIX Maratona de Programação Brasileira SBC (Fortaleza, 2014)
+- **3º Lugar** — Maratona de Programação Regional SBC (Sorocaba, 2013 e 2015)
+- **Publicação** — *Framework for building compilers with fuzzy concepts*
+
+---
+
+## Habilidades Técnicas
+
+| Área | Tecnologias |
+| --- | --- |
+| **Linguagens** | Python, Java, Go, C#, TypeScript, JavaScript, Rust, SQL, Shell, Dart, Delphi |
+| **Cloud & DevOps** | AWS (Lambda, API Gateway, S3, RDS, DynamoDB, SQS, SNS, SAM, CloudWatch, Bedrock), GCP, Terraform, Docker, Kubernetes, Rancher, GitHub Actions, GitLab CI, Jenkins |
+| **Frontend & UI** | React, Next.js, Vite, Angular, HTMX, ElasticUI, AgGrid, Flutter |
+| **Dados & Busca** | PostgreSQL, SQL Server, Oracle, SQLite, Redis, Elasticsearch, Apache Solr, AWS CloudSearch, Lucene |
+| **IA & ML** | MCP (Model Context Protocol), AWS Bedrock, Scikit-learn, TensorFlow, SpaCy, NLP, OCR (Tesseract) |
+| **Engenharia** | Clean Code, DDD, OOP, Design Patterns, FinOps, Agile/Scrum, JUnit, pytest, Playwright |
