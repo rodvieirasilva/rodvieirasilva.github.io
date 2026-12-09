@@ -16,7 +16,7 @@ Minha jornada começou no curso técnico (**ETEC Fernando Prestes**) e na **FACE
 
 - **Sistemas e Linux:** Desenvolvimento de utilitários nativos em **Rust** e customização do **Omarchy Linux** (Arch + Hyprland + Quickshell).
 - **Cloud e Arquitetura:** Sistemas distribuídos pragmáticos, backends serverless e Infrastructure as Code com Terraform, Docker e Kubernetes.
-- **IA Aplicada e Produtividade:** Servidores **MCP**, skills customizadas e busca híbrida local (**SQLite FTS5 + vetores**) no fluxo diário de engenharia.
+- **IA Aplicada e Ferramentas Local-First:** Construindo busca híbrida local (**SQLite FTS5 + vetores**), pipelines de NLP e automações práticas para o dia a dia.
 - **Aprendizado Contínuo:** Concluí o **MBA em Gestão de Projetos pela USP/Esalq** (Abr 2025 – Nov 2026), unindo profundidade técnica com gestão estratégica, FinOps e análise de decisão multicritério.
 
 ## Contato

@@ -28,7 +28,6 @@ Engenheiro de Software com mais de **14 anos de experiência** no desenvolviment
 - Construção de motor de validação de conformidade de zonas e DNS (padrões RFC, registros PTR/TTL e certificados) com ampla cobertura de testes unitários e de integração.
 - Otimização de consultas SQL e definição de restrições de integridade em banco de dados (índices únicos, tratamento de nulos).
 - Conteinerização de microsserviços com **Docker** e orquestração multiambiente em **Kubernetes**.
-- Arquitetura de servidores **MCP (Model Context Protocol)** e ferramentas/skills de IA com Claude integradas ao **AWS Bedrock** para acelerar code reviews, documentação, análise arquitetural e testes automatizados.
 
 ### Galileu Hub — Engenheiro de Software
 *Jan 2024 – Jan 2025 · São Paulo, Brasil*
@@ -108,8 +107,8 @@ Engenheiro de Software com mais de **14 anos de experiência** no desenvolviment
 | Área | Tecnologias |
 | --- | --- |
 | **Linguagens** | Python, Java, Go, C#, TypeScript, JavaScript, Rust, SQL, Shell, Dart, Delphi |
-| **Cloud & DevOps** | AWS (Lambda, API Gateway, S3, RDS, DynamoDB, SQS, SNS, SAM, CloudWatch, Bedrock), GCP, Terraform, Docker, Kubernetes, Rancher, GitHub Actions, GitLab CI, Jenkins |
+| **Cloud & DevOps** | AWS (Lambda, API Gateway, S3, RDS, DynamoDB, SQS, SNS, SAM, CloudWatch), GCP, Terraform, Docker, Kubernetes, Rancher, GitHub Actions, GitLab CI, Jenkins |
 | **Frontend & UI** | React, Next.js, Vite, Angular, HTMX, ElasticUI, AgGrid, Flutter |
 | **Dados & Busca** | PostgreSQL, SQL Server, Oracle, SQLite, Redis, Elasticsearch, Apache Solr, AWS CloudSearch, Lucene |
-| **IA & ML** | MCP (Model Context Protocol), AWS Bedrock, Scikit-learn, TensorFlow, SpaCy, NLP, OCR (Tesseract) |
+| **IA & ML** | Scikit-learn, TensorFlow, SpaCy, NLP, Visão Computacional, OCR (Tesseract) |
 | **Engenharia & Gestão** | Gestão de Projetos, Cloud Infrastructure & FinOps, Análise de Decisão Multicritério (MCDA), Clean Code, DDD, OOP, Design Patterns, Agile/Scrum, JUnit, pytest, Playwright |

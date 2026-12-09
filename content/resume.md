@@ -26,7 +26,6 @@ Software Engineer with over **14 years of experience** developing and deploying 
 - Built a zone and DNS compliance validation engine covering RFC standards, DNS records (PTR, TTL), and secure certificate handling backed by extensive unit and integration tests.
 - Performed SQL optimization and database constraint design (unique indexes, null handling) to eliminate duplicate record and data integrity issues.
 - Containerized microservices with **Docker** and orchestrated multi-environment **Kubernetes** deployments with health checks, resource management, and scaling policies.
-- Architected **MCP (Model Context Protocol)** server infrastructure and custom Claude-powered developer tools & AI skills integrated with **AWS Bedrock** to accelerate code review, documentation, architectural analysis, and automated testing.
 
 ### Galileu Hub — Software Engineer
 *Jan 2024 – Jan 2025 · São Paulo, Brazil*
@@ -106,8 +105,8 @@ Software Engineer with over **14 years of experience** developing and deploying 
 | Area | Technologies |
 | --- | --- |
 | **Languages** | Python, Java, Go, C#, TypeScript, JavaScript, Rust, SQL, Shell, Dart, Delphi |
-| **Cloud & DevOps** | AWS (Lambda, API Gateway, S3, RDS, DynamoDB, SQS, SNS, SAM, CloudWatch, Bedrock), GCP, Terraform, Docker, Kubernetes, Rancher, GitHub Actions, GitLab CI, Jenkins |
+| **Cloud & DevOps** | AWS (Lambda, API Gateway, S3, RDS, DynamoDB, SQS, SNS, SAM, CloudWatch), GCP, Terraform, Docker, Kubernetes, Rancher, GitHub Actions, GitLab CI, Jenkins |
 | **Frontend & UI** | React, Next.js, Vite, Angular, HTMX, ElasticUI, AgGrid, Flutter |
 | **Data & Search** | PostgreSQL, SQL Server, Oracle, SQLite, Redis, Elasticsearch, Apache Solr, AWS CloudSearch, Lucene |
-| **AI & ML** | MCP (Model Context Protocol), AWS Bedrock, Scikit-learn, TensorFlow, SpaCy, NLP, OCR (Tesseract) |
+| **AI & ML** | Scikit-learn, TensorFlow, SpaCy, NLP, Computer Vision, OCR (Tesseract) |
 | **Engineering & Management** | Project Management, Cloud Infrastructure & FinOps, Decision Analysis (MCDA), Clean Code, DDD, OOP, Design Patterns, Agile/Scrum, JUnit, pytest, Playwright |
