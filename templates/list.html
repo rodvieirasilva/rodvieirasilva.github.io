@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block seo %}
+    {{ super() }}
+    {%- if author is defined -%}
+    {% include "json_ld_author.html" ignore missing %}
+    {%- else -%}
+    {% include "json_ld_index.html" ignore missing %}
+    {%- endif -%}
+{% endblock %}
+
+{% block main %}
+
+{% if current_page == "index.html" %}
+<div class="br-hero">
+    <div class="br-hero-cover" aria-hidden="true">
+        <div class="br-hero-stars"></div>
+        <div class="br-hero-glow"></div>
+    </div>
+    <div class="br-hero-profile">
+        <div class="br-avatar-wrap">
+            <img src="{{ url_for(path='static/avatar.jpg') }}" alt="Rodrigo Vieira da Silva" class="br-avatar" width="144" height="144" />
+        </div>
+        <div class="br-hero-meta">
+            <h1 class="br-hero-title">Rodrigo Vieira da Silva</h1>
+            <p class="br-hero-subtitle">{{ site.tagline }}</p>
+            <p class="br-hero-location">📍 {{ site.extra.location }} · 14+ years building scalable software</p>
+            <div class="br-hero-actions">
+                <a href="{{ url_for(path='resume.html') }}" class="br-btn br-btn-primary">View Resume</a>
+                <a href="{{ url_for(path='projects.html') }}" class="br-btn br-btn-ghost">Explore Projects</a>
+                <a href="{{ site.extra.github }}" target="_blank" rel="noopener" class="br-btn br-btn-ghost">GitHub ↗</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="br-content-body">
+    {% if hero is defined %}
+    <section class="br-intro-prose">
+        {{ hero }}
+    </section>
+    {% endif %}
+
+    <section class="br-section">
+        <div class="br-section-head">
+            <h2>Featured Projects</h2>
+            <a href="{{ url_for(path='projects.html') }}" class="br-more-link">All projects →</a>
+        </div>
+        <div class="br-project-grid">
+            <a class="br-project-card" href="https://github.com/rodvieirasilva/soundthis" target="_blank" rel="noopener">
+                <div class="br-project-top">
+                    <span class="br-project-name">soundthis</span>
+                    <span class="br-pill">Rust</span>
+                </div>
+                <p>Real-time desktop audio streaming server built for Omarchy Linux.</p>
+            </a>
+            <a class="br-project-card" href="https://github.com/rodvieirasilva/whatshide" target="_blank" rel="noopener">
+                <div class="br-project-top">
+                    <span class="br-project-name">whatshide</span>
+                    <span class="br-pill">TypeScript</span>
+                </div>
+                <p>Manifest V3 Chrome extension to hide private WhatsApp Web chats with keyword filters and password lock.</p>
+            </a>
+            <a class="br-project-card" href="https://github.com/rodvieirasilva/pje-fluxo" target="_blank" rel="noopener">
+                <div class="br-project-top">
+                    <span class="br-project-name">pje-fluxo</span>
+                    <span class="br-pill">JavaScript</span>
+                </div>
+                <p>Interactive jBPM XML workflow editor and graph visualizer for Brazil's PJe judicial platform.</p>
+            </a>
+            <a class="br-project-card" href="https://github.com/rodvieirasilva/mymessages" target="_blank" rel="noopener">
+                <div class="br-project-top">
+                    <span class="br-project-name">mymessages</span>
+                    <span class="br-pill">Rust</span>
+                </div>
+                <p>Local-first personal messaging vault, Maildir RFC 5322 archiver, and hybrid SQLite FTS5 + vector search engine.</p>
+            </a>
+            <a class="br-project-card" href="https://github.com/rodvieirasilva/uback" target="_blank" rel="noopener">
+                <div class="br-project-top">
+                    <span class="br-project-name">uback</span>
+                    <span class="br-pill">Dart / Flutter</span>
+                </div>
+                <p>Android backup app over SMB2/SMB3 with full SHA-256 read-back verification for photos, chats, and snapshots.</p>
+            </a>
+            <a class="br-project-card" href="https://github.com/rodvieirasilva/phonecam" target="_blank" rel="noopener">
+                <div class="br-project-top">
+                    <span class="br-project-name">phonecam</span>
+                    <span class="br-pill">Rust</span>
+                </div>
+                <p>High-performance smartphone webcam virtual device manager for Omarchy Linux.</p>
+            </a>
+        </div>
+    </section>
+
+    {% if content_list | length > 0 %}
+    <section class="br-section">
+        <div class="br-section-head">
+            <h2>Recent Writing</h2>
+            <a href="{{ url_for(path='archive.html') }}" class="br-more-link">Archive →</a>
+        </div>
+        <div class="br-posts-list">
+            {% for content in content_list %}
+            <article class="br-post-row">
+                <div class="br-post-meta">
+                    {% if content.date %}
+                    <time class="br-post-date">{{ content.date | default_date_format }}</time>
+                    {% endif %}
+                    {% if content.tags %}
+                    <div class="br-post-tags">
+                        {% for tag in content.tags[:3] %}
+                        <a href="{{ url_for(path='tag-' ~ tag | trim | slugify ~ '.html') }}" class="br-tag">#{{ tag }}</a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <h3><a href="{{ url_for(path=content.slug ~ '.html') }}">{{ content.title }}</a></h3>
+                <p>
+                    {% if content.description %}
+                    {{ content.description | replace(from='"', to="") | truncate(length=220, end="...") }}
+                    {% else %}
+                    {{ content.html | striptags | truncate(length=220, end="...") }}
+                    {% endif %}
+                </p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+{% else %}
+
+<div class="br-content-body">
+    {% if title and author is not defined %}
+    <h1 class="br-list-heading">{{ title }}</h1>
+    {% endif %}
+
+    {% if author is defined %}
+    <div class="br-hero-profile" style="margin-top: 0; padding-left: 0; padding-right: 0; margin-bottom: 1.5rem;">
+        <div class="br-avatar-wrap">
+            <img src="{{ url_for(path=author.avatar) }}" alt="{{ author.name }}" class="br-avatar" width="112" height="112" style="width: 112px; height: 112px;" />
+        </div>
+        <div class="br-hero-meta" style="padding-top: 0;">
+            <h1 class="br-hero-title" style="font-size: 1.75rem;">{{ author.name }}</h1>
+            <p class="br-hero-location">{{ author.bio }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="br-posts-list">
+        {% for content in content_list %}
+        <article class="br-post-row">
+            <div class="br-post-meta">
+                {% if content.date %}
+                <time class="br-post-date">{{ content.date | default_date_format }}</time>
+                {% endif %}
+                {% if content.tags %}
+                <div class="br-post-tags">
+                    {% for tag in content.tags[:3] %}
+                    <a href="{{ url_for(path='tag-' ~ tag | trim | slugify ~ '.html') }}" class="br-tag">#{{ tag }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <h3><a href="{{ url_for(path=content.slug ~ '.html') }}">{{ content.title }}</a></h3>
+            <p>
+                {% if content.description %}
+                {{ content.description | replace(from='"', to="") | truncate(length=220, end="...") }}
+                {% else %}
+                {{ content.html | striptags | truncate(length=220, end="...") }}
+                {% endif %}
+            </p>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% if total_pages is defined and total_pages > 1 %}
+        {% include "pagination.html" ignore missing %}
+    {% endif %}
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,41 @@
+name: "Rodrigo Vieira da Silva"
+tagline: "Software Engineer · Full Stack · Cloud, Systems & AI"
+url: "https://rodvieirasilva.github.io"
+https: true
+language: "en"
+pagination: 10
+enable_search: true
+enable_related_content: true
+toc: true
+json_feed: true
+build_sitemap: true
+publish_urls_json: true
+enable_toolbar: false
+default_date_format: "%b %e, %Y"
+default_author: "rodvieirasilva"
+footer: '<span>© Rodrigo Vieira da Silva · Built with <a href="https://github.com/rochacbruno/marmite" target="_blank" rel="noopener">Marmite</a> &amp; Blue Romantic</span>'
+
+menu:
+  - ["Home", "index.html"]
+  - ["Projects", "projects.html"]
+  - ["Resume", "resume.html"]
+  - ["About", "about.html"]
+  - ["Writing", "archive.html"]
+
+authors:
+  rodvieirasilva:
+    name: "Rodrigo Vieira da Silva"
+    avatar: "static/avatar.jpg"
+    bio: "Computer Engineer with over 14 years of experience building scalable distributed systems, cloud infrastructure, developer tools, and AI-driven solutions."
+    links:
+      - ["GitHub", "https://github.com/rodvieirasilva"]
+      - ["LinkedIn", "https://www.linkedin.com/in/rodrigo-v-6b35002a"]
+      - ["Email", "mailto:rodvieirasilva@gmail.com"]
+
+extra:
+  colormode: "dark"
+  colormodetoggle: true
+  github: "https://github.com/rodvieirasilva"
+  linkedin: "https://www.linkedin.com/in/rodrigo-v-6b35002a"
+  email: "mailto:rodvieirasilva@gmail.com"
+  location: "Barueri, São Paulo, Brazil"

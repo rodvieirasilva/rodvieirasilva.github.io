@@ -1,0 +1,48 @@
+[tools]
+"github:rochacbruno/marmite" = "0.4.3"
+node = "24"
+gitleaks = "latest"
+
+[tasks.install]
+description = "Install Node dependencies for tests and media generation"
+run = "npm install"
+
+[tasks.build]
+description = "Build the static site with Marmite into ./site"
+run = "marmite . site --force --check-internal-links true"
+
+[tasks.dev]
+description = "Build, watch, and serve the site locally with Marmite"
+run = "marmite . site --serve --watch --bind 127.0.0.1:8000"
+
+[tasks."test:unit"]
+description = "Run build and content integrity tests"
+depends = ["build"]
+run = "npm run test:unit"
+
+[tasks."test:e2e"]
+description = "Run Playwright E2E tests against the built site"
+depends = ["build"]
+run = "npm run test:e2e"
+
+[tasks.test]
+description = "Run all tests (unit/content + E2E)"
+depends = ["test:unit", "test:e2e"]
+
+[tasks.gitleaks]
+description = "Scan repository for leaked secrets using gitleaks"
+run = "gitleaks detect --source . --no-git --verbose"
+
+[tasks.screenshot]
+description = "Generate homepage screenshot in docs/screenshot.png"
+depends = ["build"]
+run = "node scripts/generate-media.mjs --screenshot"
+
+[tasks.gif]
+description = "Generate animated demo GIF in docs/demo.gif"
+depends = ["build"]
+run = "node scripts/generate-media.mjs --gif"
+
+[tasks.media]
+description = "Generate screenshot and demo GIF"
+depends = ["screenshot", "gif"]

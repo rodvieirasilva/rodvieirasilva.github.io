@@ -1,0 +1,14 @@
+title = "rodvieirasilva.github.io gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore generated site output, dependencies, and media assets"
+paths = [
+  '''node_modules/''',
+  '''site/''',
+  '''package-lock\.json''',
+  '''docs/.*\.(png|gif)''',
+  '''static/.*\.(jpg|png|ico)''',
+]

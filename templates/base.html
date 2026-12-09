@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="{{ language | default(value='en') }}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/jpeg" href="{{ url_for(path='static/avatar.jpg') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light" />
+    <meta name="generator" content="Marmite" />
+    {% block seo %}
+    <meta name="description" content="{{ site.tagline }}">
+    <meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.name }}">
+    <meta property="og:description" content="{{ site.tagline }}">
+    <meta property="og:image" content="{{ url_for(path='static/avatar.jpg', abs=true) }}">
+    {% if site.url %}
+    <meta property="og:url" content="{{ site.url }}">
+    {% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.name }}">
+    {% endblock %}
+    {%- block head %}
+    <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{{ url_for(path='static/pico.min.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for(path='static/marmite.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for(path='static/blue-romantic.css') }}">
+    {% endblock -%}
+    {%- block feeds %}
+    {% include 'base_feeds.html' ignore missing %}
+    {% endblock %}
+    {% if htmlhead is defined %}
+    {{ htmlhead }}
+    {% endif %}
+    <script>
+      (function () {
+        var saved = localStorage.getItem('br-theme') || 'dark';
+        localStorage.setItem('picoPreferredColorScheme', saved);
+        document.documentElement.setAttribute('data-theme', saved);
+      })();
+    </script>
+</head>
+<body class="br-body">
+    <header class="br-topbar">
+        <div class="br-shell br-topbar-inner">
+            <div class="br-brand-group">
+                <a href="{{ url_for(path='index.html') }}" class="br-brand">
+                    {{ site.name }}
+                </a>
+                <button id="br-menu-toggle" class="br-icon-btn br-mobile-only" type="button" aria-label="Toggle Menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="br-controls" aria-label="Site controls">
+                <button id="br-theme-toggle" class="br-icon-btn" type="button" aria-label="Toggle Light/Dark Mode" title="Toggle theme">
+                    <span class="br-theme-icon" aria-hidden="true">☾</span>
+                </button>
+                {% if site.enable_search %}
+                <a href="#" id="search-toggle" class="br-icon-btn" title="Search" aria-label="Search">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </a>
+                {% endif %}
+                {% if site.extra.github %}
+                <a href="{{ site.extra.github }}" target="_blank" rel="noopener" class="br-icon-btn br-desktop-social" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.97 10.97 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+                {% endif %}
+                {% if site.extra.linkedin %}
+                <a href="{{ site.extra.linkedin }}" target="_blank" rel="noopener" class="br-icon-btn br-desktop-social" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                {% endif %}
+                {% if site.extra.email %}
+                <a href="{{ site.extra.email }}" class="br-icon-btn br-desktop-social" aria-label="Email" title="Email">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+                {% endif %}
+                <a href="{{ url_for(path='index.rss') }}" target="_blank" rel="noopener" class="br-icon-btn br-desktop-social" aria-label="RSS Feed" title="RSS Feed">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1" fill="currentColor"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="br-tabs-bar" aria-label="Main Navigation">
+        <div class="br-shell">
+            <ul id="br-nav-tabs" class="br-tabs">
+                {% for item in menu %}
+                  {% set name = item[0] %}
+                  {% set url = item[1] %}
+                <li>
+                    <a class="br-tab{% if current_page and current_page == url %} is-active{% endif %}"
+                       data-tab-url="{{ url }}"
+                       {% if url is starting_with(pat="http") %} href="{{ url }}" target="_blank" rel="noopener" {% else %} href="{{ url_for(path=url) }}"{% endif %}>
+                        {{ name | safe }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </nav>
+
+    {% if site.enable_search %}
+    <div class="marmite-background-overlay" id="overlay-close"></div>
+    <div class="marmite-search-bar hidden">
+        <span>{{ site.search_title | default(value="Search") }}</span>
+        <button class="marmite-close-button" id="search-close" type="button">✕</button>
+        <input placeholder="Search posts, projects, resume..." id="marmite-search-input" data-show-matches="{{ site.search_show_matches }}" data-match-count="{{ site.search_match_count }}" />
+        <div class="marmite-search-bar-result">
+            <ul id="marmite-search-bar-result"></ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <main class="br-shell br-main">
+        <section class="br-page-card">
+            {% block main -%}{%- endblock %}
+        </section>
+    </main>
+
+    <footer class="br-shell br-footer">
+        <div class="br-footer-inner">
+            {{ site.footer | safe }}
+            <span class="br-footer-links">
+                <a href="{{ url_for(path='index.rss') }}">RSS</a> ·
+                <a href="{{ url_for(path='sitemap.xml') }}">Sitemap</a> ·
+                <a href="{{ site.extra.github }}" target="_blank" rel="noopener">GitHub</a>
+            </span>
+        </div>
+    </footer>
+
+    {%- block tail %}
+    <script src="{{ url_for(path='static/blue-romantic.js') }}"></script>
+    {% if site.enable_search %}
+    <script type="module" src="{{ url_for(path='static/search.js') }}"></script>
+    {% endif %}
+    {% endblock -%}
+    {% if htmltail is defined %}
+    {{ htmltail }}
+    {% endif %}
+</body>
+</html>

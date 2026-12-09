@@ -1,0 +1,651 @@
+/* ==========================================================================
+   Blue Romantic Design System — rodvieirasilva.github.io
+   Inspired by rdenadai.dev's editorial tabbed layout, powered by Marmite.
+   ========================================================================== */
+
+:root,
+html[data-theme="dark"] {
+  --br-bg: #081022;
+  --br-bg-gradient: radial-gradient(circle at 15% 0%, rgba(74, 125, 255, 0.16), transparent 45%),
+                    radial-gradient(circle at 85% 12%, rgba(164, 151, 255, 0.11), transparent 42%),
+                    linear-gradient(180deg, #081022 0%, #0b1630 100%);
+  --br-topbar-bg: rgba(11, 22, 48, 0.92);
+  --br-tabs-bg: rgba(13, 25, 54, 0.78);
+  --br-surface: #0f1b38;
+  --br-surface-elevated: #15254a;
+  --br-border: rgba(147, 188, 255, 0.16);
+  --br-border-strong: rgba(147, 188, 255, 0.34);
+  --br-text: #eaf1ff;
+  --br-text-muted: #9eb4dc;
+  --br-heading: #f5f8ff;
+  --br-accent: #7daeff;
+  --br-accent-hover: #a8c8ff;
+  --br-romantic: #b7b5ff;
+  --br-pill-bg: rgba(125, 174, 255, 0.14);
+  --br-pill-text: #b7d3ff;
+  --br-shadow: 0 20px 48px rgba(3, 8, 22, 0.55);
+  --br-hero-cover: linear-gradient(135deg, #0b1838 0%, #1a3775 45%, #3a5eb0 80%, #7693e6 100%);
+  --br-avatar-ring: #0f1b38;
+
+  --pico-background-color: var(--br-bg);
+  --pico-color: var(--br-text);
+  --pico-primary: var(--br-accent);
+  --pico-primary-hover: var(--br-accent-hover);
+  --pico-h1-color: var(--br-heading);
+  --pico-h2-color: var(--br-heading);
+  --pico-h3-color: var(--br-heading);
+  --pico-muted-color: var(--br-text-muted);
+  --pico-card-background-color: var(--br-surface-elevated);
+  --pico-card-border-color: var(--br-border);
+  --pico-code-background-color: #0b142b;
+  --pico-font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html[data-theme="light"] {
+  --br-bg: #f2f6ff;
+  --br-bg-gradient: radial-gradient(circle at 12% 0%, rgba(88, 134, 245, 0.14), transparent 44%),
+                    radial-gradient(circle at 90% 8%, rgba(143, 136, 255, 0.12), transparent 40%),
+                    linear-gradient(180deg, #f5f8ff 0%, #eaf0fe 100%);
+  --br-topbar-bg: #152b5c;
+  --br-tabs-bg: rgba(255, 255, 255, 0.88);
+  --br-surface: #ffffff;
+  --br-surface-elevated: #f8faff;
+  --br-border: rgba(43, 89, 195, 0.14);
+  --br-border-strong: rgba(43, 89, 195, 0.34);
+  --br-text: #1b2a4a;
+  --br-text-muted: #526790;
+  --br-heading: #102042;
+  --br-accent: #2b59c3;
+  --br-accent-hover: #1d439c;
+  --br-romantic: #5e6ad2;
+  --br-pill-bg: rgba(43, 89, 195, 0.1);
+  --br-pill-text: #2249a5;
+  --br-shadow: 0 18px 42px rgba(21, 43, 92, 0.09);
+  --br-hero-cover: linear-gradient(135deg, #162f68 0%, #2b56b8 48%, #5b82dc 82%, #9eb7f8 100%);
+  --br-avatar-ring: #ffffff;
+
+  --pico-background-color: var(--br-bg);
+  --pico-color: var(--br-text);
+  --pico-primary: var(--br-accent);
+  --pico-primary-hover: var(--br-accent-hover);
+  --pico-h1-color: var(--br-heading);
+  --pico-h2-color: var(--br-heading);
+  --pico-h3-color: var(--br-heading);
+  --pico-muted-color: var(--br-text-muted);
+  --pico-card-background-color: var(--br-surface-elevated);
+  --pico-card-border-color: var(--br-border);
+  --pico-code-background-color: #eef3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.br-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--br-bg-gradient);
+  background-attachment: fixed;
+  color: var(--br-text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .br-brand {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+code, pre, .br-pill, .br-tag {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+a {
+  color: var(--br-accent);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+a:hover {
+  color: var(--br-accent-hover);
+}
+
+.br-shell {
+  width: 100%;
+  max-width: 1024px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Top Bar (rdenadai.dev inspired, Blue Romantic palette) */
+.br-topbar {
+  background: var(--br-topbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(147, 188, 255, 0.16);
+  color: #f3f7ff;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.br-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 1rem;
+}
+
+.br-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.br-brand {
+  color: #f4f8ff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.br-brand:hover {
+  color: #b7d3ff;
+}
+
+.br-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.br-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(183, 211, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #eaf1ff;
+  cursor: pointer;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.br-icon-btn:hover {
+  background: rgba(125, 174, 255, 0.22);
+  border-color: rgba(183, 211, 255, 0.42);
+  color: #ffffff;
+}
+
+.br-mobile-only {
+  display: none;
+}
+
+/* Underlined Tab Bar */
+.br-tabs-bar {
+  background: var(--br-tabs-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--br-border);
+}
+
+.br-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.25rem;
+}
+
+.br-tabs li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-tab {
+  display: inline-block;
+  padding: 0.9rem 1.15rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--br-text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.br-tab:hover {
+  color: var(--br-heading);
+  border-bottom-color: rgba(125, 174, 255, 0.45);
+}
+
+.br-tab.is-active {
+  color: var(--br-accent);
+  border-bottom-color: var(--br-accent);
+}
+
+/* Main Card Container */
+.br-main {
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+}
+
+.br-page-card {
+  background: var(--br-surface);
+  border: 1px solid var(--br-border);
+  border-radius: 18px;
+  box-shadow: var(--br-shadow);
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Hero Banner (Home) */
+.br-hero {
+  position: relative;
+}
+
+.br-hero-cover {
+  position: relative;
+  height: 190px;
+  background: var(--br-hero-cover);
+  overflow: hidden;
+}
+
+.br-hero-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 14% 28%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1.5px 1.5px at 32% 62%, rgba(215, 232, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 54% 24%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 72% 48%, rgba(220, 214, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 88% 30%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.5px 1.5px at 66% 74%, rgba(255, 255, 255, 0.55), transparent);
+  opacity: 0.9;
+}
+
+.br-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 100%, rgba(183, 181, 255, 0.32), transparent 55%),
+              linear-gradient(180deg, transparent 45%, rgba(8, 16, 34, 0.35) 100%);
+}
+
+.br-hero-profile {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.75rem;
+  padding: 0 2.25rem 2rem;
+  margin-top: -72px;
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--br-border);
+}
+
+.br-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.br-avatar {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--br-avatar-ring);
+  box-shadow: 0 12px 30px rgba(8, 16, 34, 0.45);
+  background: var(--br-surface-elevated);
+}
+
+.br-hero-meta {
+  padding-top: 4.6rem;
+  min-width: 0;
+}
+
+.br-hero-title {
+  margin: 0 0 0.3rem;
+  font-size: 2.15rem;
+  line-height: 1.15;
+  color: var(--br-heading);
+}
+
+.br-hero-subtitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--br-accent);
+  font-weight: 600;
+}
+
+.br-hero-location {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: var(--br-text-muted);
+}
+
+.br-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.br-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.br-btn-primary {
+  background: linear-gradient(135deg, #2f62d6 0%, #5c7cf0 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(47, 98, 214, 0.32);
+}
+
+.br-btn-primary:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(47, 98, 214, 0.45);
+}
+
+.br-btn-ghost {
+  background: var(--br-surface-elevated);
+  border-color: var(--br-border-strong);
+  color: var(--br-text);
+}
+
+.br-btn-ghost:hover {
+  border-color: var(--br-accent);
+  color: var(--br-accent);
+  transform: translateY(-1px);
+}
+
+/* Inner Content Padding for Home & Markdown Pages */
+.br-content-body,
+.br-page-card > article,
+.br-page-card > div:not(.br-hero):not(.br-content-body) {
+  padding: 2rem 2.25rem;
+}
+
+.br-page-card > article {
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.br-intro-prose h2,
+.br-section-head h2 {
+  font-size: 1.55rem;
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  color: var(--br-heading);
+}
+
+.br-intro-prose blockquote {
+  border-left: 3px solid var(--br-romantic);
+  background: var(--br-surface-elevated);
+  padding: 1rem 1.25rem;
+  border-radius: 0 12px 12px 0;
+  color: var(--br-text);
+  font-style: italic;
+  margin: 1.25rem 0;
+}
+
+.br-section {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--br-border);
+}
+
+.br-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.br-section-head h2 {
+  margin: 0;
+}
+
+.br-more-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Featured Projects Grid */
+.br-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1rem;
+}
+
+.br-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background: var(--br-surface-elevated);
+  border: 1px solid var(--br-border);
+  color: var(--br-text);
+}
+
+.br-project-card:hover {
+  border-color: var(--br-accent);
+  transform: translateY(-2px);
+  color: var(--br-text);
+}
+
+.br-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.br-project-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--br-heading);
+}
+
+.br-project-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--br-text-muted);
+  line-height: 1.55;
+}
+
+.br-pill,
+.br-tag {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--br-pill-bg);
+  color: var(--br-pill-text);
+  border: 1px solid var(--br-border);
+}
+
+/* Posts List */
+.br-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.br-post-row {
+  padding: 1.15rem 1.35rem;
+  border-radius: 14px;
+  background: var(--br-surface-elevated);
+  border: 1px solid var(--br-border);
+  margin: 0;
+}
+
+.br-post-row h3 {
+  margin: 0.35rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.br-post-row p {
+  margin: 0;
+  color: var(--br-text-muted);
+  font-size: 0.95rem;
+}
+
+.br-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.br-post-date {
+  font-size: 0.84rem;
+  color: var(--br-text-muted);
+}
+
+.br-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Markdown Article Polish (Resume, Projects, About, Posts) */
+article h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--br-border);
+}
+
+article h2 {
+  font-size: 1.48rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--br-accent);
+}
+
+article h3 {
+  font-size: 1.16rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.35rem;
+}
+
+article hr {
+  border-color: var(--br-border);
+  margin: 1.75rem 0;
+}
+
+article table {
+  border-color: var(--br-border);
+}
+
+/* Footer */
+.br-footer {
+  padding-bottom: 2.5rem;
+  color: var(--br-text-muted);
+  font-size: 0.88rem;
+}
+
+.br-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--br-border);
+}
+
+.br-footer-links a {
+  color: var(--br-text-muted);
+}
+
+.br-footer-links a:hover {
+  color: var(--br-accent);
+}
+
+/* Search Modal Override */
+.marmite-search-bar {
+  background: var(--br-surface) !important;
+  border: 1px solid var(--br-border-strong) !important;
+  color: var(--br-text) !important;
+  border-radius: 14px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .br-brand {
+    font-size: 1.08rem;
+  }
+
+  .br-desktop-social {
+    display: none;
+  }
+
+  .br-mobile-only {
+    display: inline-flex;
+  }
+
+  .br-tabs {
+    display: none;
+    flex-direction: column;
+    padding: 0.5rem 0;
+  }
+
+  .br-tabs.is-open {
+    display: flex;
+  }
+
+  .br-tab {
+    display: block;
+    padding: 0.7rem 0.5rem;
+  }
+
+  .br-hero-cover {
+    height: 140px;
+  }
+
+  .br-hero-profile {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 1.25rem 1.5rem;
+    margin-top: -60px;
+    gap: 0.85rem;
+  }
+
+  .br-avatar {
+    width: 112px;
+    height: 112px;
+  }
+
+  .br-hero-meta {
+    padding-top: 0;
+  }
+
+  .br-hero-title {
+    font-size: 1.7rem;
+  }
+
+  .br-content-body,
+  .br-page-card > article,
+  .br-page-card > div:not(.br-hero):not(.br-content-body) {
+    padding: 1.35rem 1.25rem;
+  }
+}

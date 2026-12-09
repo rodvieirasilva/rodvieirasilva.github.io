@@ -1,0 +1,23 @@
+---
+title: About
+description: Background, interests, and contact information for Rodrigo Vieira da Silva.
+---
+
+## Who I Am
+
+I'm **Rodrigo Vieira da Silva**, a Computer Engineer based in **Barueri, São Paulo, Brazil**, passionate about building reliable systems, clean developer tooling, and practical software that solves real-world problems.
+
+My journey started in technical school (**ETEC Fernando Prestes**) and **FACENS**, where competitive programming (SBC Programming Contests) shaped how I think about algorithms, edge cases, and performance. Since then, I've worked across startups, financial analytics platforms, federal judicial systems, and global security & brand-protection teams.
+
+## What I Enjoy Exploring
+
+- **Systems & Linux Craftsmanship:** Building native utilities in **Rust** and customizing **Omarchy Linux** (Arch + Hyprland + Quickshell).
+- **Cloud & Architecture:** Designing pragmatic distributed systems, serverless backends, and Infrastructure as Code with Terraform, Docker, and Kubernetes.
+- **Applied AI & Developer Productivity:** Integrating **MCP** servers, custom agent skills, and hybrid local search (**SQLite FTS5 + vectors**) into everyday engineering workflows.
+- **Continuous Learning:** Currently pursuing an **MBA in Project Management at USP/Esalq** to bridge deep technical execution with strategic delivery.
+
+## Connect
+
+- **GitHub:** [github.com/rodvieirasilva](https://github.com/rodvieirasilva)
+- **LinkedIn:** [linkedin.com/in/rodrigo-v-6b35002a](https://www.linkedin.com/in/rodrigo-v-6b35002a)
+- **Email:** [rodvieirasilva@gmail.com](mailto:rodvieirasilva@gmail.com)
