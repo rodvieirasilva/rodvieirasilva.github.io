@@ -12,7 +12,7 @@ description: Experiência profissional, formação acadêmica, prêmios e habili
 
 ## Resumo
 
-Engenheiro de Software com mais de **14 anos de experiência** no desenvolvimento e implantação de soluções escaláveis nos setores financeiro, jurídico, cloud e tecnologia. Experiência sólida em infraestrutura em nuvem (**AWS**, **GCP**), pipelines de **CI/CD**, arquitetura de microsserviços, otimização de bancos de dados e ferramentas de desenvolvimento assistidas por IA. Proficiente em **Python**, **Java**, **Go**, **C#**, **TypeScript/JavaScript**, **Rust**, **Docker** e **Kubernetes**, com vivência em liderança técnica e entregas ágeis.
+Engenheiro da Computação com mais de **15 anos de experiência** no desenvolvimento e implantação de soluções escaláveis nos setores financeiro, jurídico, cloud e tecnologia. Experiência sólida em infraestrutura em nuvem (**AWS**, **GCP**), pipelines de **CI/CD**, arquitetura de microsserviços, otimização de bancos de dados e ferramentas de desenvolvimento assistidas por IA. Proficiente em **Python**, **Java**, **Go**, **C#**, **TypeScript/JavaScript**, **Rust**, **Docker** e **Kubernetes**, com vivência em liderança técnica e entregas ágeis.
 
 ---
 
