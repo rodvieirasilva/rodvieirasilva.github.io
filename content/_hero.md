@@ -2,7 +2,7 @@
 
 I am a **Computer Engineer** from Brazil with over **<span data-years-since="2011">15</span> years of experience** designing, building, and scaling software across financial, legal, cloud, and technology industries.
 
-Today I work with global distributed teams at **Markmonitor** (across Brazil, Argentina, the United States, and Colombia), building resilient cloud systems, microservices, and developer tooling. Outside of work, I enjoy crafting local-first tools in **Rust**, **TypeScript**, and **Python**, customizing **Omarchy Linux**, and creating competitive programming problems.
+Today I work in a globally distributed team at **[Markmonitor](https://www.markmonitor.com/)**, building resilient cloud systems, microservices, and developer tooling. Outside of work, I enjoy crafting local-first tools in **Rust**, **TypeScript**, and **Python**, customizing **Omarchy Linux**, and creating competitive programming problems.
 
 ### Engineering Values
 

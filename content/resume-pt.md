@@ -18,10 +18,10 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 
 ## Experiência Profissional
 
-### Markmonitor — Engenheiro de Software
+### [Markmonitor](https://www.markmonitor.com/) — Engenheiro de Software
 *Jan 2025 – Atual · Meridian, Idaho, Estados Unidos (Equipe Global Remota)*
 
-- Colaboração com equipes internacionais distribuídas (Brasil, Argentina, Estados Unidos e Colômbia) usando inglês como idioma principal em cerimônias Scrum e revisões de código.
+- Atuação em uma equipe globalmente distribuída usando inglês como idioma principal em cerimônias Scrum e revisões de código.
 - Manutenção e depuração de microsserviços e sistemas legados em **Java (Spring Boot)**, **Python** e **HTMX/JavaScript** nos ambientes de desenvolvimento, homologação e produção.
 - Referência técnica em serviços críticos, liderando diagnósticos complexos e alinhamento com stakeholders externos (suporte DigiCert, MarkMonitor DPAs).
 - Desenvolvimento de sistemas de gerenciamento de certificados SSL/TLS na AWS, cobrindo todo o ciclo de vida (emissão, reemissão, limpeza) com regras de validação e integridade de dados.

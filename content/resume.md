@@ -16,10 +16,10 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 
 ## Work Experience
 
-### Markmonitor — Software Engineer
+### [Markmonitor](https://www.markmonitor.com/) — Software Engineer
 *Jan 2025 – Present · Meridian, Idaho, United States (Remote Global Team)*
 
-- Collaborate with distributed international teams (Brazil, Argentina, United States, Colombia) using English as the primary communication medium across Agile Scrum ceremonies and code reviews.
+- Collaborate in a globally distributed team using English as the primary communication medium across Agile Scrum ceremonies and code reviews.
 - Maintain and debug microservices and legacy systems across **Java (Spring Boot)**, **Python**, and **HTMX/JavaScript** in dev, staging, and production environments.
 - Serve as a primary subject matter expert across core services, leading critical troubleshooting and cross-team collaboration with external stakeholders (DigiCert support, MarkMonitor DPAs).
 - Engineered AWS-based certificate management systems handling full SSL/TLS lifecycle operations (reorder, reissue, cleanup) with strong validation and data integrity constraints.
