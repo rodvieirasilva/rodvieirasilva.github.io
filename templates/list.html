@@ -41,56 +41,41 @@
     </section>
     {% endif %}
 
+    {% set project_streams = group(kind="stream") %}
+    {% if project_streams.projects is defined and project_streams.projects | length > 0 %}
     <section class="br-section">
         <div class="br-section-head">
             <h2>Featured Projects</h2>
-            <a href="{{ url_for(path='projects.html') }}" class="br-more-link">All projects →</a>
+            <a href="{{ url_for(path='projects.html') }}" class="br-more-link">All projects ({{ project_streams.projects | length }}) →</a>
         </div>
         <div class="br-project-grid">
-            <a class="br-project-card" href="https://github.com/rodvieirasilva/soundthis" target="_blank" rel="noopener">
+            {% for project in project_streams.projects %}
+            {% if project.extra.featured %}
+            <article class="br-project-card">
                 <div class="br-project-top">
-                    <span class="br-project-name">soundthis</span>
-                    <span class="br-pill">Rust</span>
+                    <a class="br-project-name" href="{{ url_for(path=project.slug ~ '.html') }}">{{ project.title }}</a>
+                    {% if project.extra.language %}
+                    <span class="br-pill">{{ project.extra.language }}</span>
+                    {% endif %}
                 </div>
-                <p>Real-time desktop audio streaming server built for Omarchy Linux.</p>
-            </a>
-            <a class="br-project-card" href="https://github.com/rodvieirasilva/whatshide" target="_blank" rel="noopener">
-                <div class="br-project-top">
-                    <span class="br-project-name">whatshide</span>
-                    <span class="br-pill">TypeScript</span>
+                <p>{{ project.description }}</p>
+                <div class="br-project-actions">
+                    <a class="br-card-link br-card-link-primary" href="{{ url_for(path=project.slug ~ '.html') }}">Read post →</a>
+                    <div class="br-project-ext-links">
+                        {% if project.extra.home_url %}
+                        <a class="br-card-link" href="{{ project.extra.home_url }}" target="_blank" rel="noopener">Home ↗</a>
+                        {% endif %}
+                        {% if project.extra.repo_url %}
+                        <a class="br-card-link" href="{{ project.extra.repo_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+                        {% endif %}
+                    </div>
                 </div>
-                <p>Manifest V3 Chrome extension to hide private WhatsApp Web chats with keyword filters and password lock.</p>
-            </a>
-            <a class="br-project-card" href="https://github.com/rodvieirasilva/pje-fluxo" target="_blank" rel="noopener">
-                <div class="br-project-top">
-                    <span class="br-project-name">pje-fluxo</span>
-                    <span class="br-pill">JavaScript</span>
-                </div>
-                <p>Interactive jBPM XML workflow editor and graph visualizer for Brazil's PJe judicial platform.</p>
-            </a>
-            <a class="br-project-card" href="https://github.com/rodvieirasilva/mymessages" target="_blank" rel="noopener">
-                <div class="br-project-top">
-                    <span class="br-project-name">mymessages</span>
-                    <span class="br-pill">Rust</span>
-                </div>
-                <p>Local-first personal messaging vault, Maildir RFC 5322 archiver, and hybrid SQLite FTS5 + vector search engine.</p>
-            </a>
-            <a class="br-project-card" href="https://github.com/rodvieirasilva/uback" target="_blank" rel="noopener">
-                <div class="br-project-top">
-                    <span class="br-project-name">uback</span>
-                    <span class="br-pill">Dart / Flutter</span>
-                </div>
-                <p>Android backup app over SMB2/SMB3 with full SHA-256 read-back verification for photos, chats, and snapshots.</p>
-            </a>
-            <a class="br-project-card" href="https://github.com/rodvieirasilva/phonecam" target="_blank" rel="noopener">
-                <div class="br-project-top">
-                    <span class="br-project-name">phonecam</span>
-                    <span class="br-pill">Rust</span>
-                </div>
-                <p>High-performance smartphone webcam virtual device manager for Omarchy Linux.</p>
-            </a>
+            </article>
+            {% endif %}
+            {% endfor %}
         </div>
     </section>
+    {% endif %}
 
     {% if content_list | length > 0 %}
     <section class="br-section">
@@ -125,6 +110,51 @@
             {% endfor %}
         </div>
     </section>
+    {% endif %}
+</div>
+
+{% elif current_page == "projects.html" %}
+
+<div class="br-content-body">
+    <div class="br-section-head" style="margin-bottom: 0.5rem;">
+        <h1 class="br-list-heading" style="margin: 0;">Projects</h1>
+    </div>
+    <p class="br-page-lead">Each project has its own dedicated write-up along with direct links to the project home and GitHub repository.</p>
+
+    <div class="br-project-grid br-project-grid-page">
+        {% for project in content_list %}
+        <article class="br-project-card">
+            <div class="br-project-top">
+                <a class="br-project-name" href="{{ url_for(path=project.slug ~ '.html') }}">{{ project.title }}</a>
+                {% if project.extra.language %}
+                <span class="br-pill">{{ project.extra.language }}</span>
+                {% endif %}
+            </div>
+            <p>{{ project.description }}</p>
+            {% if project.tags %}
+            <div class="br-post-tags">
+                {% for tag in project.tags[:4] %}
+                <a href="{{ url_for(path='tag-' ~ tag | trim | slugify ~ '.html') }}" class="br-tag">#{{ tag }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="br-project-actions">
+                <a class="br-card-link br-card-link-primary" href="{{ url_for(path=project.slug ~ '.html') }}">Read post →</a>
+                <div class="br-project-ext-links">
+                    {% if project.extra.home_url %}
+                    <a class="br-card-link" href="{{ project.extra.home_url }}" target="_blank" rel="noopener">Project Home ↗</a>
+                    {% endif %}
+                    {% if project.extra.repo_url %}
+                    <a class="br-card-link" href="{{ project.extra.repo_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% if total_pages is defined and total_pages > 1 %}
+        {% include "pagination.html" ignore missing %}
     {% endif %}
 </div>
 

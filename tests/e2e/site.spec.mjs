@@ -55,10 +55,19 @@ test("renders homepage, loads GitHub avatar, toggles theme, and navigates all ma
     const darkThemeAgain = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.equal(darkThemeAgain, "dark");
 
-    // Navigate to Projects
+    // Navigate to Projects and open a project blog post card
     await page.click('#br-nav-tabs a[data-tab-url="projects.html"]');
     await page.waitForURL("**/projects.html");
-    assert.match((await page.textContent("main")) || "", /soundthis/);
+    assert.match((await page.textContent("main")) || "", /SoundThis/);
+    const cardCount = await page.locator(".br-project-card").count();
+    assert.ok(cardCount >= 6, `Expected at least 6 project cards, got ${cardCount}`);
+
+    // Open individual project blog post and verify redirect banner to Project Home & GitHub
+    await page.click('a.br-project-name[href*="projects-whatshide.html"]');
+    await page.waitForURL("**/projects-whatshide.html");
+    const bannerText = await page.locator(".br-project-banner").textContent();
+    assert.match(bannerText || "", /Visit Project Home/);
+    assert.match(bannerText || "", /View on GitHub/);
 
     // Navigate to Resume
     await page.click('#br-nav-tabs a[data-tab-url="resume.html"]');

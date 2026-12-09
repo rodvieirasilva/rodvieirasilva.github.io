@@ -66,6 +66,27 @@
   {% endif %}
 
   {% include "content_title.html" ignore missing %}
+  {% if content.extra.repo_url or content.extra.home_url %}
+  <div class="br-project-banner">
+    <div class="br-project-banner-info">
+      {% if content.extra.language %}
+      <span class="br-pill">{{ content.extra.language }}</span>
+      {% endif %}
+      {% if content.description %}
+      <p class="br-project-banner-desc">{{ content.description }}</p>
+      {% endif %}
+    </div>
+    <div class="br-project-banner-links">
+      {% if content.extra.home_url %}
+      <a href="{{ content.extra.home_url }}" target="_blank" rel="noopener" class="br-btn br-btn-primary">Visit Project Home ↗</a>
+      {% endif %}
+      {% if content.extra.repo_url %}
+      <a href="{{ content.extra.repo_url }}" target="_blank" rel="noopener" class="br-btn {% if content.extra.home_url %}br-btn-ghost{% else %}br-btn-primary{% endif %}">View on GitHub ↗</a>
+      {% endif %}
+      <a href="{{ url_for(path='projects.html') }}" class="br-btn br-btn-ghost">← All Projects</a>
+    </div>
+  </div>
+  {% endif %}
   {% if content.series %}
   <div class="content-series">
     <p><small>Published as part of '<a href="{{ url_for(path='series-' ~ content.series ~ '.html') }}">{{ series_display_name(series=content.series) }}</a>' series.</small></p>

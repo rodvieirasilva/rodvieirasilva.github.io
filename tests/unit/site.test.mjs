@@ -38,30 +38,39 @@ test("generates required pages, feeds, sitemap, and manifest", () => {
   }
 });
 
-test("marmite.json contains expected site metadata, pages, and posts", () => {
+test("marmite.json contains expected site metadata, pages, and project blog posts", () => {
   const manifest = JSON.parse(readSiteFile("marmite.json"));
   assert.equal(manifest.config.name, "Rodrigo Vieira da Silva");
   assert.equal(manifest.config.url, "https://rodvieirasilva.github.io");
 
   const pageSlugs = manifest.pages.map((p) => p.slug);
-  assert.ok(pageSlugs.includes("projects"));
   assert.ok(pageSlugs.includes("resume"));
   assert.ok(pageSlugs.includes("about"));
-  assert.ok(manifest.posts.length >= 1, "Expected at least one blog post");
+
+  const projectPosts = manifest.posts.filter((p) => p.stream === "projects");
+  assert.ok(projectPosts.length >= 6, `Expected at least 6 project posts, got ${projectPosts.length}`);
+  assert.ok(projectPosts.some((p) => p.slug === "projects-soundthis"));
+  assert.ok(projectPosts.some((p) => p.slug === "projects-whatshide"));
+  assert.ok(projectPosts.some((p) => p.slug === "projects-pje-fluxo"));
 });
 
-test("homepage and portfolio include key projects and Blue Romantic theme", () => {
+test("homepage and projects stream render project cards linking to posts and repos", () => {
   const indexHtml = readSiteFile("index.html");
   assert.match(indexHtml, /Rodrigo Vieira da Silva/);
   assert.match(indexHtml, /static\/avatar\.jpg/);
-  assert.match(indexHtml, /soundthis/);
-  assert.match(indexHtml, /whatshide/);
-  assert.match(indexHtml, /pje-fluxo/);
+  assert.match(indexHtml, /projects-soundthis\.html/);
+  assert.match(indexHtml, /projects-whatshide\.html/);
+  assert.match(indexHtml, /projects-pje-fluxo\.html/);
+  assert.match(indexHtml, /https:\/\/github\.com\/rodvieirasilva\/soundthis/);
 
   const projectsHtml = readSiteFile("projects.html");
   for (const repo of ["soundthis", "mymessages", "phonecam", "whatshide", "pje-fluxo", "uback"]) {
     assert.match(projectsHtml, new RegExp(repo), `Expected project ${repo} on projects.html`);
   }
+
+  const whatshidePost = readSiteFile("projects-whatshide.html");
+  assert.match(whatshidePost, /Visit Project Home/);
+  assert.match(whatshidePost, /View on GitHub/);
 });
 
 test("resume page includes work history and education without exposing private phone numbers", () => {

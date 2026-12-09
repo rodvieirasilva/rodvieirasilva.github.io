@@ -83,24 +83,24 @@ async function generateGif() {
       await page.waitForTimeout(300);
       await captureFrame(page, 1.5);
 
-      // 4. Toggle back to Midnight Dark Mode and visit Projects
+      // 4. Toggle back to Midnight Dark Mode and visit Projects cards
       await page.click("#br-theme-toggle");
       await page.click('#br-nav-tabs a[data-tab-url="projects.html"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
       await captureFrame(page, 1.8);
 
-      // 5. Visit Resume
-      await page.click('#br-nav-tabs a[data-tab-url="resume.html"]');
+      // 5. Open a Project Blog Post (WhatsHide)
+      await page.click('a.br-project-name[href*="projects-whatshide.html"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
       await captureFrame(page, 1.8);
 
-      // 6. Visit About
-      await page.click('#br-nav-tabs a[data-tab-url="about.html"]');
+      // 6. Visit Resume
+      await page.click('#br-nav-tabs a[data-tab-url="resume.html"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
-      await captureFrame(page, 1.6);
+      await captureFrame(page, 1.8);
     });
 
     const concatLines = frames.flatMap((f) => [
