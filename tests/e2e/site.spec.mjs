@@ -33,6 +33,11 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     await page.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
     await page.waitForSelector(".br-hero-title");
 
+    // Verify dynamic years of experience (currentYear - 2011)
+    const expectedYears = String(new Date().getFullYear() - 2011);
+    const renderedYears = await page.locator('[data-years-since="2011"]').first().textContent();
+    assert.equal(renderedYears, expectedYears, "Years of experience should dynamically calculate now - 2011");
+
     // Verify avatar loaded cleanly
     const avatarLoaded = await page.evaluate(() => {
       const img = document.querySelector(".br-avatar");

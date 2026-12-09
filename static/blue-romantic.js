@@ -73,7 +73,18 @@
     }
   }
 
+  function updateDynamicYears() {
+    var currentYear = new Date().getFullYear();
+    document.querySelectorAll("[data-years-since]").forEach(function (el) {
+      var startYear = parseInt(el.getAttribute("data-years-since"), 10);
+      if (!isNaN(startYear) && currentYear >= startYear) {
+        el.textContent = String(currentYear - startYear);
+      }
+    });
+  }
+
   function init() {
+    updateDynamicYears();
     var currentTheme = localStorage.getItem("br-theme") || "dark";
     applyTheme(currentTheme);
 

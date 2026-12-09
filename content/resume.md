@@ -10,7 +10,7 @@ description: Professional history, education, honors, and technical skills of Ro
 
 ## Summary
 
-Computer Engineer with over **15 years of experience** developing and deploying scalable solutions across financial, legal, cloud, and technology industries. Experienced in cloud infrastructure (**AWS**, **GCP**), **CI/CD** pipelines, microservices architecture, database optimization, and AI-enabled developer tooling. Fluent in **Python**, **Java**, **Go**, **C#**, **TypeScript/JavaScript**, **Rust**, **Docker**, and **Kubernetes**, with a background in leading development teams and Agile delivery.
+Computer Engineer with over **<span data-years-since="2011">15</span> years of experience** developing and deploying scalable solutions across financial, legal, cloud, and technology industries. Experienced in cloud infrastructure (**AWS**, **GCP**), **CI/CD** pipelines, microservices architecture, database optimization, and AI-enabled developer tooling. Fluent in **Python**, **Java**, **Go**, **C#**, **TypeScript/JavaScript**, **Rust**, **Docker**, and **Kubernetes**, with a background in leading development teams and Agile delivery.
 
 ---
 
