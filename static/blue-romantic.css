@@ -731,6 +731,58 @@ article table {
   border-color: var(--br-border);
 }
 
+/* Pagination & Group Archive */
+.br-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--br-border);
+}
+
+.br-pagination-slot {
+  flex: 1;
+  display: flex;
+}
+
+.br-pagination-slot-right {
+  justify-content: flex-end;
+}
+
+.br-pagination-info {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--br-text-muted);
+  white-space: nowrap;
+}
+
+.br-group-details {
+  margin-bottom: 1rem;
+}
+
+.br-group-list {
+  list-style: none;
+  padding: 0.5rem 0 0;
+  margin: 0;
+}
+
+.br-group-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--br-border);
+  list-style: none;
+}
+
+.br-group-list li:last-child {
+  border-bottom: none;
+}
+
 /* Footer */
 .br-footer {
   padding-bottom: 2.5rem;

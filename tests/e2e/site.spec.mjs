@@ -80,13 +80,32 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     await page.click('#br-nav-tabs a[data-tab-key="projects"]');
     await page.waitForURL("**/projects.html");
     const visibleEnCards = await page.locator('.br-project-card[data-item-lang="en"]').count();
-    assert.ok(visibleEnCards >= 6, `Expected at least 6 EN project cards, got ${visibleEnCards}`);
+    assert.ok(visibleEnCards >= 4, `Expected at least 4 EN project cards on page 1, got ${visibleEnCards}`);
 
+    // Verify Projects pagination works (Next -> projects-2.html)
+    await page.click(".br-page-next");
+    await page.waitForURL("**/projects-2.html");
+    const page2Cards = await page.locator(".br-project-card").count();
+    assert.ok(page2Cards > 0, "Expected project cards on projects-2.html");
+
+    // Navigate back to page 1 and open WhatsHide project post
+    await page.click(".br-page-prev");
+    await page.waitForURL(/\/projects(-1)?\.html$/);
     await page.click('a.br-project-name[href*="projects-whatshide.html"]');
     await page.waitForURL("**/projects-whatshide.html");
     const bannerText = await page.locator(".br-project-banner").textContent();
     assert.match(bannerText || "", /Visit Project Home/);
     assert.match(bannerText || "", /View on GitHub/);
+
+    // Navigate to All Posts (paginated) and verify Next -> author-rodvieirasilva-2.html
+    await page.click('#br-nav-tabs a[data-tab-key="posts"]');
+    await page.waitForURL("**/author-rodvieirasilva.html");
+    const page1Posts = await page.locator(".br-post-row").count();
+    assert.equal(page1Posts, 10, `Expected 10 posts on page 1, got ${page1Posts}`);
+    await page.click(".br-page-next");
+    await page.waitForURL("**/author-rodvieirasilva-2.html");
+    const page2Posts = await page.locator(".br-post-row").count();
+    assert.ok(page2Posts > 0, "Expected posts on page 2 of All Posts");
 
     assert.deepEqual(pageErrors, []);
   } finally {

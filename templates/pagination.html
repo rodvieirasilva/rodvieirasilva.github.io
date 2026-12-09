@@ -1,17 +1,22 @@
-<div class="pagination">
-    <nav>
-        <ul>
+<nav class="br-pagination" aria-label="Pagination">
+    <div class="br-pagination-slot">
         {% if previous_page %}
-            <li><a href="{{url_for(path=previous_page)}}"><strong>&larr;</strong></a></li>
+        <a href="{{ url_for(path=previous_page) }}" class="br-btn br-btn-ghost br-page-prev">
+            <span data-lang-block="en">&larr; Previous</span>
+            <span data-lang-block="pt">&larr; Anterior</span>
+        </a>
         {% endif %}
-        </ul>
-        <ul>
-            <li><small>{{current_page_number}}/{{total_pages}}</small></li>
-        </ul>
-        <ul>
+    </div>
+    <div class="br-pagination-info">
+        <span data-lang-block="en">Page {{ current_page_number }} of {{ total_pages }}</span>
+        <span data-lang-block="pt">Página {{ current_page_number }} de {{ total_pages }}</span>
+    </div>
+    <div class="br-pagination-slot br-pagination-slot-right">
         {% if next_page %}
-            <li><a href="{{url_for(path=next_page)}}"><strong>&rarr;</strong></a></li>
+        <a href="{{ url_for(path=next_page) }}" class="br-btn br-btn-ghost br-page-next">
+            <span data-lang-block="en">Next &rarr;</span>
+            <span data-lang-block="pt">Próxima &rarr;</span>
+        </a>
         {% endif %}
-        </ul>
-    </nav>
-</div>
+    </div>
+</nav>

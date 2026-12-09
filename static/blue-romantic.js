@@ -7,7 +7,7 @@
       projects: "Projects",
       resume: "Resume",
       about: "About",
-      writing: "Writing",
+      posts: "Posts",
       search_title: "Search",
       search_placeholder: "Search posts, projects, resume...",
       lang_badge: "🇺🇸 EN",
@@ -17,7 +17,7 @@
       projects: "Projetos",
       resume: "Currículo",
       about: "Sobre",
-      writing: "Textos",
+      posts: "Posts",
       search_title: "Buscar",
       search_placeholder: "Buscar posts, projetos, currículo...",
       lang_badge: "🇧🇷 PT-BR",
@@ -126,7 +126,8 @@
         (path === "" && target === "index.html") ||
         (key === "resume" && path === "resume-pt.html") ||
         (key === "about" && path === "about-pt.html") ||
-        (key === "projects" && path.indexOf("projects-") === 0);
+        (key === "projects" && path.indexOf("projects") === 0) ||
+        (key === "posts" && (path.indexOf("author-rodvieirasilva") === 0 || path.indexOf("archive") === 0));
       if (isMatch) {
         tab.classList.add("is-active");
       }

@@ -131,8 +131,8 @@
         <div class="br-section-head">
             <h2 data-lang-block="en">Recent Writing</h2>
             <h2 data-lang-block="pt">Textos Recentes</h2>
-            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="en">Archive →</a>
-            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="pt">Arquivo →</a>
+            <a href="{{ url_for(path='author-rodvieirasilva.html') }}" class="br-more-link" data-lang-block="en">All posts →</a>
+            <a href="{{ url_for(path='author-rodvieirasilva.html') }}" class="br-more-link" data-lang-block="pt">Todos os posts →</a>
         </div>
         <div class="br-posts-list">
             {% for content in content_list %}
@@ -166,7 +166,7 @@
     {% endif %}
 </div>
 
-{% elif current_page == "projects.html" %}
+{% elif current_page is starting_with(pat="projects") %}
 
 <div class="br-content-body">
     <div class="br-section-head" style="margin-bottom: 0.5rem;">
@@ -232,15 +232,17 @@
     {% endif %}
 
     {% if author is defined %}
-    <div class="br-hero-profile" style="margin-top: 0; padding-left: 0; padding-right: 0; margin-bottom: 1.5rem;">
-        <div class="br-avatar-wrap">
-            <img src="{{ url_for(path=author.avatar) }}" alt="{{ author.name }}" class="br-avatar" width="112" height="112" style="width: 112px; height: 112px;" />
-        </div>
-        <div class="br-hero-meta" style="padding-top: 0;">
-            <h1 class="br-hero-title" style="font-size: 1.75rem;">{{ author.name }}</h1>
-            <p class="br-hero-location">{{ author.bio }}</p>
+    <div class="br-section-head" style="margin-bottom: 0.5rem;">
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="en">All Posts</h1>
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="pt">Todos os Posts</h1>
+        <div class="br-project-ext-links">
+            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="en">By Year &rarr;</a>
+            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="pt">Por Ano &rarr;</a>
+            <a href="{{ url_for(path='tags.html') }}" class="br-more-link">Tags &rarr;</a>
         </div>
     </div>
+    <p class="br-page-lead" data-lang-block="en">Complete paginated list of all blog posts and project write-ups.</p>
+    <p class="br-page-lead" data-lang-block="pt">Lista paginada completa com todos os posts e artigos de projetos.</p>
     {% endif %}
 
     <div class="br-posts-list">
