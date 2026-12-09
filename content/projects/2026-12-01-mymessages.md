@@ -1,7 +1,7 @@
 ---
 title: mymessages
 slug: mymessages
-date: 2026-12-01
+date: 2026-12-06
 tags: rust, sqlite, mcp, local-first
 description: Local-first personal messaging vault, Maildir RFC 5322 archiver, and hybrid SQLite FTS5 + vector search engine with native MCP support.
 extra:

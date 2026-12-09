@@ -1,7 +1,7 @@
 ---
 title: phonecam
 slug: phonecam-pt
-date: 2026-11-17
+date: 2026-12-04
 language: pt
 translates: projects-phonecam
 tags: rust, linux, webcam, omarchy, v4l2, gtk4, scrcpy

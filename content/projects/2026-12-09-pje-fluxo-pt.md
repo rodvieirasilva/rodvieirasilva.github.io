@@ -1,7 +1,7 @@
 ---
 title: pje-fluxo
 slug: pje-fluxo-pt
-date: 2026-12-09
+date: 2026-12-03
 language: pt
 translates: projects-pje-fluxo
 tags: javascript, jbpm, xml, pje
@@ -11,7 +11,7 @@ extra:
   repo_url: https://github.com/rodvieirasilva/pje-fluxo
   image: static/projects/pje-fluxo.png
   technologies: ["JavaScript", "Monaco Editor", "vis-network", "jBPM XML", "Playwright", "mise", "GitHub Actions"]
-  featured: true
+  featured: false
 ---
 
 **pje-fluxo** é um editor e visualizador interativo no navegador para definições de fluxos **jBPM XML** utilizadas no **PJe (Processo Judicial Eletrônico)**.

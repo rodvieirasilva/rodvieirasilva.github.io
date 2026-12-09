@@ -472,6 +472,7 @@ a:hover {
 .br-more-link {
   font-size: 0.92rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Featured Projects Grid */
@@ -574,7 +575,22 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.br-project-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.br-badge-highlight {
+  background: rgba(125, 174, 255, 0.24);
+  border-color: var(--br-accent);
+  color: var(--br-heading);
+  font-weight: 600;
 }
 
 .br-project-name {
@@ -599,22 +615,24 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem;
   padding-top: 0.7rem;
   margin-top: 0.25rem;
   border-top: 1px solid var(--br-border);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
 }
 
 .br-project-ext-links {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
+  flex-shrink: 0;
 }
 
 .br-card-link {
   font-weight: 600;
   color: var(--br-text-muted);
+  white-space: nowrap;
 }
 
 .br-card-link:hover,
@@ -737,8 +755,8 @@ article table {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1.25rem;
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--br-border);
 }
 

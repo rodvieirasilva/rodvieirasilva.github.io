@@ -1,7 +1,7 @@
 ---
 title: mymessages
 slug: mymessages-pt
-date: 2026-12-01
+date: 2026-12-06
 language: pt
 translates: projects-mymessages
 tags: rust, sqlite, mcp, local-first

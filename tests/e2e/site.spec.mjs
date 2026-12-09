@@ -81,11 +81,11 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     await page.waitForURL("**/resume.html");
     assert.match((await page.textContent("main")) || "", /Work Experience/);
 
-    // Navigate to Projects and open a project blog post card
+    // Navigate to Projects and verify 6 EN cards per page (full 3x2 grid)
     await page.click('#br-nav-tabs a[data-tab-key="projects"]');
     await page.waitForURL("**/projects.html");
     const visibleEnCards = await page.locator('.br-project-card[data-item-lang="en"]').count();
-    assert.ok(visibleEnCards >= 4, `Expected at least 4 EN project cards on page 1, got ${visibleEnCards}`);
+    assert.equal(visibleEnCards, 6, `Expected 6 EN project cards on page 1, got ${visibleEnCards}`);
 
     // Verify Projects pagination works (Next -> projects-2.html)
     await page.click(".br-page-next");
@@ -101,12 +101,13 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     const bannerText = await page.locator(".br-project-banner").textContent();
     assert.match(bannerText || "", /Visit Project Home/);
     assert.match(bannerText || "", /View on GitHub/);
+    assert.match(bannerText || "", /1,000\+ users/);
 
     // Navigate to All Posts (paginated) and verify Next -> author-rodvieirasilva-2.html
     await page.click('#br-nav-tabs a[data-tab-key="posts"]');
     await page.waitForURL("**/author-rodvieirasilva.html");
     const page1Posts = await page.locator(".br-post-row").count();
-    assert.equal(page1Posts, 10, `Expected 10 posts on page 1, got ${page1Posts}`);
+    assert.equal(page1Posts, 12, `Expected 12 posts on page 1, got ${page1Posts}`);
     await page.click(".br-page-next");
     await page.waitForURL("**/author-rodvieirasilva-2.html");
     const page2Posts = await page.locator(".br-post-row").count();

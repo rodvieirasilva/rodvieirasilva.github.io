@@ -1,7 +1,7 @@
 ---
 title: SoundThis
 slug: soundthis-pt
-date: 2026-11-16
+date: 2026-12-05
 language: pt
 translates: projects-soundthis
 tags: rust, linux, audio, omarchy, docker, openapi

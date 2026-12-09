@@ -91,9 +91,14 @@
                 <div class="br-project-card-body">
                     <div class="br-project-top">
                         <a class="br-project-name" href="{{ url_for(path=project.slug ~ '.html') }}">{{ project.title }}</a>
-                        {% if project.extra.language %}
-                        <span class="br-pill">{{ project.extra.language }}</span>
-                        {% endif %}
+                        <div class="br-project-badges">
+                            {% if project.extra.badge %}
+                            <span class="br-pill br-badge-highlight">{{ project.extra.badge }}</span>
+                            {% endif %}
+                            {% if project.extra.language %}
+                            <span class="br-pill">{{ project.extra.language }}</span>
+                            {% endif %}
+                        </div>
                     </div>
                     <p>{{ project.description }}</p>
                     {% if project.extra.technologies %}
@@ -187,9 +192,14 @@
             <div class="br-project-card-body">
                 <div class="br-project-top">
                     <a class="br-project-name" href="{{ url_for(path=project.slug ~ '.html') }}">{{ project.title }}</a>
-                    {% if project.extra.language %}
-                    <span class="br-pill">{{ project.extra.language }}</span>
-                    {% endif %}
+                    <div class="br-project-badges">
+                        {% if project.extra.badge %}
+                        <span class="br-pill br-badge-highlight">{{ project.extra.badge }}</span>
+                        {% endif %}
+                        {% if project.extra.language %}
+                        <span class="br-pill">{{ project.extra.language }}</span>
+                        {% endif %}
+                    </div>
                 </div>
                 <p>{{ project.description }}</p>
                 {% if project.extra.technologies %}

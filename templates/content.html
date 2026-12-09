@@ -75,9 +75,14 @@
     </div>
     {% endif %}
     <div class="br-project-banner-info">
-      {% if content.extra.language %}
-      <span class="br-pill">{{ content.extra.language }}</span>
-      {% endif %}
+      <div class="br-project-badges">
+        {% if content.extra.badge %}
+        <span class="br-pill br-badge-highlight">{{ content.extra.badge }}</span>
+        {% endif %}
+        {% if content.extra.language %}
+        <span class="br-pill">{{ content.extra.language }}</span>
+        {% endif %}
+      </div>
       {% if content.description %}
       <p class="br-project-banner-desc">{{ content.description }}</p>
       {% endif %}

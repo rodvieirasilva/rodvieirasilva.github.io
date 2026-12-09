@@ -1,7 +1,7 @@
 ---
 title: SoundThis
 slug: soundthis
-date: 2026-11-16
+date: 2026-12-05
 tags: rust, linux, audio, omarchy, docker, openapi
 description: Real-time desktop audio streaming server for Omarchy Linux with ultra-low latency (~30–50ms) over WebSockets and Web Audio API.
 extra:
