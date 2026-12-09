@@ -69,12 +69,24 @@
   {% if content.extra.repo_url or content.extra.home_url %}
   {% set is_pt = content.language and content.language == "pt" %}
   <div class="br-project-banner">
+    {% if content.extra.image %}
+    <div class="br-project-banner-media">
+      <img src="{{ url_for(path=content.extra.image) }}" alt="{{ content.title }}" class="br-project-banner-img" />
+    </div>
+    {% endif %}
     <div class="br-project-banner-info">
       {% if content.extra.language %}
       <span class="br-pill">{{ content.extra.language }}</span>
       {% endif %}
       {% if content.description %}
       <p class="br-project-banner-desc">{{ content.description }}</p>
+      {% endif %}
+      {% if content.extra.technologies %}
+      <div class="br-tech-list" style="margin-top: 0.65rem;">
+        {% for tech in content.extra.technologies %}
+        <span class="br-tech-pill">{{ tech }}</span>
+        {% endfor %}
+      </div>
       {% endif %}
     </div>
     <div class="br-project-banner-links">

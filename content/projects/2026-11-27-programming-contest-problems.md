@@ -7,6 +7,7 @@ description: Original collection of algorithm and logic problems created for pro
 extra:
   language: C++ / Python
   repo_url: https://github.com/rodvieirasilva/programming-contest-problems
+  technologies: ["C++", "Python", "Algorithms", "Data Structures", "Competitive Programming"]
   featured: false
 ---
 

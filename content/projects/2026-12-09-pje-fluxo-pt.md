@@ -9,6 +9,8 @@ description: Editor e visualizador interativo em grafo de fluxos jBPM XML do PJe
 extra:
   language: JavaScript
   repo_url: https://github.com/rodvieirasilva/pje-fluxo
+  image: static/projects/pje-fluxo.png
+  technologies: ["JavaScript", "Monaco Editor", "vis-network", "jBPM XML", "Playwright", "mise", "GitHub Actions"]
   featured: true
 ---
 

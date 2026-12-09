@@ -10,6 +10,7 @@ extra:
   language: TypeScript
   repo_url: https://github.com/rodvieirasilva/vite-ts-tanstackquery-tailwind-example
   home_url: https://stackblitz.com/edit/vitejs-vite-jrwphk
+  technologies: ["TypeScript", "React", "Vite", "TanStack Query", "Tailwind CSS"]
   featured: false
 ---
 

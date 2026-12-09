@@ -83,7 +83,7 @@ Software Engineer with over **14 years of experience** developing and deploying 
 
 ## Education
 
-- **MBA in Project Management** — **USP/Esalq** *(Apr 2025 – Nov 2026)*
+- **MBA in Project Management** — **USP/Esalq** *(Apr 2025 – Nov 2026 · Completed)*
 - **B.S. in Computer Engineering** — **FACENS (Sorocaba College of Engineering)** *(2011 – 2015)*
   - Full scholarship · Class speaker · Head of the class
 - **Guest Master Degree Courses** — **UFSCar (Federal University of São Carlos)** *(2016 – 2017)*
@@ -110,4 +110,4 @@ Software Engineer with over **14 years of experience** developing and deploying 
 | **Frontend & UI** | React, Next.js, Vite, Angular, HTMX, ElasticUI, AgGrid, Flutter |
 | **Data & Search** | PostgreSQL, SQL Server, Oracle, SQLite, Redis, Elasticsearch, Apache Solr, AWS CloudSearch, Lucene |
 | **AI & ML** | MCP (Model Context Protocol), AWS Bedrock, Scikit-learn, TensorFlow, SpaCy, NLP, OCR (Tesseract) |
-| **Engineering** | Clean Code, DDD, OOP, Design Patterns, FinOps, Agile/Scrum, JUnit, pytest, Playwright |
+| **Engineering & Management** | Project Management, Cloud Infrastructure & FinOps, Decision Analysis (MCDA), Clean Code, DDD, OOP, Design Patterns, Agile/Scrum, JUnit, pytest, Playwright |

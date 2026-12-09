@@ -74,17 +74,23 @@ test("integrated search_index.json indexes EN, PT-BR, projects, and resume", () 
   assert.ok(slugs.has("projects-pje-fluxo-pt"), "Expected projects-pje-fluxo-pt in search_index.json");
 });
 
-test("homepage and projects stream render project cards linking to posts and repos", () => {
+test("homepage and projects stream render project cards with images, techs, TCC quotes, and clean footer", () => {
   const indexHtml = readSiteFile("index.html");
   assert.match(indexHtml, /Rodrigo Vieira da Silva/);
   assert.match(indexHtml, /static\/avatar\.jpg/);
   assert.match(indexHtml, /projects-soundthis\.html/);
   assert.match(indexHtml, /projects-soundthis-pt\.html/);
-  assert.match(indexHtml, /https:\/\/github\.com\/rodvieirasilva\/soundthis/);
+  assert.match(indexHtml, /static\/projects\/soundthis\.png/);
+  assert.match(indexHtml, /Lotfi A\. Zadeh/);
+  assert.match(indexHtml, /Shakespeare/);
+  assert.match(indexHtml, /Proverbs 19:8/);
+  assert.match(indexHtml, /Provérbios 19:8/);
+  assert.doesNotMatch(indexHtml, /Built with.*Blue Romantic/);
 
   const whatshidePost = readSiteFile("projects-whatshide.html");
   assert.match(whatshidePost, /Visit Project Home/);
   assert.match(whatshidePost, /View on GitHub/);
+  assert.match(whatshidePost, /static\/projects\/whatshide\.png/);
 
   const whatshidePtPost = readSiteFile("projects-whatshide-pt.html");
   assert.match(whatshidePtPost, /Visitar Página do Projeto/);

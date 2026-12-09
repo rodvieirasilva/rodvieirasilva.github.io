@@ -9,6 +9,8 @@ description: Gerenciador de dispositivo virtual de webcam de alta performance em
 extra:
   language: Rust
   repo_url: https://github.com/rodvieirasilva/phonecam
+  image: static/projects/phonecam.png
+  technologies: ["Rust", "Linux", "V4L2", "Virtual Webcam", "Omarchy"]
   featured: true
 ---
 

@@ -255,7 +255,7 @@ a:hover {
 
 .br-hero-cover {
   position: relative;
-  height: 190px;
+  height: 205px;
   background: var(--br-hero-cover);
   overflow: hidden;
 }
@@ -264,13 +264,61 @@ a:hover {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(2px 2px at 14% 28%, rgba(255, 255, 255, 0.72), transparent),
-    radial-gradient(1.5px 1.5px at 32% 62%, rgba(215, 232, 255, 0.65), transparent),
-    radial-gradient(2px 2px at 54% 24%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 72% 48%, rgba(220, 214, 255, 0.7), transparent),
-    radial-gradient(2px 2px at 88% 30%, rgba(255, 255, 255, 0.78), transparent),
-    radial-gradient(1.5px 1.5px at 66% 74%, rgba(255, 255, 255, 0.55), transparent);
-  opacity: 0.9;
+    radial-gradient(2px 2px at 6% 18%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 11% 62%, rgba(215, 232, 255, 0.72), transparent),
+    radial-gradient(2.2px 2.2px at 16% 32%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 22% 76%, rgba(190, 214, 255, 0.65), transparent),
+    radial-gradient(1.8px 1.8px at 27% 22%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 33% 54%, rgba(215, 232, 255, 0.7), transparent),
+    radial-gradient(2.4px 2.4px at 39% 16%, rgba(235, 244, 255, 0.92), transparent),
+    radial-gradient(1.2px 1.2px at 44% 72%, rgba(220, 214, 255, 0.68), transparent),
+    radial-gradient(2px 2px at 51% 28%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 57% 66%, rgba(200, 224, 255, 0.72), transparent),
+    radial-gradient(2.5px 2.5px at 63% 19%, rgba(255, 255, 255, 0.92), transparent),
+    radial-gradient(1.4px 1.4px at 70% 48%, rgba(220, 214, 255, 0.76), transparent),
+    radial-gradient(2px 2px at 77% 24%, rgba(255, 255, 255, 0.86), transparent),
+    radial-gradient(1.5px 1.5px at 84% 68%, rgba(215, 232, 255, 0.68), transparent),
+    radial-gradient(2.2px 2.2px at 91% 20%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.3px 1.3px at 95% 56%, rgba(220, 214, 255, 0.75), transparent);
+  opacity: 0.95;
+}
+
+.br-hero-stars-2 {
+  background-image:
+    radial-gradient(1px 1px at 9% 44%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 19% 14%, rgba(200, 224, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 29% 82%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.6px 1.6px at 36% 38%, rgba(220, 214, 255, 0.78), transparent),
+    radial-gradient(1px 1px at 47% 12%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 53% 84%, rgba(200, 224, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 61% 42%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.8px 1.8px at 68% 76%, rgba(220, 214, 255, 0.72), transparent),
+    radial-gradient(1px 1px at 74% 12%, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(1.5px 1.5px at 81% 38%, rgba(200, 224, 255, 0.76), transparent),
+    radial-gradient(1.2px 1.2px at 88% 80%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.6px 1.6px at 96% 32%, rgba(235, 244, 255, 0.8), transparent);
+  opacity: 0.85;
+}
+
+.br-hero-ascii {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  color: rgba(226, 238, 255, 0.42);
+  text-shadow: 0 0 12px rgba(154, 193, 255, 0.45);
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+  overflow: hidden;
+  z-index: 1;
 }
 
 .br-hero-glow {
@@ -442,14 +490,79 @@ a:hover {
 .br-project-card {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  padding: 1.2rem 1.3rem;
+  padding: 0;
   margin: 0;
   border-radius: 14px;
   background: var(--br-surface-elevated);
   border: 1px solid var(--br-border);
   color: var(--br-text);
+  overflow: hidden;
   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.br-project-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgba(8, 16, 34, 0.55);
+  border-bottom: 1px solid var(--br-border);
+}
+
+.br-project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.br-project-card:hover .br-project-thumb img {
+  transform: scale(1.03);
+}
+
+.br-project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem 1.25rem;
+  flex: 1;
+}
+
+.br-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.br-tech-pill {
+  display: inline-block;
+  padding: 0.12rem 0.48rem;
+  border-radius: 6px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--br-text-muted);
+  background: rgba(125, 174, 255, 0.08);
+  border: 1px solid var(--br-border);
+}
+
+.br-project-banner-media {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--br-border);
+  max-height: 360px;
+  background: rgba(8, 16, 34, 0.45);
+}
+
+.br-project-banner-img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .br-project-card:hover {
@@ -720,12 +833,18 @@ html[data-lang="pt"] [data-item-lang="en"] {
   margin-bottom: 0.5rem;
 }
 
+.marmite-search-bar-result {
+  width: 100%;
+  max-height: 55vh !important;
+  overflow-y: auto !important;
+}
+
 #marmite-search-bar-result {
   list-style: none;
   margin: 0.5rem 0 0;
   padding: 0;
-  max-height: 55vh;
-  overflow-y: auto;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 #marmite-search-bar-result li {
@@ -789,6 +908,10 @@ html[data-lang="pt"] [data-item-lang="en"] {
 
   .br-hero-cover {
     height: 140px;
+  }
+
+  .br-hero-ascii {
+    display: none;
   }
 
   .br-hero-profile {

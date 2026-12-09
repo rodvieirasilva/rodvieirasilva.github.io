@@ -9,6 +9,7 @@ description: Widget leve para a barra do Omarchy em notebooks ASUS exibindo temp
 extra:
   language: QML
   repo_url: https://github.com/rodvieirasilva/omarchy-asus-fan
+  technologies: ["QML", "Quickshell", "Omarchy", "Linux hwmon", "udev"]
   featured: false
 ---
 

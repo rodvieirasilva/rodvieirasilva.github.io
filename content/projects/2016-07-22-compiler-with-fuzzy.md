@@ -7,6 +7,8 @@ description: Framework for compiler construction incorporating Fuzzy Logic conce
 extra:
   language: C#
   repo_url: https://github.com/rodvieirasilva/Compiler-With-Fuzzy
+  image: static/projects/compiler-with-fuzzy.png
+  technologies: ["C#", ".NET", "Compilers", "Fuzzy Logic", "Automata", "SQLite"]
   featured: false
 ---
 

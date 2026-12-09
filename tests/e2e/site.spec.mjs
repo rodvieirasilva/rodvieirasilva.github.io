@@ -56,6 +56,8 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     assert.match(searchResultsText || "", /SoundThis/);
     const snippetCount = await page.locator("#marmite-search-bar-result .search-match-snippet mark").count();
     assert.ok(snippetCount > 0, "Expected highlighted <mark> match snippets in search results");
+    const innerOverflowY = await page.evaluate(() => getComputedStyle(document.getElementById("marmite-search-bar-result")).overflowY);
+    assert.equal(innerOverflowY, "visible", "Inner search results list should not create a second scrollbar");
     await page.keyboard.press("Escape");
 
     // Verify language toggle EN -> PT-BR on Homepage

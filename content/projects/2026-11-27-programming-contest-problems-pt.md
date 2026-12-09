@@ -9,6 +9,7 @@ description: Coleção autoral de problemas de algoritmos e lógica criados para
 extra:
   language: C++ / Python
   repo_url: https://github.com/rodvieirasilva/programming-contest-problems
+  technologies: ["C++", "Python", "Algorithms", "Data Structures", "Competitive Programming"]
   featured: false
 ---
 

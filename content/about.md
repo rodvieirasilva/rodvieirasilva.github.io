@@ -15,7 +15,7 @@ My journey started in technical school (**ETEC Fernando Prestes**) and **FACENS*
 - **Systems & Linux Craftsmanship:** Building native utilities in **Rust** and customizing **Omarchy Linux** (Arch + Hyprland + Quickshell).
 - **Cloud & Architecture:** Designing pragmatic distributed systems, serverless backends, and Infrastructure as Code with Terraform, Docker, and Kubernetes.
 - **Applied AI & Developer Productivity:** Integrating **MCP** servers, custom agent skills, and hybrid local search (**SQLite FTS5 + vectors**) into everyday engineering workflows.
-- **Continuous Learning:** Currently pursuing an **MBA in Project Management at USP/Esalq** to bridge deep technical execution with strategic delivery.
+- **Continuous Learning:** Completed an **MBA in Project Management at USP/Esalq** (Apr 2025 – Nov 2026) to bridge deep technical execution with strategic delivery, FinOps, and multicriteria decision-making.
 
 ## Connect
 

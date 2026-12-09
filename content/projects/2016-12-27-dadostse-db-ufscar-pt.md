@@ -9,6 +9,7 @@ description: Projeto de Data Warehouse desenvolvido na UFSCar para importar e an
 extra:
   language: JavaScript
   repo_url: https://github.com/rodvieirasilva/DadosTSE-db-ufscar
+  technologies: ["JavaScript", "Data Warehouse", "ETL", "SQL", "Open Data"]
   featured: false
 ---
 

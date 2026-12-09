@@ -9,6 +9,8 @@ description: Servidor de streaming de áudio em tempo real para Omarchy Linux co
 extra:
   language: Rust
   repo_url: https://github.com/rodvieirasilva/soundthis
+  image: static/projects/soundthis.png
+  technologies: ["Rust", "PipeWire", "WebSockets", "Web Audio API", "GTK4", "Vite", "Omarchy"]
   featured: true
 ---
 

@@ -1,5 +1,5 @@
 name: "Rodrigo Vieira da Silva"
-tagline: "Software Engineer · Full Stack · Cloud, Systems & AI"
+tagline: "Computer Engineer · Full Stack · Cloud, Systems & AI"
 url: "https://rodvieirasilva.github.io"
 https: true
 language: "en"
@@ -15,7 +15,7 @@ publish_urls_json: true
 enable_toolbar: false
 default_date_format: "%b %e, %Y"
 default_author: "rodvieirasilva"
-footer: '<span>© Rodrigo Vieira da Silva · Built with <a href="https://github.com/rochacbruno/marmite" target="_blank" rel="noopener">Marmite</a> &amp; Blue Romantic</span>'
+footer: '<span>© Rodrigo Vieira da Silva · Built with <a href="https://github.com/rochacbruno/marmite" target="_blank" rel="noopener">Marmite</a></span>'
 
 menu:
   - ["Home", "index.html"]

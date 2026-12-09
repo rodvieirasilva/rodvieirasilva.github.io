@@ -7,6 +7,7 @@ description: Data Warehouse project built at UFSCar to ingest and analyze Brazil
 extra:
   language: JavaScript
   repo_url: https://github.com/rodvieirasilva/DadosTSE-db-ufscar
+  technologies: ["JavaScript", "Data Warehouse", "ETL", "SQL", "Open Data"]
   featured: false
 ---
 

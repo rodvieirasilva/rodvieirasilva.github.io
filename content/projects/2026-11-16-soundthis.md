@@ -7,6 +7,8 @@ description: Real-time desktop audio streaming server for Omarchy Linux with ult
 extra:
   language: Rust
   repo_url: https://github.com/rodvieirasilva/soundthis
+  image: static/projects/soundthis.png
+  technologies: ["Rust", "PipeWire", "WebSockets", "Web Audio API", "GTK4", "Vite", "Omarchy"]
   featured: true
 ---
 

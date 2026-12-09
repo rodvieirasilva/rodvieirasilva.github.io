@@ -1,8 +1,8 @@
 ## Hello, I'm Rodrigo
 
-I am a **Computer Engineer** and **Software Engineer** from Brazil with over **14 years of experience** designing, building, and scaling software across financial, legal, cloud, and developer-tooling domains.
+I am a **Computer Engineer** from Brazil with over **14 years of experience** designing, building, and scaling software across financial, legal, cloud, and technology industries.
 
-Today I work with global distributed teams at **Markmonitor**, building resilient microservices, AWS certificate & DNS compliance systems, and AI-assisted developer workflows with **MCP** and **AWS Bedrock**. Outside of work, I love crafting local-first tools in **Rust**, **TypeScript**, and **Python**, exploring Linux desktop systems (**Omarchy**), and solving algorithmic puzzles.
+Today I work with global distributed teams at **Markmonitor** (across Brazil, Argentina, the United States, and Colombia), building resilient cloud systems, microservices, and developer tooling. Outside of work, I enjoy crafting local-first tools in **Rust**, **TypeScript**, and **Python**, customizing **Omarchy Linux**, and creating competitive programming problems.
 
 ### Engineering Values
 
@@ -11,4 +11,10 @@ Today I work with global distributed teams at **Markmonitor**, building resilien
 - **Automate the repetitive** — CI/CD, IaC, and developer tooling multiply every team's leverage.
 - **Stay curious** — from compilers and competitive programming to cloud FinOps, Rust systems, and applied AI.
 
-> *"Simplicity is prerequisite for reliability."* — Edsger W. Dijkstra
+### Quotes
+
+> *"The one who gets wisdom loves life; the one who cherishes understanding will soon prosper."* — **Proverbs 19:8**
+
+> *"What love can do, that dares love attempt."* — **William Shakespeare**, *Romeo and Juliet*, Act II, Scene II
+
+> *"As complexity rises, precise statements lose meaning and meaningful statements lose precision."* — **Lotfi A. Zadeh**

@@ -85,7 +85,7 @@ Engenheiro de Software com mais de **14 anos de experiência** no desenvolviment
 
 ## Formação Acadêmica
 
-- **MBA em Gestão de Projetos** — **USP/Esalq** *(Abr 2025 – Nov 2026)*
+- **MBA em Gestão de Projetos** — **USP/Esalq** *(Abr 2025 – Nov 2026 · Concluído)*
 - **Bacharelado em Engenharia da Computação** — **FACENS (Faculdade de Engenharia de Sorocaba)** *(2011 – 2015)*
   - Bolsa integral · Orador da turma · Representante de turma
 - **Disciplinas de Mestrado (Aluno Especial)** — **UFSCar (Universidade Federal de São Carlos)** *(2016 – 2017)*
@@ -112,4 +112,4 @@ Engenheiro de Software com mais de **14 anos de experiência** no desenvolviment
 | **Frontend & UI** | React, Next.js, Vite, Angular, HTMX, ElasticUI, AgGrid, Flutter |
 | **Dados & Busca** | PostgreSQL, SQL Server, Oracle, SQLite, Redis, Elasticsearch, Apache Solr, AWS CloudSearch, Lucene |
 | **IA & ML** | MCP (Model Context Protocol), AWS Bedrock, Scikit-learn, TensorFlow, SpaCy, NLP, OCR (Tesseract) |
-| **Engenharia** | Clean Code, DDD, OOP, Design Patterns, FinOps, Agile/Scrum, JUnit, pytest, Playwright |
+| **Engenharia & Gestão** | Gestão de Projetos, Cloud Infrastructure & FinOps, Análise de Decisão Multicritério (MCDA), Clean Code, DDD, OOP, Design Patterns, Agile/Scrum, JUnit, pytest, Playwright |

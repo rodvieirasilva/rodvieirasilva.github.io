@@ -9,6 +9,8 @@ description: Framework em C# para construção de compiladores incorporando conc
 extra:
   language: C#
   repo_url: https://github.com/rodvieirasilva/Compiler-With-Fuzzy
+  image: static/projects/compiler-with-fuzzy.png
+  technologies: ["C#", ".NET", "Compilers", "Fuzzy Logic", "Automata", "SQLite"]
   featured: false
 ---
 

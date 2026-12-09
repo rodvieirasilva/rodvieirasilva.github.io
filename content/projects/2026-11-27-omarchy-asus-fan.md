@@ -7,6 +7,7 @@ description: Lightweight Omarchy bar widget for ASUS laptops displaying live CPU
 extra:
   language: QML
   repo_url: https://github.com/rodvieirasilva/omarchy-asus-fan
+  technologies: ["QML", "Quickshell", "Omarchy", "Linux hwmon", "udev"]
   featured: false
 ---
 

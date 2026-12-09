@@ -10,6 +10,8 @@ extra:
   language: TypeScript
   repo_url: https://github.com/rodvieirasilva/whatshide
   home_url: https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews
+  image: static/projects/whatshide.png
+  technologies: ["TypeScript", "Chrome MV3", "Vite", "Vitest", "Playwright", "Axe WCAG", "i18n"]
   featured: true
 ---
 
