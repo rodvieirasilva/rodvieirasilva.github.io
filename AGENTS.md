@@ -145,5 +145,7 @@ Before committing or cutting a release (see `RELEASE.md` for full details):
 
 1. Run `mise run test` (unit/SEO tests + Playwright desktop/tablet/mobile + WCAG 2.1 AA via `@axe-core/playwright` + zero console warnings/errors + WebMCP).
 2. Run `mise run gitleaks` (must pass with 0 leaks).
-3. Commit to `master`, create an annotated SemVer tag (`git tag -a vX.Y.Z -m "..."`), and push both `master` and the tag.
-4. GitHub Actions automatically verifies, deploys to GitHub Pages, and creates a GitHub Release with grouped commit notes via `scripts/generate-release-notes.mjs`.
+3. Commit and push to `master` — GitHub Actions automatically verifies and deploys `./site` to GitHub Pages (updating the footer commit SHA and UTC timestamp).
+4. **Version tagging (`vX.Y.Z`) is optional for regular posts:**
+   - **New blog post or small content edit:** Pushing to `master` is enough to publish live; tagging is optional unless you want a dedicated GitHub Release and updated footer version tag.
+   - **New feature, new project, or notable site change:** Recommended to create an annotated SemVer tag (`git tag -a vX.Y.Z -m "..."`) and push it (`git push origin vX.Y.Z`) so GitHub Actions publishes a GitHub Release with grouped commit notes via `scripts/generate-release-notes.mjs` and stamps the new tag in the footer.
