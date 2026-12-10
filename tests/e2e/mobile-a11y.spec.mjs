@@ -14,6 +14,11 @@ function resolveChromiumExecutable() {
 }
 
 async function assertNoA11yViolations(page, contextLabel) {
+  // Evaluate the settled state: a theme toggle animates colors for ~180ms and
+  // axe can otherwise snapshot mid-transition and report false contrast errors.
+  await page.addStyleTag({
+    content: "*, *::before, *::after { transition: none !important; animation: none !important; }",
+  });
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

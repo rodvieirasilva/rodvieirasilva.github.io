@@ -20,7 +20,7 @@ XDEvolution (*Sistema de Controle de Vídeo Locadora*) is a desktop application 
 - **SQL Server**, with typed DataSets and a separate database installer (`InstaladorSQLSERVER`).
 - A Visual Studio solution with several projects, a manual database script, and the whole TCC document written in Word.
 
-It is exactly what a 2010 desktop project looked like: no package manager, binaries committed to the repository, and a database connection string in a config file.
+It is exactly what a 2010 desktop project looked like: no package manager, binaries committed to the repository, and a database connection string in a config file. The splash screen even slides its logo into place with a timer-driven animation, a little detail we were proud of at the time.
 
 ## The Hardest Part: Capturing Page Encoding
 

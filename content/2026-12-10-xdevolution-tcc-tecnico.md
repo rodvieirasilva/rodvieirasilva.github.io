@@ -21,7 +21,7 @@ O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desk
 - **SQL Server**, com DataSets tipados e um instalador de banco separado (`InstaladorSQLSERVER`).
 - Uma solution do Visual Studio com vários projetos, script manual do banco e o documento do TCC inteiro escrito no Word.
 
-É exatamente a cara de um projeto desktop de 2010: sem gerenciador de pacotes, binários versionados no repositório e string de conexão do banco em arquivo de configuração.
+É exatamente a cara de um projeto desktop de 2010: sem gerenciador de pacotes, binários versionados no repositório e string de conexão do banco em arquivo de configuração. A splash screen até deslizava o logo para o lugar com uma animação controlada por timer - um detalhe pequeno de que a gente se orgulhava na época.
 
 ## A Parte Mais Difícil: Capturar o Encoding das Páginas
 
