@@ -14,7 +14,7 @@ Minha trajetória começou no curso técnico (**[ETEC Fernando Prestes](https://
 
 ## O que gosto de explorar
 
-- **Sistemas e Linux:** Desenvolvimento de utilitários nativos em **Rust** ([SoundThis](projects-soundthis-pt.html), [phonecam](projects-phonecam-pt.html)) e customização do **Omarchy Linux** ([setup-asus](projects-setup-asus-pt.html) · [notas do Omarchy 4.6](posts-omarchy-4-6-personalizando-cada-tela.html)).
+- **Sistemas e Linux:** Desenvolvimento de utilitários nativos em **Rust** ([SoundThis](projects-soundthis-pt.html), [phonecam](projects-phonecam-pt.html)) e customização do **[Omarchy Linux](https://omarchy.org/)** ([setup-asus](projects-setup-asus-pt.html) · [notas do Omarchy 4.6](posts-omarchy-4-6-personalizando-cada-tela.html)).
 - **Cloud e Arquitetura:** Sistemas distribuídos pragmáticos, backends serverless e Infrastructure as Code com Terraform, Docker e Kubernetes (veja meu [Currículo](resume-pt.html)).
 - **IA Aplicada e Ferramentas Local-First:** Busca híbrida local (**SQLite FTS5 + vetores** no [mymessages](projects-mymessages-pt.html)), backups locais confiáveis ([UBack](projects-uback-pt.html)) e automações práticas para o dia a dia.
 - **Aprendizado Contínuo:** Concluí o **MBA em Gestão de Projetos pela [USP/Esalq](https://mbauspesalq.com/)** (Abr 2025 – Nov 2026), unindo profundidade técnica com gestão estratégica, FinOps e análise de decisão multicritério.
