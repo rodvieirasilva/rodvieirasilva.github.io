@@ -132,6 +132,38 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
       }
     }
 
+    // Verify header tab order stays consistent across every main page (EN & PT-BR)
+    const expectedTabKeys = ["home", "projects", "posts", "resume", "about"];
+    const expectedEnLabels = ["Home", "Projects", "Posts", "Resume", "About"];
+    const expectedPtLabels = ["Início", "Projetos", "Posts", "Currículo", "Sobre"];
+    const pagesToCheck = [
+      "/index.html",
+      "/projects.html",
+      "/posts.html",
+      "/resume.html",
+      "/resume-pt.html",
+      "/about.html",
+      "/about-pt.html",
+      "/archive.html",
+      "/projects-whatshide.html",
+    ];
+    for (const p of pagesToCheck) {
+      await page.goto(`${baseUrl}${p}`, { waitUntil: "networkidle" });
+      const keys = await page
+        .locator("#br-nav-tabs .br-tab")
+        .evaluateAll((els) => els.map((el) => el.getAttribute("data-tab-key")));
+      assert.deepEqual(keys, expectedTabKeys, `Unexpected nav tab key order on ${p}: ${JSON.stringify(keys)}`);
+      const labels = await page
+        .locator("#br-nav-tabs .br-tab")
+        .evaluateAll((els) => els.map((el) => el.textContent.trim()));
+      const activeLang = await page.locator("html").getAttribute("data-lang");
+      assert.deepEqual(
+        labels,
+        activeLang === "pt" ? expectedPtLabels : expectedEnLabels,
+        `Unexpected nav tab labels on ${p} (${activeLang}): ${JSON.stringify(labels)}`
+      );
+    }
+
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser.close();
