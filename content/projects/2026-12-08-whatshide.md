@@ -25,7 +25,7 @@ extra:
 
 ## Modernization & Engineering Challenges (v3.0)
 
-Modernizing a 2016 Chrome extension (originally built with jQuery, AngularJS, Bootstrap 3, and Glyphicons) into a self-contained **Manifest V3** extension surfaced several interesting engineering challenges:
+Modernizing a 2016 Chrome extension (originally built with [jQuery](https://jquery.com/), [AngularJS](https://angularjs.org/), [Bootstrap 3](https://getbootstrap.com/), and [Glyphicons](https://glyphicons.com/)) into a self-contained **Manifest V3** extension surfaced several interesting engineering challenges:
 
 1. **Stopping Virtualized-List Flicker on WhatsApp Web:** Switching from a 1-second polling loop to `MutationObserver` initially caused hidden chats to flicker whenever WhatsApp Web's React virtualizer overwrote inline `style` attributes (`transform: translateY(...)`) or transiently cleared `textContent` during re-renders. The fix combines an injected `[data-whatshide-hidden="true"] { display: none !important; }` stylesheet (immune to inline style overwrites), an attribute-filtered `MutationObserver` with an `isApplying` re-entrancy guard, and transient-empty text protection — verified by regression tests.
 2. **Zero-Dependency Bundle & Asset Automation:** Replaced all runtime frameworks and icon fonts with strict TypeScript, vanilla CSS tokens (light/dark), and inline/bundled SVGs (~34 KB `.zip` package). A single `mise run media` command regenerates PNG icons and `favicon.ico` from `src/assets/logo.svg`, captures localized `1280×800` screenshots (`en`, `pt-BR`, `pt-PT`, `es`) + `demo.gif` via Playwright and `ffmpeg`, and builds Chrome Web Store listing text files.

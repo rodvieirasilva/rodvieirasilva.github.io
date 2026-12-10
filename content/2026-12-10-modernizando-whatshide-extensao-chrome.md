@@ -9,7 +9,7 @@ tags: chrome-extension, typescript, javascript, vite, testing
 description: Como um plugin de WhatsApp Web de 2016 feito com jQuery e AngularJS virou uma extensão Manifest V3 sem dependências em tempo de execução, escrita em TypeScript com Vite, cobertura Vitest, testes de acessibilidade com Playwright e publicação automatizada na Chrome Web Store.
 ---
 
-Uma extensão do Chrome para esconder conversas do WhatsApp Web parece projeto de fim de semana — e, em dezembro de 2016, o WhatsHide era exatamente isso: um `manifest.json`, uma cópia do jQuery, uma cópia do AngularJS e um popup com uma lista de checkboxes. Dez anos depois, é uma extensão Manifest V3 com mais de 1.000 usuários na [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), nenhuma dependência em tempo de execução e uma esteira de release que envia e publica versões pela Chrome Web Store API v2.
+Uma extensão do Chrome para esconder conversas do WhatsApp Web parece projeto de fim de semana — e, em dezembro de 2016, o WhatsHide era exatamente isso: um `manifest.json`, uma cópia do [jQuery](https://jquery.com/), uma cópia do [AngularJS](https://angularjs.org/) e um popup com uma lista de checkboxes. Dez anos depois, é uma extensão Manifest V3 com mais de 1.000 usuários na [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), nenhuma dependência em tempo de execução e uma esteira de release que envia e publica versões pela Chrome Web Store API v2.
 
 Este post conta a história da modernização em alto nível. A [página do projeto WhatsHide](projects-whatshide-pt.html) traz os detalhes técnicos; aqui quero explicar como uma extensão de uma década chega de lá até aqui.
 
@@ -17,7 +17,7 @@ Este post conta a história da modernização em alto nível. A [página do proj
 
 O primeiro commit é de 09/12/2016 e traz só uma LICENSE e um README chamado *whatsapphidechat*: "Small plugin for chrome that hides whatsapp web chats that contain some specific word". A aplicação entrou no mesmo dia: Manifest V2, jQuery 3.1.0, AngularJS e um content script que varria a lista de conversas a cada 100 ms, escondendo qualquer conversa cujo texto contivesse uma das palavras-chave configuradas. Todo o estado ficava no `chrome.storage.sync`.
 
-Nos anos seguintes a extensão ganhou interface com Bootstrap 3 e Glyphicons, suporte bilíngue e versões até a 1.6. Também foi destaque no [TechTudo](https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml) em 2017. Entre uma versão e outra, seguiu viva com manutenção mínima: quando o WhatsApp Web mudava o markup das conversas, um pequeno ajuste nos nomes de classe que ela casava já a colocava de volta ao ar. Em janeiro de 2024, a v2.0 migrou o manifest para a V3, já que o Chrome estava aposentando a V2 — mas o código por dentro continuava jQuery e AngularJS.
+Nos anos seguintes a extensão ganhou interface com [Bootstrap 3](https://getbootstrap.com/) e [Glyphicons](https://glyphicons.com/), suporte bilíngue e versões até a 1.6. Também foi destaque no [TechTudo](https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml) em 2017. Entre uma versão e outra, seguiu viva com manutenção mínima: quando o WhatsApp Web mudava o markup das conversas, um pequeno ajuste nos nomes de classe que ela casava já a colocava de volta ao ar. Em janeiro de 2024, a v2.0 migrou o manifest para a V3, já que o Chrome estava aposentando a V2 — mas o código por dentro continuava jQuery e AngularJS.
 
 ## Por Que Reescrever em Vez de Mais um Patch
 
@@ -38,7 +38,7 @@ Ferramenta moderna só compensa quando é obrigatória. O repositório roda Biom
 
 ## Publicando Sem Abrir o Navegador
 
-A última peça frágil era o próprio release: a Chrome Web Store API v1.1 dependia de tokens de atualização OAuth2, exigia consentimento interativo no navegador e expirava em modo de teste. A v3.0.1 migrou a esteira para a Chrome Web Store API v2 com uma service account do Google Cloud, assinando um JWT RS256 com o `node:crypto` nativo do Node. O upload e a publicação agora rodam na CI, e um único comando `mise run media` regenera ícones, screenshots localizados da loja, o GIF de demonstração e os textos da listagem.
+A última peça frágil era o próprio release: a Chrome Web Store API v1.1 dependia de tokens de atualização OAuth2, exigia consentimento interativo no navegador e expirava em modo de teste. A v3.0.1 migrou a esteira para a Chrome Web Store API v2 com uma service account do Google Cloud, assinando um JWT RS256 com o `node:crypto` nativo do Node. O upload e a publicação agora rodam na CI, e um único comando `mise run media` recria os ícones, as capturas de tela localizadas da loja, o GIF de demonstração e os textos da listagem.
 
 ## Valeu a Pena?
 

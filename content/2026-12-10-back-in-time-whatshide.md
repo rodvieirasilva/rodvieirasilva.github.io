@@ -16,7 +16,7 @@ The first commit (2016-12-09) contains only a LICENSE and this README:
 
 > **whatsapphidechat** - Small plugin for chrome that hides whatsapp web chats that contain some specific word
 
-The app arrived the same day: `manifest.json` (Manifest V2, name *Remove chats WhatsApp*, version 1.0), `jquery-3.1.0.min.js`, `angular.min.js`, a popup, and a content script called `filterdom.js`. The popup was an AngularJS controller with a checkbox list:
+The app arrived the same day: `manifest.json` (Manifest V2, name *Remove chats WhatsApp*, version 1.0), [`jquery-3.1.0.min.js`](https://jquery.com/), [`angular.min.js`](https://angularjs.org/), a popup, and a content script called `filterdom.js`. The popup was an AngularJS controller with a checkbox list:
 
 ```html
 <li ng-repeat="word in popupController.words track by $index">
@@ -45,7 +45,7 @@ Every 100 ms it re-read the keyword list from `chrome.storage.sync`, scanned eve
 
 ## What Happened After
 
-Over the years the extension gained a Bootstrap 3 + Glyphicons interface, bilingual support, and versions up to 1.6. It was never abandoned: it stayed alive on minimal maintenance. Whenever WhatsApp Web changed its chat markup, a small update to the class names it matched was enough to get it working again - which is why it kept its users until the present day. In January 2024, v2.0 moved the manifest to Manifest V3, and in December 2026, v3.0 replaced the whole stack with Vite, TypeScript, and zero runtime dependencies.
+Over the years the extension gained a [Bootstrap 3](https://getbootstrap.com/) + [Glyphicons](https://glyphicons.com/) interface, bilingual support, and versions up to 1.6. It was never abandoned: it stayed alive on minimal maintenance. Whenever WhatsApp Web changed its chat markup, a small update to the class names it matched was enough to get it working again - which is why it kept its users until the present day. In January 2024, v2.0 moved the manifest to Manifest V3, and in December 2026, v3.0 replaced the whole stack with Vite, TypeScript, and zero runtime dependencies.
 
 ## Why It Is Worth Looking At
 

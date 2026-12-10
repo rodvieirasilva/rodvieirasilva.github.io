@@ -17,7 +17,7 @@ O primeiro commit (09/12/2016) traz só uma LICENSE e este README:
 
 > **whatsapphidechat** - Small plugin for chrome that hides whatsapp web chats that contain some specific word
 
-A aplicação chegou no mesmo dia: `manifest.json` (Manifest V2, nome *Remove chats WhatsApp*, versão 1.0), `jquery-3.1.0.min.js`, `angular.min.js`, um popup e um content script chamado `filterdom.js`. O popup era um controller AngularJS com lista de checkboxes:
+A aplicação chegou no mesmo dia: `manifest.json` (Manifest V2, nome *Remove chats WhatsApp*, versão 1.0), [`jquery-3.1.0.min.js`](https://jquery.com/), [`angular.min.js`](https://angularjs.org/), um popup e um content script chamado `filterdom.js`. O popup era um controller AngularJS com lista de checkboxes:
 
 ```html
 <li ng-repeat="word in popupController.words track by $index">
@@ -46,7 +46,7 @@ A cada 100 ms ele relia a lista de palavras-chave do `chrome.storage.sync`, varr
 
 ## O Que Veio Depois
 
-Ao longo dos anos a extensão ganhou interface com Bootstrap 3 e Glyphicons, suporte bilíngue e versões até a 1.6. Ela nunca foi abandonada: seguiu viva com manutenção mínima. Sempre que o WhatsApp Web mudava o markup das conversas, um pequeno ajuste nos nomes de classe que ela casava já a colocava de volta ao ar - e é por isso que ela manteve usuários até hoje. Em janeiro de 2024, a v2.0 migrou o manifest para a V3, e em dezembro de 2026 a v3.0 trocou a stack inteira por Vite, TypeScript e zero dependências em tempo de execução.
+Ao longo dos anos a extensão ganhou interface com [Bootstrap 3](https://getbootstrap.com/) e [Glyphicons](https://glyphicons.com/), suporte bilíngue e versões até a 1.6. Ela nunca foi abandonada: seguiu viva com manutenção mínima. Sempre que o WhatsApp Web mudava o markup das conversas, um pequeno ajuste nos nomes de classe que ela casava já a colocava de volta ao ar - e é por isso que ela manteve usuários até hoje. Em janeiro de 2024, a v2.0 migrou o manifest para a V3, e em dezembro de 2026 a v3.0 trocou a stack inteira por Vite, TypeScript e zero dependências em tempo de execução.
 
 ## Por Que Vale a Pena Olhar
 
