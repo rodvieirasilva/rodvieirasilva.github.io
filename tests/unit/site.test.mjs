@@ -151,6 +151,12 @@ test("SEO artifacts (llms.txt, robots.txt, sitemap.xml, favicon.ico, OG & Twitte
   assert.ok(faviconStat.size > 1000, `Expected non-empty favicon.ico, got ${faviconStat.size} bytes`);
 
   const indexHtml = readSiteFile("index.html");
+  assert.doesNotMatch(indexHtml, /Welcome to Marmite/i, "Homepage must not contain default 'Welcome to Marmite' title");
+  assert.match(indexHtml, /<title>Rodrigo Vieira da Silva — Computer Engineer/);
+  const projectsHtml = readSiteFile("projects.html");
+  assert.match(projectsHtml, /<title>Projects \| Rodrigo Vieira da Silva<\/title>/);
+  const postsHtml = readSiteFile("posts.html");
+  assert.match(postsHtml, /<title>Posts \| Rodrigo Vieira da Silva<\/title>/);
   assert.match(indexHtml, /<link rel="canonical" href="https:\/\/rodvieirasilva\.github\.io\/">/);
   assert.match(indexHtml, /property="og:image" content="https:\/\/rodvieirasilva\.github\.io\/static\/og-card\.png"/);
   assert.match(indexHtml, /name="twitter:card" content="summary_large_image"/);
