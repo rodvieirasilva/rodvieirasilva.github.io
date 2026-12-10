@@ -172,35 +172,35 @@
       }
     });
 
-    // Reveal the human behind the robot avatar on hover, scroll, or tap — and keep it revealed after mouse leave
+    // Reveal on first hover/scroll (persists after mouse leave); click toggles hide/reveal anytime
     var aboutIdentity = document.querySelector(".br-about-identity");
     if (aboutIdentity) {
-      var revealed = false;
-      var revealAbout = function () {
-        if (revealed) return;
-        revealed = true;
+      var autoRevealed = false;
+      var autoReveal = function () {
+        if (autoRevealed) return;
+        autoRevealed = true;
         aboutIdentity.classList.add("is-revealed");
       };
 
-      aboutIdentity.addEventListener("mouseenter", revealAbout);
+      aboutIdentity.addEventListener("mouseenter", autoReveal);
       window.addEventListener(
         "scroll",
         function () {
           if (window.scrollY > 24) {
-            revealAbout();
+            autoReveal();
           }
         },
         { passive: true }
       );
       if (window.scrollY > 24) {
-        revealAbout();
+        autoReveal();
       }
 
       var aboutAvatars = aboutIdentity.querySelector(".br-about-avatars");
       if (aboutAvatars) {
         aboutAvatars.addEventListener("click", function () {
-          revealed = !aboutIdentity.classList.contains("is-revealed");
-          aboutIdentity.classList.toggle("is-revealed", revealed);
+          autoRevealed = true;
+          aboutIdentity.classList.toggle("is-revealed");
         });
       }
     }

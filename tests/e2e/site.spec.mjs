@@ -136,6 +136,13 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
       await page.waitForTimeout(100);
       const isRevealed = await page.locator(".br-about-identity").evaluate((el) => el.classList.contains("is-revealed"));
       assert.equal(isRevealed, true, `Expected .br-about-identity.is-revealed to persist after mouse leave on ${aboutPath}`);
+      // Clicking hides again, clicking a second time reveals again
+      await page.click(".br-about-avatars");
+      const hiddenAfterClick = await page.locator(".br-about-identity").evaluate((el) => !el.classList.contains("is-revealed"));
+      assert.equal(hiddenAfterClick, true, `Expected click to hide robot reveal on ${aboutPath}`);
+      await page.click(".br-about-avatars");
+      const revealedAgain = await page.locator(".br-about-identity").evaluate((el) => el.classList.contains("is-revealed"));
+      assert.equal(revealedAgain, true, `Expected second click to reveal again on ${aboutPath}`);
     }
 
     // Verify header tab order stays consistent across every main page (EN & PT-BR)

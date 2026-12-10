@@ -936,7 +936,6 @@ html[data-theme="light"] .br-about-photo-circle {
   transform: scale(1.05);
 }
 
-.br-about-identity:hover .br-about-robot-circle,
 .br-about-identity.is-revealed .br-about-robot-circle {
   transform: translateX(84px) rotate(14deg) scale(0.92);
   opacity: 0.68;
@@ -944,7 +943,6 @@ html[data-theme="light"] .br-about-photo-circle {
   box-shadow: 0 8px 20px rgba(4, 9, 24, 0.25);
 }
 
-.br-about-identity:hover .br-about-photo-circle,
 .br-about-identity.is-revealed .br-about-photo-circle {
   transform: scale(1.03);
 }
@@ -997,7 +995,6 @@ html[data-theme="light"] .br-about-photo-circle {
     height: 108px;
   }
 
-  .br-about-identity:hover .br-about-robot-circle,
   .br-about-identity.is-revealed .br-about-robot-circle {
     transform: translateX(74px) rotate(14deg) scale(0.92);
   }
