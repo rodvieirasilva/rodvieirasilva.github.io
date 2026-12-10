@@ -9,7 +9,7 @@ tags: project-management, finops, cloud, architecture, mba, usp-esalq
 description: Resumo do meu TCC no MBA em Gestão de Projetos pela USP/Esalq sobre aquisição de infraestrutura em nuvem em startups sob restrição orçamentária — unindo análise make-or-buy, matriz multicritério, gestão de riscos e a proposição preliminar do modelo MEAD.
 ---
 
-Como Trabalho de Conclusão de Curso (TCC) do **MBA em Gestão de Projetos** pela **[USP/Esalq](https://mbauspesalq.com/)** (sob orientação do Prof. Dr. Fabricio Martins Lacerda), investiguei um dilema bem concreto que acompanha equipes de engenharia em empresas de base tecnológica:
+Como Trabalho de Conclusão de Curso (TCC) do **MBA em Gestão de Projetos** pela **[USP/Esalq](https://mbauspesalq.com/)** (sob orientação do Prof. Dr. Fabricio Martins Lacerda, **nota final 10/10**), investiguei um dilema bem concreto que acompanha equipes de engenharia em empresas de base tecnológica:
 
 > **Como estruturar a governança e a tomada de decisão na etapa de aquisição para viabilizar um projeto de TI em uma startup sob restrição orçamentária?**
 

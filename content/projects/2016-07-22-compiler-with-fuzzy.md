@@ -13,3 +13,7 @@ extra:
 ---
 
 **Compiler-With-Fuzzy** is a **C#** framework exploring the integration of **Fuzzy Logic** concepts into compiler construction, developed alongside my academic publication *Framework for building compilers with fuzzy concepts* at **FACENS**.
+
+## Related Post
+
+- [Framework for Building Compilers with Fuzzy Concepts (Computer Engineering Thesis)](posts-framework-building-compilers-fuzzy-concepts.html)

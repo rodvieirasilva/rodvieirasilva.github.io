@@ -8,7 +8,7 @@ tags: project-management, finops, cloud, architecture, mba, usp-esalq
 description: Summary of my USP/Esalq MBA in Project Management thesis on cloud infrastructure procurement in budget-constrained startups — combining make-or-buy analysis, multicriteria decision matrices, risk registers, and the preliminary MEAD governance model.
 ---
 
-As the capstone project (*TCC*) for my **MBA in Project Management** at **[USP/Esalq](https://mbauspesalq.com/)** (advised by Prof. Dr. Fabricio Martins Lacerda), I researched a practical challenge I have lived through across multiple engineering teams:
+As the capstone project (*TCC*) for my **MBA in Project Management** at **[USP/Esalq](https://mbauspesalq.com/)** (advised by Prof. Dr. Fabricio Martins Lacerda, **final score 10/10**), I researched a practical challenge I have lived through across multiple engineering teams:
 
 > **How do governance and decision-making work during IT procurement when a startup needs reliable cloud infrastructure under tight budget constraints?**
 
