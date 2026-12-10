@@ -35,7 +35,7 @@ A v2.0.0 foi marcada no mesmo dia, e a v2.1.0 cerca de uma hora e meia depois.
 
 Reescrever é fácil de errar quando o modelo de dados muda sem aviso. A restrição inegociável era manter os documentos existentes do Firestore funcionando: campos como `createAt`, `updateAt`, `author_uid`, `mathValue` e `variables[].toCalc` continuaram exatamente iguais. Títulos e descrições em vários idiomas foram codificados dentro dos campos de texto existentes com tags `<!-- lang:código -->`, em vez de migrar o schema. Só com esse contrato no lugar a UI pôde ser trocada com segurança.
 
-Aí veio a parte boa: localização em EN/PT-BR/ES, modo offline por equação, curtidas e favoritas, URLs kebab-case, checagens WCAG 2.1 AA, testes E2E de celular e tablet, suporte a PWA, ferramentas WebMCP e 47 equações embutidas — incluindo 27 equações de física importadas do app Android original de 2012. O projeto já está vivo, de um jeito ou de outro, há 14 anos.
+Aí veio a parte boa: localização em EN/PT-BR/ES, modo offline por equação, curtidas e favoritas, URLs kebab-case, checagens WCAG 2.1 AA, testes E2E de celular e tablet, suporte a PWA, ferramentas WebMCP e 47 equações embutidas — incluindo 27 equações de física importadas do app Android original de 2011. O projeto já está vivo, de um jeito ou de outro, há 15 anos.
 
 ## O Que Aprendi
 

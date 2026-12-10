@@ -18,7 +18,7 @@ extra:
 
 ## Highlights
 
-- **47 Built-In Equations (with Legacy 2012 Android Roots):** Includes classic math, geometry, finance, electricity, and **27 physics equations imported directly from the original 2012 Many Equations Android app** across kinematics, dynamics, hydrostatics, thermodynamics, and optics — all searchable by name, variable, formula, or `#tag`.
+- **47 Built-In Equations (with Legacy 2011 Android Roots):** Includes classic math, geometry, finance, electricity, and **27 physics equations imported directly from the original 2011 Many Equations Android app** across kinematics, dynamics, hydrostatics, thermodynamics, and optics — all searchable by name, variable, formula, or `#tag`.
 - **Instant Solver & Interactive Charts:** Expand any variable to solve for it safely via `mathjs` (no `eval`), plot curves with grouped X-axis range controls, **Swap X ⇄ Y**, and fixed sibling constants, and inspect localized SI/custom units.
 - **Reactive Multi-Language UI & Content (`EN`, `PT-BR`, `ES`):** Switching language in the header updates every page, form, modal, toast, chart axis unit, search chip, equation title (e.g. *Quadratic Formula* → *Fórmula de Bhaskara* in `pt-BR`), variable name, and description without reloading — plus any-language description tags (`[lang=code]...[/lang]` or `<!-- lang:code -->...<!-- /lang -->`).
 - **Favorites & Per-Equation Offline Mode:** Like/favorite equations with atomic Firestore `arrayUnion`/`arrayRemove` updates, or save individual equations offline (`localStorage` + Service Worker + Firestore IndexedDB persistence) and filter them via dedicated **Favorites** and **Offline** tabs.
@@ -26,7 +26,7 @@ extra:
 
 ## Modernization & Engineering Challenges (v2.0 → v2.1)
 
-Rebuilding Many Equations from a legacy v1 web app (and reviving 34 formulas from a 2012 Eclipse/Android Java codebase) into a modern, zero-cost production SPA surfaced several real-world engineering challenges:
+Rebuilding Many Equations from a legacy v1 web app (and reviving 34 formulas from a 2011 Eclipse/Android Java codebase) into a modern, zero-cost production SPA surfaced several real-world engineering challenges:
 
 1. **Zero-Cost Per-Equation Open Graph Cards (No Cloud Functions):** Social crawlers don't execute SPAs, and Firebase Spark doesn't include paid Cloud Functions. We solved this at build time with `scripts/generate-og.mjs` (`sharp`), rendering a `1200×630` PNG card and static `/equations/<id>/index.html` metadata for every equation during GitHub Actions deploys.
 2. **Schema-Compatible Multi-Language Content & Live Firestore Drift:** To preserve backward compatibility with existing Firestore documents (`createAt`, `updateAt`, `author_uid`, `mathValue`, `variables[].toCalc`), multi-language titles, descriptions, and variable names are encoded inside existing string fields using `<!-- lang:code -->...<!-- /lang -->` tags. During testing on production, we caught that live Firestore still held older unlocalized documents even though local E2E passed against demo fixtures — leading us to sync all 47 localized equations to Firestore and add an E2E test validating every catalog equation across `EN`, `PT-BR`, and `ES`.

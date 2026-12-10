@@ -34,7 +34,7 @@ v2.0.0 was tagged the same day, and v2.1.0 about an hour and a half later.
 
 A rewrite is easy to get wrong when it silently changes the data model. The hard constraint was that existing Firestore documents had to keep working: field names like `createAt`, `updateAt`, `author_uid`, `mathValue`, and `variables[].toCalc` stayed exactly as they were. Multi-language titles and descriptions were encoded inside existing string fields with `<!-- lang:code -->` tags instead of migrating the schema. Only with that contract in place could the UI be replaced safely.
 
-Then the fun part started: EN/PT-BR/ES localization, per-equation offline mode, likes and favorites, kebab-case URLs, WCAG 2.1 AA checks, mobile E2E tests, PWA support, WebMCP tools, and 47 built-in equations — including 27 physics equations imported from the original 2012 Android app. The project has now been alive, in one form or another, for 14 years.
+Then the fun part started: EN/PT-BR/ES localization, per-equation offline mode, likes and favorites, kebab-case URLs, WCAG 2.1 AA checks, mobile E2E tests, PWA support, WebMCP tools, and 47 built-in equations — including 27 physics equations imported from the original 2011 Android app. The project has now been alive, in one form or another, for 15 years.
 
 ## What I Learned
 
