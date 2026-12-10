@@ -2,7 +2,7 @@
 language: en
 title: Assembla Backup
 slug: assembla-backup
-date: 2026-12-02
+date: 2026-12-01
 tags: bash, svn, git, backup, assembla
 description: Shell scripts to archive an entire Assembla account - space metadata via the API, full Subversion dumps, and conversion of every dump into a ready-to-use Git repository.
 extra:

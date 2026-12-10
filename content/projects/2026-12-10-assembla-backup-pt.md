@@ -2,7 +2,7 @@
 language: pt
 title: Assembla Backup
 slug: assembla-backup-pt
-date: 2026-12-02
+date: 2026-12-01
 translates: projects-assembla-backup
 tags: bash, svn, git, backup, assembla
 description: Scripts em shell para arquivar uma conta inteira do Assembla - metadados dos espaços via API, dumps completos do Subversion e conversão de cada dump em um repositório Git pronto para uso.

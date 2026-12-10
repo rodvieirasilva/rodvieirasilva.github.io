@@ -1,7 +1,7 @@
 ---
 title: ai-utils
 slug: ai-utils-pt
-date: 2026-12-03
+date: 2026-11-29
 language: pt
 translates: projects-ai-utils
 tags: ai, agents, checklists, mise, gitleaks, mcp

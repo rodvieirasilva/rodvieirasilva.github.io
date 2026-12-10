@@ -191,3 +191,32 @@ test("EN and PT-BR resume pages include experience without exposing private phon
   assert.doesNotMatch(enMd, /99777-?1897/);
   assert.doesNotMatch(ptMd, /99777-?1897/);
 });
+
+test("project dates are unique so pagination order is deterministic", () => {
+  const projectsDir = path.resolve(__dirname, "../../content/projects");
+  const dateToProjects = new Map();
+  const projectToDates = new Map();
+
+  for (const file of fs.readdirSync(projectsDir).filter((f) => f.endsWith(".md"))) {
+    const raw = fs.readFileSync(path.join(projectsDir, file), "utf8");
+    const frontmatter = raw.match(/^---\n([\s\S]*?)\n---/);
+    assert.ok(frontmatter, `Missing frontmatter in ${file}`);
+    const date = frontmatter[1].match(/^date:\s*(\S+)/m)?.[1];
+    const slug = frontmatter[1].match(/^slug:\s*(\S+)/m)?.[1];
+    const translates = frontmatter[1].match(/^translates:\s*(\S+)/m)?.[1];
+    assert.ok(date && slug, `Missing date or slug in ${file}`);
+
+    const project = translates ? translates.replace(/^projects-/, "") : slug;
+    if (!dateToProjects.has(date)) dateToProjects.set(date, new Set());
+    dateToProjects.get(date).add(project);
+    if (!projectToDates.has(project)) projectToDates.set(project, new Set());
+    projectToDates.get(project).add(date);
+  }
+
+  for (const [date, projects] of dateToProjects) {
+    assert.equal(projects.size, 1, `Date ${date} is shared by ${[...projects].join(", ")}; equal dates make page order nondeterministic`);
+  }
+  for (const [project, dates] of projectToDates) {
+    assert.equal(dates.size, 1, `${project} has different EN/PT dates: ${[...dates].join(", ")}`);
+  }
+});
