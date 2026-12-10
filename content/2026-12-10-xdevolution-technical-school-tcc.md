@@ -22,27 +22,9 @@ XDEvolution (*Sistema de Controle de Vídeo Locadora*) is a desktop application 
 
 It is exactly what a 2010 desktop project looked like: no package manager, binaries committed to the repository, and a database connection string in a config file. The splash screen even slides its logo into place with a timer-driven animation, a little detail we were proud of at the time.
 
-## The Screens
-
-![XDEvolution splash screen over a dark background](/static/posts/xdevolution/cover.png)
-
-![Main menu of the video rental system](/static/posts/xdevolution/menu.jpg)
-
-*Main menu - the hub of the rental system.*
-
 ![Splash screen sliding across the desktop](/static/posts/xdevolution/splash.gif)
 
 *The splash screen animation, reconstructed from the original image asset and the 12 px timer step in the code - the 2010 WinForms app cannot run here, so this is not a screen recording.*
-
-![Movie registration screen with automatic data capture](/static/posts/xdevolution/filmes.jpg)
-
-*Movie registration: the form that filled itself in from a movie page.*
-
-![Customer registration screen](/static/posts/xdevolution/clientes.jpg)
-
-*Customer registration - with webcam capture for the photo.*
-
-*All screenshots extracted from the original TCC document.*
 
 ## The Hardest Part: Capturing Page Encoding
 
@@ -60,6 +42,20 @@ Looking at it with 2026 eyes, some choices were better than a 2010 school projec
 - **Full engineering documentation:** the TCC document has functional and non-functional requirements, DFD, DER, a data dictionary per entity, a schedule, and a UI specification.
 - **A real client:** it was specified together with the owner of Master DVD, a family video rental store, after interviews and observation of the manual process it replaced.
 - **The 2010 stack, used well:** Extreme Programming as the process, typed DataSets, a WPF component for thumbnails, Crystal Reports for the rental receipts and rankings, webcam capture for customer photos and movie covers, and a COM-level encoding detector.
+
+![Main menu of the video rental system](/static/posts/xdevolution/menu.jpg)
+
+*Main menu - the hub of the rental system.*
+
+![Movie registration screen with automatic data capture](/static/posts/xdevolution/filmes.jpg)
+
+*Movie registration: the form that filled itself in from a movie page.*
+
+![Customer registration screen](/static/posts/xdevolution/clientes.jpg)
+
+*Customer registration - with webcam capture for the photo.*
+
+*Screenshots extracted from the original TCC document.*
 
 ## Publishing It in 2026
 

@@ -23,27 +23,9 @@ O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desk
 
 É exatamente a cara de um projeto desktop de 2010: sem gerenciador de pacotes, binários versionados no repositório e string de conexão do banco em arquivo de configuração. A splash screen até deslizava o logo para o lugar com uma animação controlada por timer - um detalhe pequeno de que a gente se orgulhava na época.
 
-## As Telas
-
-![Tela de splash do XDEvolution sobre fundo escuro](/static/posts/xdevolution/cover.png)
-
-![Menu principal do sistema de vídeo locadora](/static/posts/xdevolution/menu.jpg)
-
-*Menu principal - o centro do sistema de locação.*
-
 ![Tela de splash deslizando pela área de trabalho](/static/posts/xdevolution/splash.gif)
 
 *A animação da splash, reconstruída a partir da imagem original e do passo de 12 px por tick do código - o app WinForms de 2010 não roda aqui, então isto não é uma gravação de tela.*
-
-![Tela de cadastro de filmes com captura automática de dados](/static/posts/xdevolution/filmes.jpg)
-
-*Cadastro de filmes: o formulário que se preenchia sozinho a partir da página do filme.*
-
-![Tela de cadastro de clientes](/static/posts/xdevolution/clientes.jpg)
-
-*Cadastro de clientes - com captura por webcam para a foto.*
-
-*Todas as capturas extraídas do documento original do TCC.*
 
 ## A Parte Mais Difícil: Capturar o Encoding das Páginas
 
@@ -61,6 +43,20 @@ Olhando com os olhos de 2026, algumas escolhas eram melhores do que um trabalho 
 - **Documentação de engenharia completa:** o documento do TCC traz requisitos funcionais e não funcionais, DFD, DER, dicionário de dados por entidade, cronograma e especificação de telas.
 - **Um cliente de verdade:** o sistema foi especificado junto com o dono da Master DVD, uma vídeo locadora familiar, depois de entrevistas e observação do processo manual que ele substituiu.
 - **A stack de 2010, bem usada:** Extreme Programming como processo, DataSets tipados, um componente WPF para thumbnails, Crystal Reports para a notinha de locação e rankings, captura por webcam para fotos de clientes e capas de filmes, e um detector de encoding em nível de COM.
+
+![Menu principal do sistema de vídeo locadora](/static/posts/xdevolution/menu.jpg)
+
+*Menu principal - o centro do sistema de locação.*
+
+![Tela de cadastro de filmes com captura automática de dados](/static/posts/xdevolution/filmes.jpg)
+
+*Cadastro de filmes: o formulário que se preenchia sozinho a partir da página do filme.*
+
+![Tela de cadastro de clientes](/static/posts/xdevolution/clientes.jpg)
+
+*Cadastro de clientes - com captura por webcam para a foto.*
+
+*Capturas extraídas do documento original do TCC.*
 
 ## Publicando em 2026
 
