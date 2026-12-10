@@ -3,8 +3,8 @@
 <div class="br-content-body">
     <div class="br-section-head" style="margin-bottom: 1.25rem;">
         <h1 class="br-list-heading" style="margin: 0;">{{ title }}</h1>
-        <a href="{{ url_for(path='author-rodvieirasilva.html') }}" class="br-more-link" data-lang-block="en">All Posts (Paginated) &rarr;</a>
-        <a href="{{ url_for(path='author-rodvieirasilva.html') }}" class="br-more-link" data-lang-block="pt">Todos os Posts (Paginado) &rarr;</a>
+        <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="en">Posts &rarr;</a>
+        <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="pt">Posts &rarr;</a>
     </div>
     <div class="group-details h-feed">
         {% for name, items in group(kind=kind) -%}

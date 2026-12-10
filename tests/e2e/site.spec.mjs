@@ -103,15 +103,13 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     assert.match(bannerText || "", /View on GitHub/);
     assert.match(bannerText || "", /1,000\+ users/);
 
-    // Navigate to All Posts (paginated) and verify only active language (EN) posts are visible (no EN+PT duplicates)
+    // Navigate to Posts and verify only active language (EN) blog posts are visible (no projects, no EN+PT duplicates)
     await page.click('#br-nav-tabs a[data-tab-key="posts"]');
-    await page.waitForURL("**/author-rodvieirasilva.html");
-    const visiblePage1Posts = await page.locator(".br-post-row:visible").count();
-    assert.equal(visiblePage1Posts, 6, `Expected 6 visible EN posts on page 1 (no PT duplicates), got ${visiblePage1Posts}`);
-    await page.click(".br-page-next");
-    await page.waitForURL("**/author-rodvieirasilva-2.html");
-    const visiblePage2Posts = await page.locator(".br-post-row:visible").count();
-    assert.ok(visiblePage2Posts > 0, "Expected visible posts on page 2 of All Posts");
+    await page.waitForURL("**/posts.html");
+    const visibleEnPosts = await page.locator(".br-post-row:visible").count();
+    assert.equal(visibleEnPosts, 2, `Expected 2 visible EN blog posts (no projects or PT duplicates), got ${visibleEnPosts}`);
+    const projectLinksInPosts = await page.locator('.br-post-row a[href*="projects-"]').count();
+    assert.equal(projectLinksInPosts, 0, "Expected zero project links in Posts page");
 
     assert.deepEqual(pageErrors, []);
   } finally {

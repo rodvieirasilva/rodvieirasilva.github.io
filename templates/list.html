@@ -131,17 +131,16 @@
     </section>
     {% endif %}
 
-    {% if content_list | length > 0 %}
+    {% if project_streams.posts is defined and project_streams.posts | length > 0 %}
     <section class="br-section">
         <div class="br-section-head">
             <h2 data-lang-block="en">Recent Writing</h2>
             <h2 data-lang-block="pt">Textos Recentes</h2>
-            <a href="{{ url_for(path='author-rodvieirasilva.html') }}" class="br-more-link" data-lang-block="en">All posts →</a>
-            <a href="{{ url_for(path='author-rodvieirasilva.html') }}" class="br-more-link" data-lang-block="pt">Todos os posts →</a>
+            <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="en">All posts →</a>
+            <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="pt">Todos os posts →</a>
         </div>
         <div class="br-posts-list">
-            {% for content in content_list %}
-            {% if content.stream != "projects" %}
+            {% for content in project_streams.posts %}
             <article class="br-post-row" data-item-lang="{% if content.language == 'pt' %}pt{% else %}en{% endif %}">
                 <div class="br-post-meta">
                     {% if content.date %}
@@ -158,13 +157,12 @@
                 <h3><a href="{{ url_for(path=content.slug ~ '.html') }}">{{ content.title }}</a></h3>
                 <p>
                     {% if content.description %}
-                    {{ content.description | replace(from='"', to="") | truncate(length=220, end="...") }}
+                    {{ content.description | replace(from='\"', to="'") | replace(from='"', to="") | truncate(length=220, end="...") }}
                     {% else %}
                     {{ content.html | striptags | truncate(length=220, end="...") }}
                     {% endif %}
                 </p>
             </article>
-            {% endif %}
             {% endfor %}
         </div>
     </section>
@@ -237,22 +235,35 @@
 {% else %}
 
 <div class="br-content-body">
-    {% if title and author is not defined %}
+    {% if current_page is starting_with(pat="posts") %}
+    <div class="br-section-head" style="margin-bottom: 0.5rem;">
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="en">Posts</h1>
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="pt">Posts</h1>
+        <div class="br-project-ext-links">
+            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="en">Archive &rarr;</a>
+            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="pt">Arquivo &rarr;</a>
+            <a href="{{ url_for(path='tags.html') }}" class="br-more-link">Tags &rarr;</a>
+        </div>
+    </div>
+    <p class="br-page-lead" data-lang-block="en">Technical writing, engineering notes, and updates.</p>
+    <p class="br-page-lead" data-lang-block="pt">Artigos técnicos, notas de engenharia e atualizações.</p>
+    {% elif title and author is not defined %}
     <h1 class="br-list-heading">{{ title }}</h1>
     {% endif %}
 
     {% if author is defined %}
     <div class="br-section-head" style="margin-bottom: 0.5rem;">
-        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="en">All Posts</h1>
-        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="pt">Todos os Posts</h1>
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="en">All Posts &amp; Projects</h1>
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="pt">Todos os Posts e Projetos</h1>
         <div class="br-project-ext-links">
-            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="en">By Year &rarr;</a>
-            <a href="{{ url_for(path='archive.html') }}" class="br-more-link" data-lang-block="pt">Por Ano &rarr;</a>
-            <a href="{{ url_for(path='tags.html') }}" class="br-more-link">Tags &rarr;</a>
+            <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="en">Posts &rarr;</a>
+            <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="pt">Posts &rarr;</a>
+            <a href="{{ url_for(path='projects.html') }}" class="br-more-link" data-lang-block="en">Projects &rarr;</a>
+            <a href="{{ url_for(path='projects.html') }}" class="br-more-link" data-lang-block="pt">Projetos &rarr;</a>
         </div>
     </div>
-    <p class="br-page-lead" data-lang-block="en">Complete paginated list of all blog posts and project write-ups.</p>
-    <p class="br-page-lead" data-lang-block="pt">Lista paginada completa com todos os posts e artigos de projetos.</p>
+    <p class="br-page-lead" data-lang-block="en">Complete archive by Rodrigo Vieira da Silva.</p>
+    <p class="br-page-lead" data-lang-block="pt">Arquivo completo de Rodrigo Vieira da Silva.</p>
     {% endif %}
 
     <div class="br-posts-list">

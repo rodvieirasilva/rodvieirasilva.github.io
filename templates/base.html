@@ -116,7 +116,7 @@
                     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
                 </a>
                 {% endif %}
-                <a href="{{ url_for(path='index.rss') }}" target="_blank" rel="noopener" class="br-icon-btn br-desktop-social" aria-label="RSS Feed" title="RSS Feed">
+                <a href="{{ url_for(path='posts.rss') }}" target="_blank" rel="noopener" class="br-icon-btn br-desktop-social" aria-label="RSS Feed" title="RSS Feed">
                     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1" fill="currentColor"/></svg>
                 </a>
             </div>
@@ -142,7 +142,7 @@
                     {% if site.extra.github %}<a href="{{ site.extra.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
                     {% if site.extra.linkedin %}<a href="{{ site.extra.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
                     {% if site.extra.email %}<a href="{{ site.extra.email }}">Email</a>{% endif %}
-                    <a href="{{ url_for(path='index.rss') }}" target="_blank" rel="noopener">RSS</a>
+                    <a href="{{ url_for(path='posts.rss') }}" target="_blank" rel="noopener">RSS</a>
                 </li>
             </ul>
         </div>
@@ -173,7 +173,7 @@
             {{ site.footer | safe }}
             <span class="br-footer-links">
                 <a href="{{ url_for(path='languages.html') }}">EN / PT-BR</a> ·
-                <a href="{{ url_for(path='index.rss') }}">RSS</a> ·
+                <a href="{{ url_for(path='posts.rss') }}">RSS</a> ·
                 <a href="{{ url_for(path='sitemap.xml') }}">Sitemap</a> ·
                 <a href="{{ url_for(path='llms.txt') }}">llms.txt</a> ·
                 <a href="{{ site.extra.github }}" target="_blank" rel="noopener">GitHub</a>

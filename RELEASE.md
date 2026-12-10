@@ -6,9 +6,9 @@ This guide documents how to update content, verify changes locally, and publish 
 
 ## 1. Updating Content
 
-### Blog Posts (EN & PT-BR)
-- Create Markdown files under `content/` using the `YYYY-MM-DD-slug.md` naming convention.
-- Link English and Brazilian Portuguese pairs using `language: en` / `language: pt` and `translates: <en-slug>` in frontmatter.
+### Blog Posts (`stream: posts`, EN & PT-BR)
+- Create Markdown files under `content/` using the `YYYY-MM-DD-slug.md` naming convention with `stream: posts` in frontmatter.
+- Link English and Brazilian Portuguese pairs using `language: en` / `language: pt` and `translates: posts-<en-slug>` in frontmatter.
 
 ### Projects (`stream: projects`)
 - Add paired EN and PT-BR write-ups under `content/projects/`:

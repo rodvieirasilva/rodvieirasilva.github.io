@@ -23,9 +23,11 @@ menu:
   - ["Projects", "projects.html"]
   - ["Resume", "resume.html"]
   - ["About", "about.html"]
-  - ["Posts", "author-rodvieirasilva.html"]
+  - ["Posts", "posts.html"]
 
 streams:
+  posts:
+    display_name: "Posts"
   projects:
     display_name: "Projects"
 

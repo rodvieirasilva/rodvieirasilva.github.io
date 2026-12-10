@@ -150,7 +150,7 @@
         (key === "resume" && path === "resume-pt.html") ||
         (key === "about" && path === "about-pt.html") ||
         (key === "projects" && path.indexOf("projects") === 0) ||
-        (key === "posts" && (path.indexOf("author-rodvieirasilva") === 0 || path.indexOf("archive") === 0));
+        (key === "posts" && (path.indexOf("posts") === 0 || path.indexOf("author-rodvieirasilva") === 0 || path.indexOf("archive") === 0));
       if (isMatch) {
         tab.classList.add("is-active");
       }

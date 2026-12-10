@@ -30,4 +30,4 @@ extra:
 
 ## Related Writing
 
-- [Customizing Every Screen on Omarchy 4.6: Boot, Login, Shutdown & Monitor Toggles](omarchy-4-6-customizing-every-screen.html)
+- [Customizing Every Screen on Omarchy 4.6: Boot, Login, Shutdown & Monitor Toggles](posts-omarchy-4-6-customizing-every-screen.html)

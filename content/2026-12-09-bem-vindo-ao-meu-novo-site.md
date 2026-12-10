@@ -1,9 +1,10 @@
 ---
 title: Bem-vindo à Minha Nova Casa na Web
 slug: bem-vindo-ao-meu-novo-site
+stream: posts
 date: 2026-12-09
 language: pt
-translates: welcome-to-my-new-home-on-the-web
+translates: posts-welcome-to-my-new-home-on-the-web
 tags: meta, marmite, web, mise, playwright
 description: Como reconstruí rodvieirasilva.github.io com Marmite, mise, testes E2E com Playwright, Gitleaks, suporte EN/PT-BR e os desafios técnicos resolvidos no caminho.
 ---

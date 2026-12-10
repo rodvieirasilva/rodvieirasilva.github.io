@@ -123,7 +123,7 @@ test("mobile (390x844), tablet (768x1024), WCAG 2.1 AA accessibility, and zero b
     assert.ok(prevBox && prevBox.height <= 46 && prevBox.x >= 0 && prevBox.x + prevBox.width <= 390, `Previous button should stay single-line on mobile, got ${JSON.stringify(prevBox)}`);
 
     // Resume & Posts on mobile (tables/cards must not overflow)
-    for (const path of ["/resume.html", "/author-rodvieirasilva-2.html"]) {
+    for (const path of ["/resume.html", "/posts.html"]) {
       await mobilePage.goto(`${baseUrl}${path}`, { waitUntil: "networkidle" });
       await assertNoHorizontalOverflow(mobilePage, `mobile ${path}`);
     }
@@ -133,7 +133,7 @@ test("mobile (390x844), tablet (768x1024), WCAG 2.1 AA accessibility, and zero b
     const tabletCtx = await browser.newContext({ viewport: { width: 768, height: 1024 } });
     const tabletPage = await tabletCtx.newPage();
     attachListeners(tabletPage, "tablet");
-    for (const path of ["/index.html", "/projects.html", "/resume.html", "/author-rodvieirasilva.html"]) {
+    for (const path of ["/index.html", "/projects.html", "/resume.html", "/posts.html"]) {
       await tabletPage.goto(`${baseUrl}${path}`, { waitUntil: "networkidle" });
       await assertNoHorizontalOverflow(tabletPage, `tablet ${path}`);
     }

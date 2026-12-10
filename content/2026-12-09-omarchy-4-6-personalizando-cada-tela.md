@@ -1,9 +1,10 @@
 ---
 language: pt
+stream: posts
 title: "Personalizando Cada Tela no Omarchy 4.6: Boot, Login, Desligamento e Toggle de Monitores"
 slug: omarchy-4-6-personalizando-cada-tela
 date: 2026-12-09
-translates: omarchy-4-6-customizing-every-screen
+translates: posts-omarchy-4-6-customizing-every-screen
 tags: omarchy, linux, hyprland, quickshell, dotfiles
 description: Notas técnicas da atualização do ASUS K501UX para o Omarchy 4.6 — hooks do initramfs com Quickshell, armadilhas de symlinks em QML, telas de shutdown/startup e clone do plugin de monitores, agora open-source no setup-asus.
 ---

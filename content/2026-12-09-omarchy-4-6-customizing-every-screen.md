@@ -1,5 +1,6 @@
 ---
 language: en
+stream: posts
 title: "Customizing Every Screen on Omarchy 4.6: Boot, Login, Shutdown & Monitor Toggles"
 slug: omarchy-4-6-customizing-every-screen
 date: 2026-12-09

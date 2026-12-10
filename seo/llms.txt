@@ -9,7 +9,7 @@
 - [Resume (EN)](https://rodvieirasilva.github.io/resume.html): Work experience (Markmonitor, Galileu Hub, Economatica, TRF3, GreenD, Falcon, ETEC), Education (MBA in Project Management at USP/Esalq, B.S. in Computer Engineering at FACENS, UFSCar), SBC Programming Contest honors, publication, and technical skills.
 - [Currículo (PT-BR)](https://rodvieirasilva.github.io/resume-pt.html): Portuguese version of the resume.
 - [About (EN)](https://rodvieirasilva.github.io/about.html) / [Sobre (PT-BR)](https://rodvieirasilva.github.io/about-pt.html): Background, interests, and contact channels.
-- [All Posts](https://rodvieirasilva.github.io/author-rodvieirasilva.html): Complete paginated list of all blog posts and project write-ups.
+- [Posts](https://rodvieirasilva.github.io/posts.html): Technical writing, engineering notes, and updates (EN & PT-BR).
 - [Archive by Year](https://rodvieirasilva.github.io/archive.html): Chronological index of all content.
 
 ## Featured Projects
@@ -25,7 +25,8 @@
 
 - **WebMCP (`document.modelContext.registerTool`)**: Exposes structured client-side tools (`search_site`, `list_projects`, `get_profile_and_resume`, `switch_language`, `switch_theme`) for WebMCP-enabled browser AI agents.
 - [Sitemap](https://rodvieirasilva.github.io/sitemap.xml): Full XML sitemap of all generated URLs.
-- [RSS Feed](https://rodvieirasilva.github.io/index.rss): Main RSS feed.
+- [RSS Feed (Posts)](https://rodvieirasilva.github.io/posts.rss): Main blog posts RSS feed.
+- [RSS Feed (Projects)](https://rodvieirasilva.github.io/projects.rss): Projects RSS feed.
 - [JSON Feed](https://rodvieirasilva.github.io/index.json): Main JSON Feed.
 - [Search Index](https://rodvieirasilva.github.io/static/search_index.json): Client-side Fuse.js search index covering all EN and PT-BR posts, projects, and pages.
 - [Site Manifest](https://rodvieirasilva.github.io/marmite.json): Complete Marmite build manifest with metadata for all posts and pages.

@@ -32,4 +32,4 @@ extra:
 
 ## Artigo Relacionado
 
-- [Personalizando Cada Tela no Omarchy 4.6: Boot, Login, Desligamento e Toggle de Monitores](pt-omarchy-4-6-personalizando-cada-tela.html)
+- [Personalizando Cada Tela no Omarchy 4.6: Boot, Login, Desligamento e Toggle de Monitores](posts-omarchy-4-6-personalizando-cada-tela.html)

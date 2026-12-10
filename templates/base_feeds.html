@@ -1,4 +1,3 @@
-    <link rel="alternate" type="application/rss+xml" title="index" href="{{url_for(path='index.rss')}}">
     {% for stream, _ in group(kind="stream") -%}
     {% if stream == "index" or stream == "draft" %}{% continue %}{% endif %}
     {%- set stream_slug = stream | slugify -%}
@@ -21,7 +20,6 @@
     {% endfor %}
 
     {% if site.json_feed %}
-    <link rel="alternate" type="application/feed+json" title="JSON index" href="{{url_for(path='index.json')}}">
     {% for stream, _ in group(kind="stream") -%}
     {% if stream == "index" or stream == "draft" %}{% continue %}{% endif %}
     {% set stream_slug = stream | slugify %}

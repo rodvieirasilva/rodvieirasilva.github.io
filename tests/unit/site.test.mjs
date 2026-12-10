@@ -16,6 +16,7 @@ function readSiteFile(relPath) {
 test("generates required EN and PT-BR pages, feeds, search index, and manifest", () => {
   const requiredFiles = [
     "index.html",
+    "posts.html",
     "projects.html",
     "resume.html",
     "resume-pt.html",
@@ -23,8 +24,10 @@ test("generates required EN and PT-BR pages, feeds, search index, and manifest",
     "about-pt.html",
     "archive.html",
     "languages.html",
-    "index.rss",
-    "index.json",
+    "posts.rss",
+    "posts.json",
+    "projects.rss",
+    "projects.json",
     "sitemap.xml",
     "robots.txt",
     "llms.txt",
@@ -70,6 +73,16 @@ test("marmite.json contains expected EN and PT-BR pages and project blog posts",
   assert.ok(projectPosts.some((p) => p.slug === "projects-soundthis-pt"));
   assert.ok(projectPosts.some((p) => p.slug === "projects-whatshide"));
   assert.ok(projectPosts.some((p) => p.slug === "projects-whatshide-pt"));
+
+  const postsHtml = readSiteFile("posts.html");
+  assert.match(postsHtml, /posts-welcome-to-my-new-home-on-the-web\.html/);
+  assert.doesNotMatch(postsHtml, /projects-whatshide\.html/);
+  assert.doesNotMatch(postsHtml, /projects-soundthis\.html/);
+
+  const projectsHtml = readSiteFile("projects.html");
+  assert.match(projectsHtml, /projects-whatshide\.html/);
+  assert.doesNotMatch(projectsHtml, /posts-welcome-to-my-new-home-on-the-web\.html/);
+  assert.doesNotMatch(projectsHtml, /posts-omarchy-4-6-customizing-every-screen\.html/);
 });
 
 test("integrated search_index.json indexes EN, PT-BR, projects, and resume", () => {
