@@ -49,4 +49,4 @@ O scaffold de 2020 também não era vergonhoso. Era a stack padrão do seu momen
 
 ## Links
 
-- Many Equations: [manyequations.web.app](https://manyequations.web.app)
+- Many Equations: [GitHub](https://github.com/rodvieirasilva/manyequations) · [manyequations.web.app](https://manyequations.web.app)

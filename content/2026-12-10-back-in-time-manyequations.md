@@ -48,4 +48,4 @@ The 2020 scaffold was not embarrassing either. It was the default stack of its m
 
 ## Links
 
-- Many Equations: [manyequations.web.app](https://manyequations.web.app)
+- Many Equations: [GitHub](https://github.com/rodvieirasilva/manyequations) · [manyequations.web.app](https://manyequations.web.app)
