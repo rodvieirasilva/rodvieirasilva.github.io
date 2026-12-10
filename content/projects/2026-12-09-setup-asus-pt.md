@@ -11,7 +11,7 @@ extra:
   repo_url: https://github.com/rodvieirasilva/setup-asus
   image: static/projects/setup-asus.png
   technologies: ["Bash", "Omarchy 4.6", "Hyprland", "Quickshell / QML", "systemd", "mkinitcpio", "Limine", "rclone", "Gitleaks"]
-  featured: true
+  featured: false
 ---
 
 **setup-asus** é uma suíte idempotente de provisionamento, dotfiles e políticas de sistema para rodar **Omarchy Linux 4.6** (Arch Linux + Hyprland + Quickshell) em um notebook **ASUS K501UX** — transformando uma instalação limpa em uma estação de trabalho completa com um único `./setup-asus.sh`.
