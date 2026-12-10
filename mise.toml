@@ -2,6 +2,7 @@
 "github:rochacbruno/marmite" = "0.4.3"
 node = "24"
 gitleaks = "latest"
+actionlint = "latest"
 
 [tasks.install]
 description = "Install Node dependencies for tests and media generation"
@@ -32,6 +33,10 @@ depends = ["test:unit", "test:e2e"]
 [tasks.gitleaks]
 description = "Scan repository for leaked secrets using gitleaks"
 run = "gitleaks detect --source . --no-git --verbose"
+
+[tasks."lint:ci"]
+description = "Lint the GitHub Actions workflows with actionlint"
+run = "actionlint .github/workflows/*.yml"
 
 [tasks.screenshot]
 description = "Generate homepage screenshot in docs/screenshot.png"
