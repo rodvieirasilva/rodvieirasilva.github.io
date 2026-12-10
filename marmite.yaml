@@ -4,7 +4,7 @@ url: "https://rodvieirasilva.github.io"
 card_image: "static/og-card.png"
 https: true
 language: "en"
-pagination: 12
+pagination: 18
 enable_search: true
 search_show_matches: true
 search_match_count: 2

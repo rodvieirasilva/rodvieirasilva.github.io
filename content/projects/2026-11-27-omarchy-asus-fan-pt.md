@@ -1,7 +1,7 @@
 ---
 title: omarchy-asus-fan
 slug: omarchy-asus-fan-pt
-date: 2026-11-27
+date: 2026-11-28
 language: pt
 translates: projects-omarchy-asus-fan
 tags: qml, linux, omarchy, hardware

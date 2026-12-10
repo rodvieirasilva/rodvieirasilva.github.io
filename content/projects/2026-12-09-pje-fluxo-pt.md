@@ -1,7 +1,7 @@
 ---
 title: pje-fluxo
 slug: pje-fluxo-pt
-date: 2026-12-03
+date: 2026-12-02
 language: pt
 translates: projects-pje-fluxo
 tags: javascript, jbpm, xml, pje

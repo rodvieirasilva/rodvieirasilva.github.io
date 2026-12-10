@@ -1,7 +1,7 @@
 ---
 title: setup-asus
 slug: setup-asus-pt
-date: 2026-12-09
+date: 2026-12-03
 language: pt
 translates: projects-setup-asus
 tags: linux, omarchy, hyprland, quickshell, dotfiles, bash

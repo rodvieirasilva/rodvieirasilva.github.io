@@ -85,7 +85,11 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     await page.click('#br-nav-tabs a[data-tab-key="projects"]');
     await page.waitForURL("**/projects.html");
     const visibleEnCards = await page.locator('.br-project-card[data-item-lang="en"]').count();
-    assert.equal(visibleEnCards, 6, `Expected 6 EN project cards on page 1, got ${visibleEnCards}`);
+    assert.equal(visibleEnCards, 9, `Expected 9 EN project cards on page 1, got ${visibleEnCards}`);
+    const top6Titles = await page
+      .locator('.br-project-card[data-item-lang="en"] .br-project-name')
+      .evaluateAll((els) => els.slice(0, 6).map((el) => el.textContent.trim()));
+    assert.deepEqual(top6Titles, ["WhatsHide", "Many Equations", "UBack", "mymessages", "SoundThis", "phonecam"]);
 
     // Verify Projects pagination works (Next -> projects-2.html)
     await page.click(".br-page-next");

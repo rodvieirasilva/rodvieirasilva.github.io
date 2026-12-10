@@ -1,7 +1,7 @@
 ---
 title: setup-asus
 slug: setup-asus
-date: 2026-12-09
+date: 2026-12-03
 tags: linux, omarchy, hyprland, quickshell, dotfiles, bash
 description: Reproducible provisioning scripts, dotfiles, custom Quickshell plugins, hardware policies, and update-safe Omarchy 4.6 boot/login/shutdown branding for the ASUS K501UX.
 extra:

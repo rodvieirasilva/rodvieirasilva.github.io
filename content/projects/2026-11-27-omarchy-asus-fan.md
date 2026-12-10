@@ -1,7 +1,7 @@
 ---
 title: omarchy-asus-fan
 slug: omarchy-asus-fan
-date: 2026-11-27
+date: 2026-11-28
 tags: qml, linux, omarchy, hardware
 description: Lightweight Omarchy bar widget for ASUS laptops displaying live CPU temperature and one-click fan control via asus-nb-wmi.
 extra:
