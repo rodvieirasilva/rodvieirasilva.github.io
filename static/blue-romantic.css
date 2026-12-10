@@ -923,11 +923,17 @@ html[data-theme="light"] .br-about-photo-circle {
 
 .br-about-robot-circle {
   border: 3px solid var(--br-border-strong);
-  background: #ffffff;
-  box-shadow: 0 10px 24px rgba(4, 9, 24, 0.4);
-  opacity: 1;
+  background: var(--br-surface-elevated);
+  box-shadow: 0 10px 24px rgba(4, 9, 24, 0.35);
+  opacity: 0.72;
   transform: translateX(0) rotate(0deg) scale(1);
+  clip-path: circle(50%);
+  will-change: transform, opacity;
   z-index: 3;
+}
+
+.br-about-robot-circle img {
+  transform: scale(1.05);
 }
 
 .br-about-identity:hover .br-about-robot-circle,

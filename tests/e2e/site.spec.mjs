@@ -130,12 +130,12 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
       for (const img of loadedImages) {
         assert.ok(img.complete && img.naturalWidth > 0, `Image failed to load on ${aboutPath}: ${JSON.stringify(img)}`);
       }
-      // Verify scroll reveals the photo behind the robot avatar
-      await page.evaluate(() => window.scrollTo(0, 80));
-      await page.waitForTimeout(150);
+      // Verify hover reveals the photo behind the robot avatar and stays revealed after mouse leave
+      await page.hover(".br-about-identity");
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(100);
       const isRevealed = await page.locator(".br-about-identity").evaluate((el) => el.classList.contains("is-revealed"));
-      assert.equal(isRevealed, true, `Expected .br-about-identity.is-revealed on scroll for ${aboutPath}`);
-      await page.evaluate(() => window.scrollTo(0, 0));
+      assert.equal(isRevealed, true, `Expected .br-about-identity.is-revealed to persist after mouse leave on ${aboutPath}`);
     }
 
     // Verify header tab order stays consistent across every main page (EN & PT-BR)
