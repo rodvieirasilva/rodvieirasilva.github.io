@@ -37,3 +37,8 @@ Rebuilding Many Equations from a legacy v1 web app (and reviving 34 formulas fro
    - Mobile (`390px`) and tablet (`768px`) Share dropdowns clipped off-screen until we computed dynamic left/right alignment from `getBoundingClientRect()` and verified viewport bounds in Playwright.
 5. **Per-Equation Offline Storage & Accessible Cards:** Replacing a global "cache everything" button with per-equation offline storage + an **Offline** filter tab required refactoring `EquationCard` from a single `<Link>` wrapper to an `<article>` with sibling interactive controls so `<LikeButton>` and `<OfflineButton>` never trigger WCAG 2.1 AA `nested-interactive` violations.
 6. **Keeping the Codebase Lean & Verifiable:** Eliminated a ~3,000-line generated `demo-equations.json` file by loading `src/data/demo-equations/*.json` directly via Vite `import.meta.glob`, split a 412-line E2E file into 5 focused Playwright specs (including real `context.setOffline(true)` offline tests), extracted large UI components so every file stays under 290 lines, stripped all `data-testid` attributes from production `dist/`, and enforced >=80% Vitest coverage, `knip`, `jscpd`, and `gitleaks` via `mise run verify`.
+
+## Related Post
+
+- [Rewriting Many Equations: From Angular 10 (2020) to React 19 and TanStack (2026)](posts-rewriting-many-equations-angular-to-react.html)
+- [Back in Time: The First Versions of WhatsHide (2016) and Many Equations (2020)](posts-back-in-time-first-versions-whatshide-manyequations.html)

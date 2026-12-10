@@ -38,3 +38,8 @@ Modernizar o Many Equations a partir da v1 web (e resgatar 34 equações do cód
    - O menu de compartilhamento saía da tela em celulares (`390px`) e tablets (`768px`); implementamos alinhamento dinâmico via `getBoundingClientRect()` validado no Playwright.
 5. **Offline por Equação & Acessibilidade WCAG 2.1 AA:** Ao mover a opção de salvar offline para cada equação (junto ao botão de curtir), refatoramos `EquationCard` de um único `<Link>` para um `<article>` com controles irmãos, evitando violações `nested-interactive` no `@axe-core/playwright`.
 6. **Código Enxuto & Qualidade Automatizada:** Eliminamos um arquivo gerado `demo-equations.json` de ~3.000 linhas carregando `src/data/demo-equations/*.json` diretamente via `import.meta.glob`, dividimos o E2E monolítico em 5 specs focados (incluindo testes reais offline com `context.setOffline(true)`), extraímos componentes grandes mantendo todos os arquivos abaixo de 290 linhas, removemos `data-testid` do build final e garantimos cobertura >=80%, `knip`, `jscpd` e `gitleaks` via `mise run verify`.
+
+## Artigo Relacionado
+
+- [Reescrevendo o Many Equations: do Angular 10 (2020) ao React 19 + TanStack (2026)](posts-reescrevendo-many-equations-angular-para-react.html)
+- [Voltando no Tempo: as Primeiras Versões do WhatsHide (2016) e do Many Equations (2020)](posts-voltando-no-tempo-primeiras-versoes-whatshide-manyequations.html)

@@ -1,0 +1,51 @@
+---
+language: pt
+stream: posts
+title: "Modernizando o WhatsHide: do jQuery (2016) a uma extensão Manifest V3 sem dependências"
+slug: modernizando-whatshide-extensao-chrome
+date: 2026-12-10
+translates: posts-modernizing-whatshide-chrome-extension
+tags: chrome-extension, typescript, javascript, vite, testing
+description: Como um plugin de WhatsApp Web de 2016 feito com jQuery e AngularJS virou uma extensão Manifest V3 sem dependências em tempo de execução, escrita em TypeScript com Vite, cobertura Vitest, testes de acessibilidade com Playwright e publicação automatizada na Chrome Web Store.
+---
+
+Uma extensão do Chrome para esconder conversas do WhatsApp Web parece projeto de fim de semana — e, em dezembro de 2016, o WhatsHide era exatamente isso: um `manifest.json`, uma cópia do jQuery, uma cópia do AngularJS e um popup com uma lista de checkboxes. Dez anos depois, é uma extensão Manifest V3 com mais de 1.000 usuários na Chrome Web Store, nenhuma dependência em tempo de execução e uma esteira de release que envia e publica versões pela Chrome Web Store API v2.
+
+Este post conta a história da modernização em alto nível. A [página do projeto WhatsHide](projects-whatshide-pt.html) traz os detalhes técnicos; aqui quero explicar como uma extensão de uma década chega de lá até aqui.
+
+## O Ponto de Partida
+
+O primeiro commit é de 09/12/2016 e traz só uma LICENSE e um README chamado *whatsapphidechat*: "Small plugin for chrome that hides whatsapp web chats that contain some specific word". A aplicação entrou no mesmo dia: Manifest V2, jQuery 3.1.0, AngularJS e um content script que varria a lista de conversas a cada 100 ms, escondendo qualquer conversa cujo texto contivesse uma das palavras-chave configuradas. Todo o estado ficava no `chrome.storage.sync`.
+
+Nos anos seguintes a extensão ganhou interface com Bootstrap 3 e Glyphicons, suporte bilíngue e versões até a 1.6. Também foi destaque no TechTudo em 2017. Em janeiro de 2024, a v2.0 migrou o manifest para a V3, já que o Chrome estava aposentando a V2 — mas o código por dentro continuava jQuery e AngularJS.
+
+## Por Que Reescrever em Vez de Mais um Patch
+
+O AngularJS está sem suporte desde 2022, o projeto não tinha build nem testes, e cada release era manual. O trabalho da extensão é simples — casar palavras-chave e alternar conversas —, então o risco real não está no popup, e sim na interação com a lista virtualizada em React do WhatsApp Web. Sem testes, cada mudança nessa interação era uma aposta.
+
+A versão 3.0.0 (dezembro de 2026) trocou a stack inteira:
+
+- **Build:** Vite com TypeScript estrito, empacotando o popup, o content script e os módulos compartilhados.
+- **UI:** tokens de CSS puro para temas claro e escuro, SVGs inline no lugar da fonte de ícones e i18n completo (`en`, `es`, `pt_BR`, `pt_PT`).
+- **Runtime:** zero dependências — o `.zip` final tem cerca de 34 KB.
+- **Organização do código:** `src/content` (seletor, filtro, ponto de entrada), `src/popup` (controller, estado, ícones, estilos) e `src/shared` (casamento de padrões, armazenamento, i18n, tipos, informações de build).
+
+A parte mais delicada foi o content script. O laço de polling antigo deu lugar a um `MutationObserver` com folha de estilo injetada, para que conversas ocultas continuem ocultas mesmo quando o virtualizador do WhatsApp reescreve estilos inline. Uma trava de reentrância e uma proteção contra texto temporariamente vazio evitam o flicker da lista — os dois problemas que detalhei na página do projeto.
+
+## Qualidade de Verdade, Não por Sorte
+
+Ferramenta moderna só compensa quando é obrigatória. O repositório roda Biome (zero warnings), `tsc --noEmit`, `knip` para código morto, Vitest com piso de 80% de cobertura (hoje ~96,9%), testes ponta a ponta em Playwright com verificações de acessibilidade WCAG via `@axe-core/playwright` e Gitleaks — inclusive dentro do `.zip` empacotado.
+
+## Publicando Sem Abrir o Navegador
+
+A última peça frágil era o próprio release: a Chrome Web Store API v1.1 dependia de tokens de atualização OAuth2, exigia consentimento interativo no navegador e expirava em modo de teste. A v3.0.1 migrou a esteira para a Chrome Web Store API v2 com uma service account do Google Cloud, assinando um JWT RS256 com o `node:crypto` nativo do Node. O upload e a publicação agora rodam na CI, e um único comando `mise run media` regenera ícones, screenshots localizados da loja, o GIF de demonstração e os textos da listagem.
+
+## Valeu a Pena?
+
+O WhatsHide manteve a mesma promessa — esconder as conversas que você escolher — enquanto tudo por baixo mudou. Mantive o histórico antigo do git como referência de comportamento, escrevi testes em volta da integração frágil com o DOM e automatizei o que antes dependia da minha memória. É isso que modernização deveria significar: não adotar o framework mais novo, mas baratear a próxima década de mudanças.
+
+## Páginas Relacionadas
+
+- Projeto: [WhatsHide](projects-whatshide-pt.html)
+- Voltando no tempo: [as primeiras versões do WhatsHide e do Many Equations](posts-voltando-no-tempo-primeiras-versoes-whatshide-manyequations.html)
+- O Many Equations passou pelo mesmo processo: [do Angular 10 ao React 19](posts-reescrevendo-many-equations-angular-para-react.html)

@@ -37,3 +37,8 @@ Modernizar uma extensão de 2016 (originalmente feita com jQuery, AngularJS, Boo
 ## Na Mídia
 
 - Destaque no **TechTudo**: [WhatsHide some temporariamente com conversas do WhatsApp Web](https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml)
+
+## Artigo Relacionado
+
+- [Modernizando o WhatsHide: do jQuery (2016) a uma extensão Manifest V3 sem dependências](posts-modernizando-whatshide-extensao-chrome.html)
+- [Voltando no Tempo: as Primeiras Versões do WhatsHide (2016) e do Many Equations (2020)](posts-voltando-no-tempo-primeiras-versoes-whatshide-manyequations.html)
