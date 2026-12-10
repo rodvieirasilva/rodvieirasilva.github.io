@@ -1448,3 +1448,56 @@ body.show {
     max-height: calc(100dvh - 10rem) !important;
   }
 }
+
+/* Post tags ("hashtags"): wrap cleanly instead of overflowing on mobile */
+.content-tags {
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  row-gap: 0.35rem;
+}
+
+.content-tags li {
+  white-space: normal;
+  max-width: 100%;
+  border: 1px solid var(--br-border-strong);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  background: var(--br-surface-elevated);
+}
+
+.content-tags li::before {
+  content: "#";
+  color: var(--br-text-muted);
+}
+
+.content-tags li a {
+  color: var(--br-text-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.content-tags li:hover {
+  background-color: var(--br-surface-elevated);
+  border-color: var(--br-accent);
+}
+
+.content-tags li:hover a,
+.content-tags li:hover::before {
+  color: var(--br-accent);
+}
+
+.br-share {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .content-tags {
+    gap: 0.3rem;
+  }
+
+  .content-tags li {
+    font-size: 0.75rem;
+    padding: 0.08rem 0.4rem;
+  }
+}
