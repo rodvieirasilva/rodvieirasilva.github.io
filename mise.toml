@@ -50,3 +50,7 @@ run = "node scripts/generate-og.mjs"
 [tasks.media]
 description = "Generate OG card, screenshot, and demo GIF"
 depends = ["og", "screenshot", "gif"]
+
+[tasks."release:notes"]
+description = "Preview auto-generated release notes with commit list for the latest tag"
+run = "node scripts/generate-release-notes.mjs"

@@ -104,7 +104,7 @@ Pushing to `master` or pushing a `v*` tag triggers `.github/workflows/deploy.yml
 1. **`Gitleaks Secret Scan`** — scans full git history for leaked secrets.
 2. **`Build & Test (Unit + E2E)`** — installs tools via `mise`, stamps footer build provenance (`tag`, `commit`, `UTC timestamp`), builds with Marmite (`--check-internal-links true`), runs unit tests and Playwright E2E/a11y/WebMCP tests, and uploads `./site`.
 3. **`Deploy to GitHub Pages`** — deploys the verified artifact to `https://rodvieirasilva.github.io/`.
-4. **`Create GitHub Release`** *(on `v*` tags only)* — publishes a GitHub Release with auto-generated release notes.
+4. **`Create GitHub Release`** *(on `v*` tags only)* — runs `scripts/generate-release-notes.mjs` to auto-generate grouped commit release notes (`Features`, `Fixes`, `Documentation`, `Other Changes`, plus full changelog link) and publishes the GitHub Release. You can preview notes locally with `mise run release:notes`.
 
 Monitor the run from the terminal:
 
