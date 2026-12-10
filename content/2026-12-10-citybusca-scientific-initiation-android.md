@@ -1,16 +1,16 @@
 ---
 language: en
 stream: posts
-title: "CityBus: an Android Transit App and a Java Server from My 2011 Scientific Initiation"
-slug: citybus-scientific-initiation-android
+title: "CityBusca: an Android Transit App and a Java Server from My 2011 Scientific Initiation"
+slug: citybusca-scientific-initiation-android
 date: 2026-12-10
 tags: android, java, facens, scientific-initiation, retro
-description: Revisiting CityBus (originally SoroBus) - an Android app and a Java SOAP server for Sorocaba's buses, built during a scientific initiation at FACENS in 2011-2012 and now republished on GitHub with sanitized history.
+description: Revisiting CityBusca (originally SoroBus) - an Android app and a Java SOAP server for Sorocaba's buses, built during a scientific initiation at FACENS in 2011-2012 and now republished on GitHub with sanitized history.
 ---
 
-In 2011, during my Computer Engineering degree at FACENS, I joined a scientific initiation project about public transportation in Sorocaba. The result was **SoroBus** - later renamed **CityBus** - an Android app for riders backed by a Java server with the bus data. Fourteen years later, I republished it on GitHub: [rodvieirasilva/citybus](https://github.com/rodvieirasilva/citybus).
+In 2011, during my Computer Engineering degree at FACENS, I joined a scientific initiation project about public transportation in Sorocaba. The result was **SoroBus** - later renamed **CityBusca** - an Android app for riders backed by a Java server with the bus data. Fourteen years later, I republished it on GitHub: [rodvieirasilva/citybusca](https://github.com/rodvieirasilva/citybusca).
 
-![CityBus Android splash screen](/static/posts/citybus/splash.gif)
+![CityBusca Android splash screen](/static/posts/citybusca/splash.gif)
 
 *The original Android splash screen, still animated after all these years.*
 
@@ -31,9 +31,9 @@ The code lived in an SVN repository on Assembla. I kept all **128 commits** and 
 
 ## Why It Matters
 
-It was my first real project with a client-server split, a mobile app and data that wasn't a school exercise. Most of the code is dated today - but the questions were the same ones I still deal with: where does the data live, how do the app and the server talk, and how do you fit a map, a database and a bus schedule into a 2011 phone.
+It was my first Android app project (though not my first client-server one) and my first with data that wasn't a school exercise. Most of the code is dated today - but the questions were the same ones I still deal with: where does the data live, how do the app and the server talk, and how do you fit a map, a database and a bus schedule into a 2011 phone.
 
 ## Related Pages
 
-- Project: [CityBus](projects-citybus.html)
+- Project: [CityBusca](projects-citybusca.html)
 - Another blast from the past: [XDEvolution, my technical school TCC](posts-xdevolution-technical-school-tcc.html)

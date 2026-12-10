@@ -1,19 +1,19 @@
 ---
 language: en
-title: CityBus
-slug: citybus
+title: CityBusca
+slug: citybusca
 date: 2026-11-25
 tags: android, java, jsp, axis2, facens
 description: Public transit app for Sorocaba - an Android client plus a Java JSP/Axis2 SOAP server - built in 2011-2012 as a scientific initiation at FACENS (originally SoroBus), now published with sanitized history.
 extra:
   language: Java
-  repo_url: https://github.com/rodvieirasilva/citybus
-  image: static/projects/citybus.png
+  repo_url: https://github.com/rodvieirasilva/citybusca
+  image: static/projects/citybusca.png
   technologies: ["Java", "Android", "JSP", "Axis2", "Google Maps", "XML"]
   featured: false
 ---
 
-**CityBus** (originally **SoroBus**) is a public transit app for Sorocaba: an Android app for riders and a Java server that serves the bus data. I built it in 2011-2012 as a **scientific initiation project at FACENS**.
+**CityBusca** (originally **SoroBus**) is a public transit app for Sorocaba: an Android app for riders and a Java server that serves the bus data. I built it in 2011-2012 as a **scientific initiation project at FACENS**.
 
 ## What It Does
 
@@ -29,4 +29,4 @@ extra:
 
 ## Related Post
 
-- [CityBus: an Android Transit App and a Java Server from My 2011 Scientific Initiation](posts-citybus-scientific-initiation-android.html)
+- [CityBusca: an Android Transit App and a Java Server from My 2011 Scientific Initiation](posts-citybusca-scientific-initiation-android.html)

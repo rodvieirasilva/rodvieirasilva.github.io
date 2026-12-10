@@ -1,17 +1,17 @@
 ---
 language: pt
 stream: posts
-title: "CityBus: um App Android de Transporte e um Servidor Java da Minha Iniciação Científica de 2011"
-slug: citybus-iniciacao-cientifica-android
+title: "CityBusca: um App Android de Transporte e um Servidor Java da Minha Iniciação Científica de 2011"
+slug: citybusca-iniciacao-cientifica-android
 date: 2026-12-10
-translates: posts-citybus-scientific-initiation-android
+translates: posts-citybusca-scientific-initiation-android
 tags: android, java, facens, scientific-initiation, retro
-description: Revisitando o CityBus (originalmente SoroBus) - um app Android e um servidor Java SOAP para os ônibus de Sorocaba, feito na iniciação científica na FACENS em 2011-2012 e agora republicado no GitHub com histórico saneado.
+description: Revisitando o CityBusca (originalmente SoroBus) - um app Android e um servidor Java SOAP para os ônibus de Sorocaba, feito na iniciação científica na FACENS em 2011-2012 e agora republicado no GitHub com histórico saneado.
 ---
 
-Em 2011, durante a graduação em Engenharia da Computação na FACENS, entrei em um projeto de iniciação científica sobre transporte público em Sorocaba. O resultado foi o **SoroBus** - depois renomeado **CityBus** -, um app Android para o passageiro apoiado por um servidor Java com os dados dos ônibus. Quatorze anos depois, republiquei tudo no GitHub: [rodvieirasilva/citybus](https://github.com/rodvieirasilva/citybus).
+Em 2011, durante a graduação em Engenharia da Computação na FACENS, entrei em um projeto de iniciação científica sobre transporte público em Sorocaba. O resultado foi o **SoroBus** - depois renomeado **CityBusca** -, um app Android para o passageiro apoiado por um servidor Java com os dados dos ônibus. Quatorze anos depois, republiquei tudo no GitHub: [rodvieirasilva/citybusca](https://github.com/rodvieirasilva/citybusca).
 
-![Tela de splash do CityBus para Android](/static/posts/citybus/splash.gif)
+![Tela de splash do CityBusca para Android](/static/posts/citybusca/splash.gif)
 
 *A splash original do app Android, ainda animada depois de todos esses anos.*
 
@@ -32,9 +32,9 @@ O código vivia em um repositório SVN no Assembla. Mantive os **128 commits** e
 
 ## Por Que Importa
 
-Foi meu primeiro projeto de verdade com separação cliente-servidor, app mobile e dados que não eram exercício de aula. A maior parte do código está datada hoje - mas as perguntas eram as mesmas que ainda enfrento: onde os dados moram, como o app e o servidor conversam, e como encaixar mapa, banco e tabela de ônibus em um celular de 2011.
+Foi meu primeiro projeto de app Android (mas não o primeiro cliente-servidor) e o primeiro com dados que não eram exercício de aula. A maior parte do código está datada hoje - mas as perguntas eram as mesmas que ainda enfrento: onde os dados moram, como o app e o servidor conversam, e como encaixar mapa, banco e tabela de ônibus em um celular de 2011.
 
 ## Páginas Relacionadas
 
-- Projeto: [CityBus](projects-citybus-pt.html)
+- Projeto: [CityBusca](projects-citybusca-pt.html)
 - Outro resgate da memória: [XDEvolution, meu TCC do técnico](posts-xdevolution-tcc-tecnico.html)

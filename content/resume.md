@@ -87,6 +87,7 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 - **B.S. in Computer Engineering** — **[FACENS (Sorocaba College of Engineering)](https://facens.br/)** *(2011 – 2015)*
   - Full scholarship · Class speaker · Head of the class
   - Final Paper (TCC): [*Framework for building compilers with fuzzy concepts*](posts-framework-building-compilers-fuzzy-concepts.html) ([Compiler With Fuzzy](projects-compiler-with-fuzzy.html)) · **10/10**
+  - Scientific Initiation: [CityBusca](posts-citybusca-scientific-initiation-android.html) ([project](projects-citybusca.html)) - Android app + Java SOAP server for Sorocaba's public transit
 - **Guest Master Degree Courses** — **[UFSCar (Federal University of São Carlos)](https://www.ufscar.br/)** *(2016 – 2017)*
   - Machine Learning (96h) · Clustering (96h) · Database Technologies (96h, [DadosTSE Data Warehouse](projects-dadostse-db-ufscar.html)) · e-Science (96h)
 - **Technical Course in Computer Programming** — **[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)** *(2009 – 2010)*

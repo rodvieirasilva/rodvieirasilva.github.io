@@ -89,6 +89,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 - **Bacharelado em Engenharia da Computação** — **[FACENS (Faculdade de Engenharia de Sorocaba)](https://facens.br/)** *(2011 – 2015)*
   - Bolsa integral · Orador da turma · Representante de turma
   - TCC: [*Framework para Construção de Compiladores com Conceitos Fuzzy*](posts-framework-construcao-compiladores-conceitos-fuzzy.html) ([Compiler With Fuzzy](projects-compiler-with-fuzzy-pt.html)) · **10/10**
+  - Iniciação Científica: [CityBusca](posts-citybusca-iniciacao-cientifica-android.html) ([projeto](projects-citybusca-pt.html)) - app Android + servidor Java SOAP para o transporte público de Sorocaba
 - **Disciplinas de Mestrado (Aluno Especial)** — **[UFSCar (Universidade Federal de São Carlos)](https://www.ufscar.br/)** *(2016 – 2017)*
   - Machine Learning (96h) · Clustering (96h) · Tecnologias de Banco de Dados (96h, [DadosTSE Data Warehouse](projects-dadostse-db-ufscar-pt.html)) · e-Science (96h)
 - **Técnico em Programação de Computadores** — **[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)** *(2009 – 2010)*
