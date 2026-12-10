@@ -27,7 +27,7 @@ Um CRUD completo com autenticação a partir de um `ng new` e alguns componentes
 
 ## O Verdadeiro Começo: 2011, Android
 
-Antes do app Angular, o Many Equations era um app Android: um projeto Eclipse/Java com `minSdk` 8, uma única `ManyEquationsActivity` em volta de um `ViewFlipper`, modelos Java `Equacao`, `Variavel`, `Categoria` e `SubCategoria`, um `MathEvaluator` escrito à mão e um repositório Subversion hospedado no [Assembla](https://www.assembla.com/). O histórico do SVN vai de outubro a dezembro de 2011, e o APK foi compilado em 02/12/2011. Ele começou como uma atividade extraclasse.
+Antes do app Angular, o Many Equations era um app Android: um projeto Eclipse/Java com `minSdk` 8, uma única `ManyEquationsActivity` em volta de um `ViewFlipper`, modelos Java `Equacao`, `Variavel`, `Categoria` e `SubCategoria`, um `MathEvaluator` escrito à mão e um repositório Subversion hospedado no [Assembla](https://www.assembla.com/). O histórico do SVN vai de outubro a dezembro de 2011, e o APK foi compilado em 02/12/2011. Ele começou como uma atividade extraclasse, apresentada e elogiada na [FACENS](https://facens.br/), a faculdade onde fiz Engenharia da Computação.
 
 ## A Linhagem
 
