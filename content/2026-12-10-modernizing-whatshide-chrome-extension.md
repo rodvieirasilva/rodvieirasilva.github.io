@@ -16,7 +16,7 @@ This post tells the modernization story at a high level. The [WhatsHide project 
 
 The first commit is from 2016-12-09 and contains only a LICENSE and a README titled *whatsapphidechat*: "Small plugin for chrome that hides whatsapp web chats that contain some specific word". The app landed the same day: Manifest V2, jQuery 3.1.0, AngularJS, and a content script that polled the chat list every 100 ms, hiding any chat whose text contained one of the configured keywords. All state lived in `chrome.storage.sync`.
 
-Over the following years the extension grew a Bootstrap 3 + Glyphicons interface, bilingual support, and versions up to 1.6. It was also featured by TechTudo in 2017. Then, in January 2024, v2.0 moved the manifest to Manifest V3 because Chrome was retiring V2 — but the code inside was still jQuery and AngularJS.
+Over the following years the extension grew a Bootstrap 3 + Glyphicons interface, bilingual support, and versions up to 1.6. It was also featured by [TechTudo](https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml) in 2017. Between releases it stayed alive on minimal maintenance: whenever WhatsApp Web changed its chat markup, a small update to the class names it matched got it working again. Then, in January 2024, v2.0 moved the manifest to Manifest V3 because Chrome was retiring V2 — but the code inside was still jQuery and AngularJS.
 
 ## Why a Rewrite Instead of Another Patch
 

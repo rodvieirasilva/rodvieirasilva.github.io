@@ -42,7 +42,9 @@ function percorrerChats(index) {
 }
 ```
 
-A cada 100 ms ele relia a lista de palavras-chave do `chrome.storage.sync`, varria todos os nós `.chat` e escondia os que casavam subindo dois níveis no DOM. Sem observer, sem testes, sem build - e funcionou bem o suficiente para virar destaque no TechTudo em 2017.
+A cada 100 ms ele relia a lista de palavras-chave do `chrome.storage.sync`, varria todos os nós `.chat` e escondia os que casavam subindo dois níveis no DOM. Sem observer, sem testes, sem build - e funcionou bem o suficiente para virar destaque no [TechTudo](https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml) em 2017.
+
+Ele nunca foi abandonado, porém: por anos seguiu vivo com manutenção mínima. Sempre que o WhatsApp Web mudava o markup das conversas, um pequeno ajuste nos nomes de classe que ele casava já o colocava de volta ao ar - e é por isso que ele manteve usuários até hoje.
 
 ## Many Equations: Julho de 2020
 
@@ -58,12 +60,14 @@ O primeiro commit do Many Equations (27/07/2020) é um scaffold do Angular CLI 1
 
 Um CRUD completo com autenticação a partir de um `ng new` e alguns componentes. A tag 1.0.0 veio em setembro de 2020, e o repositório ficou seis anos parado.
 
-Na verdade, a história é mais antiga que o repositório: o Many Equations nasceu em 2012 como um app Android escrito em Eclipse/Java, e as equações de física desse app foram importadas para a versão web em 2026. A linhagem real é 2012 (Android) → 2020 (Angular) → 2026 (React).
+Na verdade, a história é mais antiga que o repositório. Antes do app Angular, o Many Equations era um app Android: um projeto Eclipse/Java com `minSdk` 8, uma única `ManyEquationsActivity` em volta de um `ViewFlipper`, modelos Java `Equacao`, `Variavel`, `Categoria` e `SubCategoria`, um `MathEvaluator` escrito à mão e um repositório Subversion hospedado no Assembla. O histórico do SVN vai de outubro a dezembro de 2011, e o APK foi compilado em 02/12/2011. Ele começou como uma atividade extraclasse, e suas equações de física foram importadas para a versão web em 2026.
+
+A linhagem real, então, é 2011 (Android) → 2020 (Angular) → 2026 (React).
 
 ## O Que as Duas Fotos Têm em Comum
 
 - Os dois começaram como ferramentas pessoais, feitas rápido com a stack padrão da época.
-- Os dois foram abandonados quando mantê-los custava mais do que usá-los.
+- O WhatsHide seguiu vivo com pequenos ajustes sempre que o WhatsApp Web mudava; o Many Equations ficou seis anos parado.
 - Os dois foram modernizados em 2026 - e o git tornou isso possível: o código antigo foi a referência de comportamento das reescritas.
 - Nenhuma das primeiras versões era vergonhosa. Era o código certo para o momento certo, e é por isso que vale a pena olhar para ele.
 
@@ -71,3 +75,9 @@ Na verdade, a história é mais antiga que o repositório: o Many Equations nasc
 
 - Páginas dos projetos: [WhatsHide](projects-whatshide-pt.html) e [Many Equations](projects-manyequations-pt.html)
 - Posts de modernização: [WhatsHide: do jQuery ao Manifest V3](posts-modernizando-whatshide-extensao-chrome.html) · [Many Equations: do Angular ao React](posts-reescrevendo-many-equations-angular-para-react.html)
+
+## Links
+
+- [TechTudo (2017): WhatsHide some temporariamente com conversas do WhatsApp Web](https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml)
+- WhatsHide: [GitHub](https://github.com/rodvieirasilva/whatshide) · [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews)
+- Many Equations: [GitHub](https://github.com/rodvieirasilva/manyequations) · [manyequations.web.app](https://manyequations.web.app)
