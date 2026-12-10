@@ -107,7 +107,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 - **[jdx/mise](https://github.com/jdx/mise)** — Suporte à configuração `shell` para compatibilidade com Windows nas tarefas do `mise` ([PR #2967](https://github.com/jdx/mise/pull/2967), mergeado).
 - **[nushell/nushell.github.io](https://github.com/nushell/nushell.github.io)** — Correção na documentação de `prepend` vs. `append` no guia de migração do CMD para o Nushell ([PR #1614](https://github.com/nushell/nushell.github.io/pull/1614), mergeado).
 - **[omacom/omarchy-pkgs](https://github.com/omacom/omarchy-pkgs)** — Submissão de pacote upstream Arch Linux / Omarchy para o [SoundThis](projects-soundthis-pt.html) ([PR #2637](https://github.com/omacom/omarchy-pkgs/pull/2637)).
-- **Autor e Mantenedor** — [WhatsHide](projects-whatshide-pt.html) (1.000+ usuários na Chrome Web Store), [Many Equations](projects-manyequations-pt.html), [UBack](projects-uback-pt.html), [mymessages](projects-mymessages-pt.html), [SoundThis](projects-soundthis-pt.html) e [phonecam](projects-phonecam-pt.html) — veja [todos os projetos](projects.html).
+- **Autor e Mantenedor** — [WhatsHide](projects-whatshide-pt.html) (1.000+ usuários na Chrome Web Store), [Many Equations](projects-manyequations-pt.html), [UBack](projects-uback-pt.html), [mymessages](projects-mymessages-pt.html), [SoundThis](projects-soundthis-pt.html), [phonecam](projects-phonecam-pt.html) e [ai-utils](projects-ai-utils-pt.html) — veja [todos os projetos](projects.html).
 
 ---
 
