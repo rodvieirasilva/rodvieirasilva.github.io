@@ -35,7 +35,7 @@ Desenvolver e evoluir o SoundThis até a **v0.6.0** trouxe desafios práticos im
    Migrar o container Docker para uma base minimalista **Alpine Linux** rodando como usuário sem privilégios revelou dois detalhes sutis:
    - A compilação do crate TLS `ring` no Alpine exigiu adicionar `perl` no estágio de build do Rust.
    - Trocar o usuário de execução de `root` para `soundthis` quebrou a autenticação do PulseAudio no `docker-compose.yml`, pois o cookie ainda estava montado em `/root/.config/pulse/cookie:ro` em vez de `/home/soundthis/.config/pulse/cookie:ro`.
-   - A adição de `HEALTHCHECK` usando o `wget` nativo do Alpine contra `/health` garantiu verificação de readiness/liveness sem inflar a imagem.
+   - Incluir `HEALTHCHECK` usando o `wget` nativo do Alpine contra `/health` garantiu verificação de readiness/liveness sem inflar a imagem.
 
 3. **Testes E2E Determinísticos com Playwright em CI Headless**
    Validar streaming de áudio real, interações no **Swagger UI**, recarga de tema ao vivo, zero erros de console, zero `404`s e estabilidade de memória no GitHub Actions exigiu maior resiliência na inicialização do servidor, checagem do PulseAudio e isolamento estrito entre testes.
