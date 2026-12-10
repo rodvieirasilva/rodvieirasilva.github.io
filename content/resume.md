@@ -83,6 +83,7 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 ## Education
 
 - **MBA in Project Management** — **[USP/Esalq](https://mbauspesalq.com/)** *(Apr 2025 – Nov 2026 · Completed)*
+  - Final Paper (TCC): [*IT Project Procurement: Decision-Making in Startups Under Budget Constraints*](posts-it-project-procurement-startups-budget-constraints.html)
 - **B.S. in Computer Engineering** — **[FACENS (Sorocaba College of Engineering)](https://facens.br/)** *(2011 – 2015)*
   - Full scholarship · Class speaker · Head of the class
   - Final Paper (TCC): [*Framework for building compilers with fuzzy concepts* (Compiler With Fuzzy)](projects-compiler-with-fuzzy.html)

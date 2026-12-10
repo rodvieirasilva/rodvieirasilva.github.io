@@ -15,7 +15,7 @@ My journey started in technical school (**[ETEC Fernando Prestes](https://etecfe
 - **Systems & Linux Craftsmanship:** Building native utilities in **Rust** ([SoundThis](projects-soundthis.html), [phonecam](projects-phonecam.html)) and customizing **[Omarchy Linux](https://omarchy.org/)** ([setup-asus](projects-setup-asus.html) · [Omarchy 4.6 notes](posts-omarchy-4-6-customizing-every-screen.html)).
 - **Cloud & Architecture:** Designing pragmatic distributed systems, serverless backends, and Infrastructure as Code with Terraform, Docker, and Kubernetes (see my [Resume](resume.html)).
 - **Applied AI & Local-First Tools:** Building hybrid local search (**SQLite FTS5 + vectors** in [mymessages](projects-mymessages.html)), local-first backup tooling ([UBack](projects-uback.html)), and reusable AI coding agent checklists & utilities ([ai-utils](projects-ai-utils.html) · [engineering checklists post](posts-ai-utils-engineering-checklists.html)).
-- **Continuous Learning:** Completed an **MBA in Project Management at [USP/Esalq](https://mbauspesalq.com/)** (Apr 2025 – Nov 2026) to bridge deep technical execution with strategic delivery, FinOps, and multicriteria decision-making.
+- **Continuous Learning:** Completed an **MBA in Project Management at [USP/Esalq](https://mbauspesalq.com/)** (Apr 2025 – Nov 2026) to bridge deep technical execution with strategic delivery, FinOps, and multicriteria decision-making ([read the MBA thesis summary](posts-it-project-procurement-startups-budget-constraints.html)).
 
 ## Engineering Values
 

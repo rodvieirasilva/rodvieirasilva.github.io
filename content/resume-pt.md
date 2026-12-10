@@ -85,6 +85,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 ## Formação Acadêmica
 
 - **MBA em Gestão de Projetos** — **[USP/Esalq](https://mbauspesalq.com/)** *(Abr 2025 – Nov 2026 · Concluído)*
+  - TCC: [*Aquisição em Projetos de TI: O Processo Decisório em Startups sob Restrição Orçamentária*](posts-aquisicao-projetos-ti-startups-restricao-orcamentaria.html)
 - **Bacharelado em Engenharia da Computação** — **[FACENS (Faculdade de Engenharia de Sorocaba)](https://facens.br/)** *(2011 – 2015)*
   - Bolsa integral · Orador da turma · Representante de turma
   - TCC: [*Framework for building compilers with fuzzy concepts* (Compiler With Fuzzy)](projects-compiler-with-fuzzy-pt.html)
