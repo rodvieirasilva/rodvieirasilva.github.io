@@ -16,7 +16,7 @@ The first commit (2016-12-09) contains only a LICENSE and this README:
 
 > **whatsapphidechat** - Small plugin for chrome that hides whatsapp web chats that contain some specific word
 
-The app arrived the same day: `manifest.json` (Manifest V2, name *Remove chats WhatsApp*, version 1.0), [`jquery-3.1.0.min.js`](https://jquery.com/), [`angular.min.js`](https://angularjs.org/), a popup, and a content script called `filterdom.js`. The popup was an AngularJS controller with a checkbox list:
+The app arrived the same day: `manifest.json` (Manifest V2, name *Remove chats WhatsApp*, version 1.0), [`jquery-3.1.0.min.js`](https://jquery.com/), [`angular.min.js`](https://docs.angularjs.org/), a popup, and a content script called `filterdom.js`. The popup was an AngularJS controller with a checkbox list:
 
 ```html
 <li ng-repeat="word in popupController.words track by $index">

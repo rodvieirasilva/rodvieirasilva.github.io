@@ -13,7 +13,7 @@ Toda modernização começa lendo o código velho. Antes de reescrever o Many Eq
 
 ## A Primeira Versão Web: Julho de 2020
 
-O primeiro commit (27/07/2020) é um scaffold do Angular CLI 10.0.3 com a stack completa daquele momento: Angular 10.0.x, Angular Material, Flex Layout, `@angular/fire` 6 com Firebase 7 (Auth e Realtime Database), CKEditor 5 para texto rico, CodeMirror 5 para o editor de fórmulas, ícones FontAwesome, busca com Algolia, Karma para testes unitários e Protractor para ponta a ponta. As rotas eram o CRUD de equações (lista, formulário, visualização) mais login, cadastro, esqueci a senha e verificação de e-mail, com um `AuthGuard` na home:
+O primeiro commit (27/07/2020) é um scaffold do Angular CLI 10.0.3 com a stack completa daquele momento: Angular 10.0.x, Angular Material, Flex Layout, `@angular/fire` 6 com Firebase 7 (Auth e Realtime Database), [CKEditor 5](https://ckeditor.com/ckeditor-5/) para texto rico, CodeMirror 5 para o editor de fórmulas, ícones FontAwesome, busca com [Algolia](https://www.algolia.com/), [Karma](https://karma-runner.github.io/) para testes unitários e Protractor para ponta a ponta. As rotas eram o CRUD de equações (lista, formulário, visualização) mais login, cadastro, esqueci a senha e verificação de e-mail, com um `AuthGuard` na home:
 
 ```ts
 { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
@@ -49,4 +49,4 @@ O scaffold de 2020 também não era vergonhoso. Era a stack padrão do seu momen
 
 ## Links
 
-- Many Equations: [GitHub](https://github.com/rodvieirasilva/manyequations) · [manyequations.web.app](https://manyequations.web.app)
+- Many Equations: [manyequations.web.app](https://manyequations.web.app)

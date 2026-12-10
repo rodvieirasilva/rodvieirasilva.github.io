@@ -8,7 +8,7 @@ tags: chrome-extension, typescript, javascript, vite, testing
 description: How a 2016 WhatsApp Web helper built with jQuery and AngularJS became a dependency-free Manifest V3 extension in TypeScript with Vite, Vitest coverage, Playwright accessibility tests, and an automated Chrome Web Store release pipeline.
 ---
 
-A Chrome extension that hides WhatsApp Web chats sounds like a weekend project, and in December 2016 that is exactly what WhatsHide was: a `manifest.json`, a copy of [jQuery](https://jquery.com/), a copy of [AngularJS](https://angularjs.org/), and a popup with a checkbox list. Ten years later it is a Manifest V3 extension with 1,000+ users on the [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), zero runtime dependencies, and a release pipeline that uploads and publishes new versions through the Chrome Web Store API v2.
+A Chrome extension that hides WhatsApp Web chats sounds like a weekend project, and in December 2016 that is exactly what WhatsHide was: a `manifest.json`, a copy of [jQuery](https://jquery.com/), a copy of [AngularJS](https://docs.angularjs.org/), and a popup with a checkbox list. Ten years later it is a Manifest V3 extension with 1,000+ users on the [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), zero runtime dependencies, and a release pipeline that uploads and publishes new versions through the Chrome Web Store API v2.
 
 This post tells the modernization story at a high level. The [WhatsHide project page](projects-whatshide.html) has the deep technical details; here I want to explain how a decade-old extension gets from there to here.
 
@@ -24,7 +24,7 @@ AngularJS has been end-of-life since 2022, the project had no build step and no 
 
 Version 3.0.0 (December 2026) replaced the whole stack:
 
-- **Build:** Vite with strict TypeScript, bundling the popup, the content script, and shared modules.
+- **Build:** [Vite](https://vite.dev/) with strict TypeScript, bundling the popup, the content script, and shared modules.
 - **UI:** plain CSS tokens for light and dark themes, inline SVGs instead of an icon font, and full i18n (`en`, `es`, `pt_BR`, `pt_PT`).
 - **Runtime:** zero dependencies — the final `.zip` is about 34 KB.
 - **Code layout:** `src/content` (selector, filter, entry point), `src/popup` (controller, state, icons, styles), and `src/shared` (matcher, storage, i18n, types, build info).
@@ -33,7 +33,7 @@ The most delicate part was the content script. The old polling loop was replaced
 
 ## Quality Gates Instead of Hope
 
-Modern tooling only pays off when it is enforced. The repository now runs Biome (zero warnings), `tsc --noEmit`, `knip` for unused code, Vitest with an 80% coverage floor (currently ~96.9%), Playwright end-to-end tests with `@axe-core/playwright` WCAG checks, and Gitleaks — including inside the packaged `.zip`.
+Modern tooling only pays off when it is enforced. The repository now runs [Biome](https://biomejs.dev/) (zero warnings), `tsc --noEmit`, [knip](https://knip.dev/) for unused code, [Vitest](https://vitest.dev/) with an 80% coverage floor (currently ~96.9%), [Playwright](https://playwright.dev/) end-to-end tests with [`@axe-core/playwright`](https://github.com/dequelabs/axe-core) WCAG checks, and [Gitleaks](https://gitleaks.io/) - including inside the packaged `.zip`.
 
 ## Shipping Without a Browser
 

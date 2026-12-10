@@ -25,12 +25,12 @@ extra:
 
 ## Modernization & Engineering Challenges (v3.0)
 
-Modernizing a 2016 Chrome extension (originally built with [jQuery](https://jquery.com/), [AngularJS](https://angularjs.org/), [Bootstrap 3](https://getbootstrap.com/), and [Glyphicons](https://glyphicons.com/)) into a self-contained **Manifest V3** extension surfaced several interesting engineering challenges:
+Modernizing a 2016 Chrome extension (originally built with [jQuery](https://jquery.com/), [AngularJS](https://docs.angularjs.org/), [Bootstrap 3](https://getbootstrap.com/), and [Glyphicons](https://glyphicons.com/)) into a self-contained **Manifest V3** extension surfaced several interesting engineering challenges:
 
 1. **Stopping Virtualized-List Flicker on WhatsApp Web:** Switching from a 1-second polling loop to `MutationObserver` initially caused hidden chats to flicker whenever WhatsApp Web's React virtualizer overwrote inline `style` attributes (`transform: translateY(...)`) or transiently cleared `textContent` during re-renders. The fix combines an injected `[data-whatshide-hidden="true"] { display: none !important; }` stylesheet (immune to inline style overwrites), an attribute-filtered `MutationObserver` with an `isApplying` re-entrancy guard, and transient-empty text protection — verified by regression tests.
 2. **Zero-Dependency Bundle & Asset Automation:** Replaced all runtime frameworks and icon fonts with strict TypeScript, vanilla CSS tokens (light/dark), and inline/bundled SVGs (~34 KB `.zip` package). A single `mise run media` command regenerates PNG icons and `favicon.ico` from `src/assets/logo.svg`, captures localized `1280×800` screenshots (`en`, `pt-BR`, `pt-PT`, `es`) + `demo.gif` via Playwright and `ffmpeg`, and builds Chrome Web Store listing text files.
 3. **Chrome Web Store API v2 + Service Accounts:** Migrated from legacy `v1.1` OAuth2 refresh tokens (which required interactive browser consent and expired in testing mode) to **Chrome Web Store API v2** using a Google Cloud Service Account and RS256 JWT signing with Node's built-in `node:crypto` — zero external dependencies.
-4. **End-to-End Quality & Security Gates:** Enforced Biome (zero warnings), `tsc --noEmit`, `knip` (unused code), Vitest (`>= 80%` coverage, ~96.9% achieved), Playwright E2E + `@axe-core/playwright` accessibility checks, production `data-testid` stripping, and Gitleaks secret scanning — including inside the final packaged `.zip` archive.
+4. **End-to-End Quality & Security Gates:** Enforced [Biome](https://biomejs.dev/) (zero warnings), `tsc --noEmit`, [knip](https://knip.dev/) (unused code), [Vitest](https://vitest.dev/) (`>= 80%` coverage, ~96.9% achieved), [Playwright](https://playwright.dev/) E2E + [`@axe-core/playwright`](https://github.com/dequelabs/axe-core) accessibility checks, production `data-testid` stripping, and [Gitleaks](https://gitleaks.io/) secret scanning - including inside the final packaged `.zip` archive.
 
 ## Press
 

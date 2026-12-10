@@ -15,7 +15,7 @@ Esta é a história do Many Equations v2. A [página do projeto](projects-manyeq
 
 ## O App de 2020
 
-O primeiro commit (27/07/2020) é um scaffold do Angular CLI 10.0.3 com a stack completa daquele momento: Angular 10.0.x, Angular Material, Flex Layout, `@angular/fire` 6 com Firebase 7 (Auth e Realtime Database), CKEditor 5 para texto rico, CodeMirror 5 para o editor de fórmulas, ícones FontAwesome, busca com Algolia, Karma para testes unitários e Protractor para ponta a ponta. As rotas eram o CRUD de equações (lista, formulário, visualização) mais login, cadastro, esqueci a senha e verificação de e-mail, com um `AuthGuard` na home.
+O primeiro commit (27/07/2020) é um scaffold do Angular CLI 10.0.3 com a stack completa daquele momento: Angular 10.0.x, Angular Material, Flex Layout, `@angular/fire` 6 com Firebase 7 (Auth e Realtime Database), [CKEditor 5](https://ckeditor.com/ckeditor-5/) para texto rico, CodeMirror 5 para o editor de fórmulas, ícones FontAwesome, busca com [Algolia](https://www.algolia.com/), [Karma](https://karma-runner.github.io/) para testes unitários e Protractor para ponta a ponta. As rotas eram o CRUD de equações (lista, formulário, visualização) mais login, cadastro, esqueci a senha e verificação de e-mail, com um `AuthGuard` na home.
 
 Funcionava. Só ficou impossível de manter: o Angular lança uma major a cada seis meses, o Firebase teve versões com quebra de compatibilidade, o Protractor foi descontinuado e cada upgrade do Material mudava o tema outra vez. O custo de manter vivo crescia mais rápido do que o valor entregue.
 
@@ -25,7 +25,7 @@ Em 04/12/2026, um único commit trocou todo o front end: 445 arquivos, +17.565 /
 
 - **Framework:** React 19 + Vite, com TanStack Router para rotas baseadas em arquivos e TanStack Query para estado de servidor.
 - **UI:** Tailwind CSS v4, KaTeX para fórmulas, Chart.js 4 para gráficos, TipTap 3 para texto rico, Fuse.js para busca local.
-- **Dados:** Firebase 13 com Firestore (substituindo o par AngularFire/Realtime Database), ainda no plano gratuito Spark — R$ 0/mês.
+- **Dados:** Firebase 13 com Firestore (substituindo o par AngularFire/Realtime Database) — mantendo a exigência de custo zero no plano gratuito Spark.
 - **Matemática:** mathjs 15, resolvendo variáveis sem `eval`.
 - **Qualidade:** Vitest + Testing Library, Playwright, ESLint, Prettier, knip, jscpd e uma tarefa `mise run verify` que roda tudo.
 

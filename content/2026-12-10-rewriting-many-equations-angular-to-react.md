@@ -14,7 +14,7 @@ This is the story of Many Equations v2. The [Many Equations project page](projec
 
 ## The 2020 App
 
-The first commit (2020-07-27) is an Angular CLI 10.0.3 scaffold with the full stack of that moment: Angular 10.0.x, Angular Material, Flex Layout, `@angular/fire` 6 with Firebase 7 (Auth and Realtime Database), CKEditor 5 for rich text, CodeMirror 5 for the math editor, FontAwesome icons, Algolia search, Karma for unit tests, and Protractor for end-to-end tests. The routes were an equation CRUD (list, form, view) plus sign in, sign up, forgot password, and email verification, with an `AuthGuard` in front of the home page.
+The first commit (2020-07-27) is an Angular CLI 10.0.3 scaffold with the full stack of that moment: Angular 10.0.x, Angular Material, Flex Layout, `@angular/fire` 6 with Firebase 7 (Auth and Realtime Database), [CKEditor 5](https://ckeditor.com/ckeditor-5/) for rich text, CodeMirror 5 for the math editor, FontAwesome icons, [Algolia](https://www.algolia.com/) search, [Karma](https://karma-runner.github.io/) for unit tests, and Protractor for end-to-end tests. The routes were an equation CRUD (list, form, view) plus sign in, sign up, forgot password, and email verification, with an `AuthGuard` in front of the home page.
 
 It worked. It just became impossible to maintain: Angular ships a major version every six months, Firebase had breaking releases, Protractor was deprecated, and every Material upgrade changed the theming again. The cost of keeping it alive grew faster than the value it delivered.
 
@@ -24,7 +24,7 @@ On 2026-12-04, one commit replaced the whole front end: 445 files changed, +17,5
 
 - **Framework:** React 19 + Vite, with TanStack Router for file-based routes and TanStack Query for server state.
 - **UI:** Tailwind CSS v4, KaTeX for math rendering, Chart.js 4 for plots, TipTap 3 for rich text, Fuse.js for local search.
-- **Data:** Firebase 13 with Firestore (replacing the AngularFire/Realtime Database pairing), still on the free Spark plan — $0/month.
+- **Data:** Firebase 13 with Firestore (replacing the AngularFire/Realtime Database pairing) — keeping the $0/month cost requirement on the free Spark plan.
 - **Math:** mathjs 15, solving variables without `eval`.
 - **Quality:** Vitest + Testing Library, Playwright, ESLint, Prettier, knip, jscpd, and a `mise run verify` task that runs everything.
 

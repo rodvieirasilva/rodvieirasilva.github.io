@@ -9,7 +9,7 @@ tags: chrome-extension, typescript, javascript, vite, testing
 description: Como um plugin de WhatsApp Web de 2016 feito com jQuery e AngularJS virou uma extensão Manifest V3 sem dependências em tempo de execução, escrita em TypeScript com Vite, cobertura Vitest, testes de acessibilidade com Playwright e publicação automatizada na Chrome Web Store.
 ---
 
-Uma extensão do Chrome para esconder conversas do WhatsApp Web parece projeto de fim de semana — e, em dezembro de 2016, o WhatsHide era exatamente isso: um `manifest.json`, uma cópia do [jQuery](https://jquery.com/), uma cópia do [AngularJS](https://angularjs.org/) e um popup com uma lista de checkboxes. Dez anos depois, é uma extensão Manifest V3 com mais de 1.000 usuários na [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), nenhuma dependência em tempo de execução e uma esteira de release que envia e publica versões pela Chrome Web Store API v2.
+Uma extensão do Chrome para esconder conversas do WhatsApp Web parece projeto de fim de semana — e, em dezembro de 2016, o WhatsHide era exatamente isso: um `manifest.json`, uma cópia do [jQuery](https://jquery.com/), uma cópia do [AngularJS](https://docs.angularjs.org/) e um popup com uma lista de checkboxes. Dez anos depois, é uma extensão Manifest V3 com mais de 1.000 usuários na [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), nenhuma dependência em tempo de execução e uma esteira de release que envia e publica versões pela Chrome Web Store API v2.
 
 Este post conta a história da modernização em alto nível. A [página do projeto WhatsHide](projects-whatshide-pt.html) traz os detalhes técnicos; aqui quero explicar como uma extensão de uma década chega de lá até aqui.
 
@@ -25,7 +25,7 @@ O AngularJS está sem suporte desde 2022, o projeto não tinha build nem testes,
 
 A versão 3.0.0 (dezembro de 2026) trocou a stack inteira:
 
-- **Build:** Vite com TypeScript estrito, empacotando o popup, o content script e os módulos compartilhados.
+- **Build:** [Vite](https://vite.dev/) com TypeScript estrito, empacotando o popup, o content script e os módulos compartilhados.
 - **UI:** tokens de CSS puro para temas claro e escuro, SVGs inline no lugar da fonte de ícones e i18n completo (`en`, `es`, `pt_BR`, `pt_PT`).
 - **Runtime:** zero dependências — o `.zip` final tem cerca de 34 KB.
 - **Organização do código:** `src/content` (seletor, filtro, ponto de entrada), `src/popup` (controller, estado, ícones, estilos) e `src/shared` (casamento de padrões, armazenamento, i18n, tipos, informações de build).
@@ -34,7 +34,7 @@ A parte mais delicada foi o content script. O laço de polling antigo deu lugar 
 
 ## Qualidade de Verdade, Não por Sorte
 
-Ferramenta moderna só compensa quando é obrigatória. O repositório roda Biome (zero warnings), `tsc --noEmit`, `knip` para código morto, Vitest com piso de 80% de cobertura (hoje ~96,9%), testes ponta a ponta em Playwright com verificações de acessibilidade WCAG via `@axe-core/playwright` e Gitleaks — inclusive dentro do `.zip` empacotado.
+Ferramenta moderna só compensa quando é obrigatória. O repositório roda [Biome](https://biomejs.dev/) (zero warnings), `tsc --noEmit`, [knip](https://knip.dev/) para código morto, [Vitest](https://vitest.dev/) com piso de 80% de cobertura (hoje ~96,9%), testes ponta a ponta em [Playwright](https://playwright.dev/) com verificações de acessibilidade WCAG via [`@axe-core/playwright`](https://github.com/dequelabs/axe-core) e [Gitleaks](https://gitleaks.io/) — inclusive dentro do `.zip` empacotado.
 
 ## Publicando Sem Abrir o Navegador
 
