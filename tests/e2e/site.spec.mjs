@@ -103,15 +103,15 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     assert.match(bannerText || "", /View on GitHub/);
     assert.match(bannerText || "", /1,000\+ users/);
 
-    // Navigate to All Posts (paginated) and verify Next -> author-rodvieirasilva-2.html
+    // Navigate to All Posts (paginated) and verify only active language (EN) posts are visible (no EN+PT duplicates)
     await page.click('#br-nav-tabs a[data-tab-key="posts"]');
     await page.waitForURL("**/author-rodvieirasilva.html");
-    const page1Posts = await page.locator(".br-post-row").count();
-    assert.equal(page1Posts, 12, `Expected 12 posts on page 1, got ${page1Posts}`);
+    const visiblePage1Posts = await page.locator(".br-post-row:visible").count();
+    assert.equal(visiblePage1Posts, 6, `Expected 6 visible EN posts on page 1 (no PT duplicates), got ${visiblePage1Posts}`);
     await page.click(".br-page-next");
     await page.waitForURL("**/author-rodvieirasilva-2.html");
-    const page2Posts = await page.locator(".br-post-row").count();
-    assert.ok(page2Posts > 0, "Expected posts on page 2 of All Posts");
+    const visiblePage2Posts = await page.locator(".br-post-row:visible").count();
+    assert.ok(visiblePage2Posts > 0, "Expected visible posts on page 2 of All Posts");
 
     assert.deepEqual(pageErrors, []);
   } finally {

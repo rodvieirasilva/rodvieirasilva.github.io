@@ -17,10 +17,10 @@
             </summary>
             <ul class="br-group-list">
             {% for item in items | remove_draft %}
-                <li class="h-entry">
+                <li class="h-entry"{% if kind != "language" %} data-item-lang="{% if item.language == 'pt' %}pt{% else %}en{% endif %}"{% endif %}>
                     <a href="{{ url_for(path=item.slug ~ '.html') }}" class="u-url p-name">{{ item.title }}</a>
                     <small>
-                        {% if item.language %}<span class="br-pill">{{ item.language | upper }}</span>{% endif %}
+                        {% if item.stream == "projects" %}<span class="br-pill br-badge-highlight">{% if item.language == "pt" %}Projeto{% else %}Project{% endif %}</span>{% endif %}
                         {% if item.date %}<time class="dt-published" datetime="{{ item.date | date(format='%+') }}">{{ item.date | date(format="%Y-%m-%d") }}</time>{% endif %}
                     </small>
                 </li>
