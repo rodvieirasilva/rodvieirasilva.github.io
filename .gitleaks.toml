@@ -10,5 +10,6 @@ paths = [
   '''site/''',
   '''package-lock\.json''',
   '''docs/.*\.(png|gif)''',
-  '''static/.*\.(jpg|png|ico)''',
+  '''static/.*\.(jpg|png|ico|svg)''',
+  '''seo/.*\.ico''',
 ]

@@ -2,20 +2,38 @@
 <html lang="{{ language | default(value='en') }}" data-theme="dark" data-lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/jpeg" href="{{ url_for(path='static/avatar.jpg') }}">
+    <link rel="icon" href="{{ url_for(path='favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for(path='static/favicon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for(path='static/favicon-32x32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for(path='static/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ url_for(path='site.webmanifest') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#081022" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="{{ site.name }}" />
     <meta name="generator" content="Marmite" />
     {% block seo %}
+    {% set canonical_path = current_page | default(value='') %}
+    {% if canonical_path == 'index.html' %}{% set canonical_path = '' %}{% endif %}
+    <link rel="canonical" href="{{ url_for(path=canonical_path, abs=true) }}">
     <meta name="description" content="{{ site.tagline }}">
     <meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.name }}">
     <meta property="og:description" content="{{ site.tagline }}">
-    <meta property="og:image" content="{{ url_for(path='static/avatar.jpg', abs=true) }}">
-    {% if site.url %}
-    <meta property="og:url" content="{{ site.url }}">
-    {% endif %}
+    <meta property="og:image" content="{{ url_for(path=site.card_image | default(value='static/og-card.png'), abs=true) }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ site.name }} — {{ site.tagline }}">
+    <meta property="og:url" content="{{ url_for(path=canonical_path, abs=true) }}">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="pt_BR">
     <meta property="og:site_name" content="{{ site.name }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% if title %}{{ title }} | {% endif %}{{ site.name }}">
+    <meta name="twitter:description" content="{{ site.tagline }}">
+    <meta name="twitter:image" content="{{ url_for(path=site.card_image | default(value='static/og-card.png'), abs=true) }}">
+    <meta name="twitter:image:alt" content="{{ site.name }} — {{ site.tagline }}">
     {% endblock %}
     {%- block head %}
     <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
@@ -157,6 +175,7 @@
                 <a href="{{ url_for(path='languages.html') }}">EN / PT-BR</a> ·
                 <a href="{{ url_for(path='index.rss') }}">RSS</a> ·
                 <a href="{{ url_for(path='sitemap.xml') }}">Sitemap</a> ·
+                <a href="{{ url_for(path='llms.txt') }}">llms.txt</a> ·
                 <a href="{{ site.extra.github }}" target="_blank" rel="noopener">GitHub</a>
             </span>
         </div>

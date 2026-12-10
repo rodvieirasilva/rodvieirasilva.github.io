@@ -9,7 +9,7 @@ run = "npm install"
 
 [tasks.build]
 description = "Build the static site with Marmite into ./site"
-run = "marmite . site --force --check-internal-links true"
+run = "marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/"
 
 [tasks.dev]
 description = "Build, watch, and serve the site locally with Marmite"
@@ -43,6 +43,10 @@ description = "Generate animated demo GIF in docs/demo.gif"
 depends = ["build"]
 run = "node scripts/generate-media.mjs --gif"
 
+[tasks.og]
+description = "Generate 1200x630 Open Graph social card in static/og-card.png"
+run = "node scripts/generate-og.mjs"
+
 [tasks.media]
-description = "Generate screenshot and demo GIF"
-depends = ["screenshot", "gif"]
+description = "Generate OG card, screenshot, and demo GIF"
+depends = ["og", "screenshot", "gif"]

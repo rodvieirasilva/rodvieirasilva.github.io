@@ -1,10 +1,25 @@
 <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "{{site.name}}",
-      "url": "{{site.url}}"{% if site.logo_image %},
-      "logo": "{{url_for(path=site.logo_image, abs=True)}}"
-      {% endif %}
+      "@type": "WebSite",
+      "name": "{{ site.name }}",
+      "url": "{{ site.url }}",
+      "description": "{{ site.tagline }}",
+      "inLanguage": ["en", "pt-BR"]
+    },
+    {
+      "@type": "Person",
+      "name": "{{ site.name }}",
+      "jobTitle": "Computer Engineer",
+      "url": "{{ site.url }}",
+      "image": "{{ url_for(path='static/avatar.jpg', abs=true) }}",
+      "sameAs": [
+        "{{ site.extra.github }}",
+        "{{ site.extra.linkedin }}"
+      ]
     }
+  ]
+}
 </script>

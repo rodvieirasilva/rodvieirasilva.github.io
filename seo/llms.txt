@@ -1,0 +1,36 @@
+# Rodrigo Vieira da Silva
+
+> Personal homepage, resume, and open-source project portfolio of Rodrigo Vieira da Silva — Computer Engineer from Barueri, São Paulo, Brazil, with 15+ years of experience building scalable distributed systems, cloud infrastructure, developer tools, and applied AI solutions. Available in English (EN) and Portuguese (PT-BR).
+
+## Primary Pages
+
+- [Home](https://rodvieirasilva.github.io/): Overview, engineering values, TCC epigraph quotes, featured projects, and recent writing.
+- [Projects](https://rodvieirasilva.github.io/projects.html): Paginated showcase of projects, each with its own dedicated write-up, technology tags, and links to GitHub / project home.
+- [Resume (EN)](https://rodvieirasilva.github.io/resume.html): Work experience (Markmonitor, Galileu Hub, Economatica, TRF3, GreenD, Falcon, ETEC), Education (MBA in Project Management at USP/Esalq, B.S. in Computer Engineering at FACENS, UFSCar), SBC Programming Contest honors, publication, and technical skills.
+- [Currículo (PT-BR)](https://rodvieirasilva.github.io/resume-pt.html): Portuguese version of the resume.
+- [About (EN)](https://rodvieirasilva.github.io/about.html) / [Sobre (PT-BR)](https://rodvieirasilva.github.io/about-pt.html): Background, interests, and contact channels.
+- [All Posts](https://rodvieirasilva.github.io/author-rodvieirasilva.html): Complete paginated list of all blog posts and project write-ups.
+- [Archive by Year](https://rodvieirasilva.github.io/archive.html): Chronological index of all content.
+
+## Featured Projects
+
+- [WhatsHide](https://rodvieirasilva.github.io/projects-whatshide.html): Manifest V3 Chrome extension (1,000+ users on Chrome Web Store) to hide private WhatsApp Web chats using keyword filters and optional password protection.
+- [Many Equations](https://rodvieirasilva.github.io/projects-manyequations.html): Interactive web platform (React 19, KaTeX, Chart.js, mathjs, Firebase Spark) to study, compute, plot, and share 47+ math and physics equations in EN/PT-BR/ES.
+- [UBack](https://rodvieirasilva.github.io/projects-uback.html): Android backup app (Dart / Flutter) over SMB2/SMB3 with full SHA-256 read-back verification.
+- [mymessages](https://rodvieirasilva.github.io/projects-mymessages.html): Local-first personal messaging vault in Rust, Maildir RFC 5322 archiver, and hybrid SQLite FTS5 + vector search engine with native MCP support.
+- [SoundThis](https://rodvieirasilva.github.io/projects-soundthis.html): Real-time desktop audio streaming server in Rust for Omarchy Linux (~30–50ms latency over WebSockets + Web Audio API).
+- [phonecam](https://rodvieirasilva.github.io/projects-phonecam.html): High-performance smartphone webcam virtual device manager in Rust for Omarchy Linux.
+
+## Machine-Readable Feeds & Indexes
+
+- [Sitemap](https://rodvieirasilva.github.io/sitemap.xml): Full XML sitemap of all generated URLs.
+- [RSS Feed](https://rodvieirasilva.github.io/index.rss): Main RSS feed.
+- [JSON Feed](https://rodvieirasilva.github.io/index.json): Main JSON Feed.
+- [Search Index](https://rodvieirasilva.github.io/static/search_index.json): Client-side Fuse.js search index covering all EN and PT-BR posts, projects, and pages.
+- [Site Manifest](https://rodvieirasilva.github.io/marmite.json): Complete Marmite build manifest with metadata for all posts and pages.
+
+## Contact
+
+- GitHub: https://github.com/rodvieirasilva
+- LinkedIn: https://www.linkedin.com/in/rodrigo-v-6b35002a
+- Email: rodvieirasilva@gmail.com

@@ -1,6 +1,7 @@
 name: "Rodrigo Vieira da Silva"
 tagline: "Computer Engineer · Full Stack · Cloud, Systems & AI"
 url: "https://rodvieirasilva.github.io"
+card_image: "static/og-card.png"
 https: true
 language: "en"
 pagination: 12
@@ -33,6 +34,16 @@ languages:
     display_name: "English"
   pt:
     display_name: "Português (BR)"
+
+file_mapping:
+  - source: seo/llms.txt
+    dest: llms.txt
+  - source: seo/robots.txt
+    dest: robots.txt
+  - source: seo/favicon.ico
+    dest: favicon.ico
+  - source: seo/site.webmanifest
+    dest: site.webmanifest
 
 authors:
   rodvieirasilva:

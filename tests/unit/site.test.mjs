@@ -26,9 +26,17 @@ test("generates required EN and PT-BR pages, feeds, search index, and manifest",
     "index.rss",
     "index.json",
     "sitemap.xml",
+    "robots.txt",
+    "llms.txt",
+    "favicon.ico",
+    "site.webmanifest",
     "marmite.json",
     "urls.json",
     "static/avatar.jpg",
+    "static/og-card.png",
+    "static/favicon.svg",
+    "static/favicon-32x32.png",
+    "static/apple-touch-icon.png",
     "static/blue-romantic.css",
     "static/blue-romantic.js",
     "static/search.js",
@@ -95,6 +103,28 @@ test("homepage and projects stream render project cards with images, techs, TCC 
   const whatshidePtPost = readSiteFile("projects-whatshide-pt.html");
   assert.match(whatshidePtPost, /Visitar Página do Projeto/);
   assert.match(whatshidePtPost, /Ver no GitHub/);
+});
+
+test("SEO artifacts (llms.txt, robots.txt, sitemap.xml, favicon.ico, OG & Twitter cards, canonical, JSON-LD) are valid", () => {
+  const llms = readSiteFile("llms.txt");
+  assert.match(llms, /Rodrigo Vieira da Silva/);
+  assert.match(llms, /sitemap\.xml/);
+
+  const robots = readSiteFile("robots.txt");
+  assert.match(robots, /Sitemap:\s*https:\/\/rodvieirasilva\.github\.io\/sitemap\.xml/);
+
+  const sitemap = readSiteFile("sitemap.xml");
+  assert.match(sitemap, /https:\/\/rodvieirasilva\.github\.io\/resume\.html/);
+
+  const faviconStat = fs.statSync(path.join(SITE_DIR, "favicon.ico"));
+  assert.ok(faviconStat.size > 1000, `Expected non-empty favicon.ico, got ${faviconStat.size} bytes`);
+
+  const indexHtml = readSiteFile("index.html");
+  assert.match(indexHtml, /<link rel="canonical" href="https:\/\/rodvieirasilva\.github\.io\/">/);
+  assert.match(indexHtml, /property="og:image" content="https:\/\/rodvieirasilva\.github\.io\/static\/og-card\.png"/);
+  assert.match(indexHtml, /name="twitter:card" content="summary_large_image"/);
+  assert.match(indexHtml, /"@type": "Person"/);
+  assert.match(indexHtml, /rel="manifest" href="\/site\.webmanifest"/);
 });
 
 test("EN and PT-BR resume pages include experience without exposing private phone numbers", () => {
