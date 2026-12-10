@@ -13,7 +13,7 @@ Em novembro de 2010 apresentei meu TCC do Curso Técnico em Informática na **ET
 
 ## O Projeto
 
-O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desktop para administrar uma vídeo locadora: cadastro de filmes, clientes e usuários, locações, devoluções, prazos e relatórios, com persistência em SQL Server. Foi feito pelo **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva e eu -, orientado por Neucy D. Xavier Pinto e Neusa Camargo, e apresentado em 29/11/2010. Nós seis continuamos amigos: mantemos contato, mesmo que distantes e com menos frequência do que gostaríamos.
+O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desktop para administrar uma vídeo locadora: cadastro de filmes, clientes e usuários, locações, devoluções, prazos e relatórios, com persistência em SQL Server. Foi feito pelo **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva e eu -, orientado por Neucy D. Xavier Pinto e Neusa Camargo, e apresentado em 29/11/2010. Nós seis continuamos amigos: mantemos contato, mesmo que distantes e com menos frequência do que gostaríamos. Todos os integrantes concordaram com a publicação do projeto e do código.
 
 ## A Stack de 2010
 
@@ -23,6 +23,18 @@ O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desk
 
 É exatamente a cara de um projeto desktop de 2010: sem gerenciador de pacotes, binários versionados no repositório e string de conexão do banco em arquivo de configuração. A splash screen até deslizava o logo para o lugar com uma animação controlada por timer - um detalhe pequeno de que a gente se orgulhava na época.
 
+## As Telas
+
+![Tela de splash deslizando pela área de trabalho](/static/posts/xdevolution/splash.gif)
+
+*A animação da splash, reconstruída a partir da imagem original e do passo de 12 px por tick do código - o app WinForms de 2010 não roda aqui, então isto não é uma gravação de tela.*
+
+![Menu principal do sistema de vídeo locadora](/static/posts/xdevolution/menu.jpg)
+![Tela de cadastro de filmes com captura automática de dados](/static/posts/xdevolution/filmes.jpg)
+![Tela de cadastro de clientes](/static/posts/xdevolution/clientes.jpg)
+
+*Capturas extraídas do documento original do TCC.*
+
 ## A Parte Mais Difícil: Capturar o Encoding das Páginas
 
 A peça de que ainda tenho mais orgulho é o `EncodingTools.cs`, um utilitário de mais de 500 linhas que detecta o encoding de uma página antes de lê-la. Ele usa a **API COM `IMultiLanguage`** do Windows para pontuar os code pages candidatos de um array de bytes, monta listas de preferência para streams (ciente de BOM) e para conteúdo MIME, e cai no padrão do sistema quando a detecção falha. Em cima disso, a aplicação baixa uma página web, detecta o code page dela, converte os bytes para UTF-8 e só então decodifica as entidades HTML (`&#xE1;`, `&#225;` e companhia) antes de extrair os dados de que precisava.
@@ -30,6 +42,15 @@ A peça de que ainda tenho mais orgulho é o `EncodingTools.cs`, um utilitário 
 Em 2010 isso era genuinamente complicado: as páginas brasileiras misturavam ISO-8859-1, Windows-1252, UTF-8 e entidades HTML, e errar o `ç`, o `ã` ou o `é` quebrava a importação inteira. Essa rotina acabou sendo uma das peças mais reaproveitáveis que já escrevi - usei de novo em outros trabalhos.
 
 Ela também alimentava um recurso que hoje parece óbvio: o formulário de cadastro de filme se preenchia sozinho. Você apontava para a página de um filme, ele baixava o HTML, capturava o encoding e raspava (scraping) o título original, direção, duração, ano, estúdio e sinopse direto para os campos. Em 2010, APIs e bases públicas de filmes eram mal uma ideia - o IMDb não tinha API pública, e a maioria dos catálogos brasileiros era página web comum, sem estrutura nenhuma.
+
+## O Que Ainda Impressiona
+
+Olhando com os olhos de 2026, algumas escolhas eram melhores do que um trabalho escolar de 2010 tinha o direito de ser:
+
+- **Uma rotina de testes registrada:** o `Rotina Testes.txt` lista cada fluxo de CRUD, cada caso de exclusão com chave estrangeira, checagens de permissão e até testes de capacidade - 10.000 filmes com imagens, 5.000 filmes com 1.000 imagens - com os tempos de carga medidos (e as falhas anotadas com honestidade).
+- **Documentação de engenharia completa:** o documento do TCC traz requisitos funcionais e não funcionais, DFD, DER, dicionário de dados por entidade, cronograma e especificação de telas.
+- **Um cliente de verdade:** o sistema foi especificado junto com o dono da Master DVD, uma vídeo locadora familiar, depois de entrevistas e observação do processo manual que ele substituiu.
+- **A stack de 2010, bem usada:** Extreme Programming como processo, DataSets tipados, um componente WPF para thumbnails, Crystal Reports para a notinha de locação e rankings, captura por webcam para as capas dos filmes e um detector de encoding em nível de COM.
 
 ## Publicando em 2026
 

@@ -25,6 +25,8 @@ extra:
 
 - **Fluxo completo de locação:** filmes, clientes, locações, devoluções, multas por atraso e relatórios.
 - **Captura de encoding das páginas:** um utilitário `EncodingTools` de mais de 500 linhas construído sobre a API COM `IMultiLanguage` do Windows para detectar o code page de páginas baixadas, converter para UTF-8 e decodificar entidades HTML - um problema genuinamente difícil em 2010, que reutilizei em outros trabalhos depois.
+- **Uma rotina de testes registrada:** fluxos de CRUD, casos de exclusão com chave estrangeira, checagens de permissão e testes de capacidade (10.000 filmes com imagens), com os tempos de carga medidos.
+- **Artefatos de engenharia de verdade:** requisitos, DFD, DER, dicionário de dados e cronograma no documento do TCC, especificados com um cliente real (Master DVD).
 - **Histórico preservado e saneado:** os commits originais do SVN foram resgatados do Assembla e reescritos para remover credenciais de banco e artefatos de build antes da publicação.
 
 ## Artigo Relacionado

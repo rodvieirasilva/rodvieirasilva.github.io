@@ -12,7 +12,7 @@ In November 2010 I presented my TCC for the Computer Technician course at **ETEC
 
 ## The Project
 
-XDEvolution (*Sistema de Controle de Vídeo Locadora*) is a desktop application to manage a video rental store: movie, customer and user registration, rentals, returns, deadlines and reports, backed by SQL Server. It was built by **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva, and me - advised by Neucy D. Xavier Pinto and Neusa Camargo, and presented on 2010-11-29. The six of us are still friends: we keep in touch, even if distantly and less often than we would like.
+XDEvolution (*Sistema de Controle de Vídeo Locadora*) is a desktop application to manage a video rental store: movie, customer and user registration, rentals, returns, deadlines and reports, backed by SQL Server. It was built by **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva, and me - advised by Neucy D. Xavier Pinto and Neusa Camargo, and presented on 2010-11-29. The six of us are still friends: we keep in touch, even if distantly and less often than we would like. The group consented to publishing the project and its code.
 
 ## The Stack of 2010
 
@@ -22,6 +22,18 @@ XDEvolution (*Sistema de Controle de Vídeo Locadora*) is a desktop application 
 
 It is exactly what a 2010 desktop project looked like: no package manager, binaries committed to the repository, and a database connection string in a config file. The splash screen even slides its logo into place with a timer-driven animation, a little detail we were proud of at the time.
 
+## The Screens
+
+![Splash screen sliding across the desktop](/static/posts/xdevolution/splash.gif)
+
+*The splash screen animation, reconstructed from the original image asset and the 12 px timer step in the code - the 2010 WinForms app cannot run here, so this is not a screen recording.*
+
+![Main menu of the video rental system](/static/posts/xdevolution/menu.jpg)
+![Movie registration screen with automatic data capture](/static/posts/xdevolution/filmes.jpg)
+![Customer registration screen](/static/posts/xdevolution/clientes.jpg)
+
+*Screenshots extracted from the original TCC document.*
+
 ## The Hardest Part: Capturing Page Encoding
 
 The piece I am still proudest of is `EncodingTools.cs`, a 500+ line utility that detects the encoding of a page before reading it. It uses the Windows **`IMultiLanguage` COM API** to score candidate code pages for a byte array, builds preference lists for streams (BOM-aware) and MIME content, and falls back to the system default when detection fails. On top of it, the app downloads a web page, detects its code page, converts the bytes to UTF-8 and then decodes HTML entities (`&#xE1;`, `&#225;` and friends) before scraping the data it needs.
@@ -29,6 +41,15 @@ The piece I am still proudest of is `EncodingTools.cs`, a 500+ line utility that
 In 2010 that was genuinely difficult: Brazilian pages mixed ISO-8859-1, Windows-1252, UTF-8 and HTML entities, and getting `ç`, `ã` or `é` wrong broke the whole import. That routine ended up being one of the most reusable pieces I ever wrote - I used it again in other jobs.
 
 It also powered a feature that sounds obvious today: the movie registration form filled itself in. You pointed it at a movie page, it downloaded the HTML, captured the encoding, and scraped the original title, director, duration, year, studio and synopsis into the fields. In 2010, public movie databases and APIs were barely an idea - IMDb had no public API, and most Brazilian catalogs were ordinary web pages with no structure at all.
+
+## What Still Impresses Me
+
+Looking at it with 2026 eyes, some choices were better than a 2010 school project had any right to be:
+
+- **A written test routine:** `Rotina Testes.txt` lists every CRUD flow, every foreign-key deletion case, permission checks, and even capacity tests - 10,000 movies with images, 5,000 movies with 1,000 images - with the measured load times recorded (and the failures noted honestly).
+- **Full engineering documentation:** the TCC document has functional and non-functional requirements, DFD, DER, a data dictionary per entity, a schedule, and a UI specification.
+- **A real client:** it was specified together with the owner of Master DVD, a family video rental store, after interviews and observation of the manual process it replaced.
+- **The 2010 stack, used well:** Extreme Programming as the process, typed DataSets, a WPF component for thumbnails, Crystal Reports for the rental receipts and rankings, webcam capture for movie covers, and a COM-level encoding detector.
 
 ## Publishing It in 2026
 
