@@ -115,6 +115,23 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     const projectLinksInPosts = await page.locator('.br-post-row a[href*="projects-"]').count();
     assert.equal(projectLinksInPosts, 0, "Expected zero project links in Posts page");
 
+    // Verify About & Sobre pages render both profile photo and robot avatar loaded cleanly
+    for (const aboutPath of ["/about.html", "/about-pt.html"]) {
+      await page.goto(`${baseUrl}${aboutPath}`, { waitUntil: "networkidle" });
+      await page.waitForSelector(".br-about-identity");
+      const loadedImages = await page.locator(".br-about-identity img").evaluateAll((imgs) =>
+        imgs.map((img) => ({
+          src: img.getAttribute("src"),
+          complete: img.complete,
+          naturalWidth: img.naturalWidth,
+        }))
+      );
+      assert.equal(loadedImages.length, 2, `Expected 2 identity images on ${aboutPath}`);
+      for (const img of loadedImages) {
+        assert.ok(img.complete && img.naturalWidth > 0, `Image failed to load on ${aboutPath}: ${JSON.stringify(img)}`);
+      }
+    }
+
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser.close();
