@@ -36,7 +36,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 - Desenvolvimento de microsserviços serverless em **Python** e **AWS Lambda**, expostos via APIs RESTful com padrões cloud-native e orientados a eventos.
 - Arquitetura de segurança em nuvem: firewalls, VPNs, criptografia em trânsito e em repouso, VPC segura, políticas IAM de menor privilégio, gestão de segredos e isolamento de ambientes.
 
-### Economatica Brasil — Engenheiro de Software
+### [Economatica Brasil](https://economatica.com/) — Engenheiro de Software
 *Jan 2021 – Jan 2024 · São Paulo, Brasil*
 
 - Liderança de uma equipe de 8 desenvolvedores na construção de um terminal de ativos financeiros em tempo real, conduzindo cerimônias ágeis e alinhamento com produto e stakeholders.
@@ -47,7 +47,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 - Criação de pipelines serverless com **Terraform**, **AWS SAM**, **GitHub Actions**, **Jenkins**, **Docker**, **Kubernetes**, **GCP** e **Bitbucket Pipelines**.
 - Arquitetura de indexação em larga escala para centenas de milhares de ativos financeiros usando **AWS CloudSearch**.
 
-### TRF3 (Tribunal Regional Federal da 3ª Região) — Engenheiro de Software
+### [TRF3 (Tribunal Regional Federal da 3ª Região)](https://www.trf3.jus.br/) — Engenheiro de Software
 *Jul 2018 – Fev 2021 · São Paulo, Brasil*
 
 - Integração e implantação de sistema de recomendação de modelos de documentos judiciais com **Python**, **SpaCy**, **TensorFlow**, **Scikit-learn** e **WebAnno**.
@@ -56,7 +56,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 - Desenvolvimento de plugins para **CKEditor** (JavaScript), **OTRS** (Perl), parser **Lucene** customizado em **C# (Irony)** e plugin **Apache Solr** para consultas SWAN.
 - Automação de pipelines de deploy para APIs de modelos de IA com **GitLab CI/CD**.
 
-### Economatica Brasil — Engenheiro de Software
+### [Economatica Brasil](https://economatica.com/) — Engenheiro de Software
 *Fev 2017 – Jul 2018 · São Paulo, Brasil*
 
 - Implementação de APIs REST assíncronas escaláveis com **AWS API Gateway**, **AWS Lambda (.NET Core 2.0)**, **SNS** e **SQS**.
@@ -75,7 +75,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 
 - Migração de sistema legado C# para Delphi e desenvolvimento de software de gestão de manutenção de aeronaves.
 
-### ETEC Fernando Prestes — Estagiário
+### [ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/) — Estagiário
 *Dez 2009 – Dez 2010 · Sorocaba, SP, Brasil*
 
 - Estágio técnico inicial em computação e suporte a sistemas.
@@ -84,12 +84,12 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 
 ## Formação Acadêmica
 
-- **MBA em Gestão de Projetos** — **USP/Esalq** *(Abr 2025 – Nov 2026 · Concluído)*
-- **Bacharelado em Engenharia da Computação** — **FACENS (Faculdade de Engenharia de Sorocaba)** *(2011 – 2015)*
+- **MBA em Gestão de Projetos** — **[USP/Esalq](https://mbauspesalq.com/)** *(Abr 2025 – Nov 2026 · Concluído)*
+- **Bacharelado em Engenharia da Computação** — **[FACENS (Faculdade de Engenharia de Sorocaba)](https://facens.br/)** *(2011 – 2015)*
   - Bolsa integral · Orador da turma · Representante de turma
-- **Disciplinas de Mestrado (Aluno Especial)** — **UFSCar (Universidade Federal de São Carlos)** *(2016 – 2017)*
+- **Disciplinas de Mestrado (Aluno Especial)** — **[UFSCar (Universidade Federal de São Carlos)](https://www.ufscar.br/)** *(2016 – 2017)*
   - Machine Learning (96h) · Clustering (96h) · Tecnologias de Banco de Dados (96h) · e-Science (96h)
-- **Técnico em Programação de Computadores** — **ETEC Fernando Prestes** *(2009 – 2010)*
+- **Técnico em Programação de Computadores** — **[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)** *(2009 – 2010)*
 
 ---
 

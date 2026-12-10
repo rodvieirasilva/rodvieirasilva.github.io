@@ -34,7 +34,7 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 - Built serverless microservices in **Python** and **AWS Lambda**, exposed via RESTful HTTP APIs using cloud-native and event-driven patterns.
 - Designed and managed cloud security architecture: firewalls, VPNs, encryption in transit and at rest, secure VPC networking, least-privilege IAM policies, secrets management, and environment isolation.
 
-### Economatica Brasil — Software Engineer
+### [Economatica Brasil](https://economatica.com/) — Software Engineer
 *Jan 2021 – Jan 2024 · São Paulo, Brazil*
 
 - Managed a team of 8 developers to design and build a real-time financial asset data terminal, leading Agile ceremonies and partnering with product owners and stakeholders.
@@ -45,7 +45,7 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 - Built serverless IaC deployment pipelines with **Terraform**, **AWS SAM**, **GitHub Actions**, **Jenkins**, **Docker**, **Kubernetes**, **GCP**, and **Bitbucket Pipelines**.
 - Designed and implemented large-scale asset indexing for hundreds of thousands of financial instruments using **AWS CloudSearch**.
 
-### TRF3 (3rd Federal Regional Court) — Software Engineer
+### [TRF3 (3rd Federal Regional Court)](https://www.trf3.jus.br/) — Software Engineer
 *Jul 2018 – Feb 2021 · São Paulo, Brazil*
 
 - Integrated and deployed an NLP-based recommendation system for judicial document templates using **Python**, **SpaCy**, **TensorFlow**, **Scikit-learn**, and **WebAnno**.
@@ -54,7 +54,7 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 - Built custom **CKEditor** JavaScript plugins for legal document workflows, **OTRS** plugins in **Perl**, a custom **Lucene** query parser in **C# (Irony)**, and an **Apache Solr** plugin for SWAN pattern queries.
 - Automated deployment of AI model REST APIs using **GitLab CI/CD**.
 
-### Economatica Brasil — Software Engineer
+### [Economatica Brasil](https://economatica.com/) — Software Engineer
 *Feb 2017 – Jul 2018 · São Paulo, Brazil*
 
 - Implemented scalable asynchronous RESTful APIs using **AWS API Gateway**, **AWS Lambda (.NET Core 2.0)**, **SNS**, and **SQS**.
@@ -73,7 +73,7 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 
 - Led migration of a legacy C# project to Delphi and designed an aircraft maintenance management system for scheduling, tracking, and reporting.
 
-### ETEC Fernando Prestes — Intern
+### [ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/) — Intern
 *Dec 2009 – Dec 2010 · Sorocaba, SP, Brazil*
 
 - Early technical internship supporting software and computing operations.
@@ -82,12 +82,12 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 
 ## Education
 
-- **MBA in Project Management** — **USP/Esalq** *(Apr 2025 – Nov 2026 · Completed)*
-- **B.S. in Computer Engineering** — **FACENS (Sorocaba College of Engineering)** *(2011 – 2015)*
+- **MBA in Project Management** — **[USP/Esalq](https://mbauspesalq.com/)** *(Apr 2025 – Nov 2026 · Completed)*
+- **B.S. in Computer Engineering** — **[FACENS (Sorocaba College of Engineering)](https://facens.br/)** *(2011 – 2015)*
   - Full scholarship · Class speaker · Head of the class
-- **Guest Master Degree Courses** — **UFSCar (Federal University of São Carlos)** *(2016 – 2017)*
+- **Guest Master Degree Courses** — **[UFSCar (Federal University of São Carlos)](https://www.ufscar.br/)** *(2016 – 2017)*
   - Machine Learning (96h) · Clustering (96h) · Database Technologies (96h) · e-Science (96h)
-- **Technical Course in Computer Programming** — **ETEC Fernando Prestes** *(2009 – 2010)*
+- **Technical Course in Computer Programming** — **[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)** *(2009 – 2010)*
 
 ---
 
