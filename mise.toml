@@ -8,12 +8,12 @@ description = "Install Node dependencies for tests and media generation"
 run = "npm install"
 
 [tasks.build]
-description = "Build the static site with Marmite into ./site"
-run = "marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/"
+description = "Stamp release metadata and build the static site with Marmite into ./site"
+run = "node scripts/stamp-release.mjs && marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/"
 
 [tasks.dev]
-description = "Build, watch, and serve the site locally with Marmite"
-run = "marmite . site --serve --watch --bind 127.0.0.1:8000"
+description = "Stamp release metadata, then build, watch, and serve locally with Marmite"
+run = "node scripts/stamp-release.mjs && marmite . site --serve --watch --bind 127.0.0.1:8000"
 
 [tasks."test:unit"]
 description = "Run build and content integrity tests"

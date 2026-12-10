@@ -854,6 +854,21 @@ article pre {
   color: var(--br-accent);
 }
 
+.br-build-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--br-text-muted);
+}
+
+.br-build-meta a {
+  color: var(--br-accent);
+}
+
 /* Search Modal Override & Bilingual Visibility */
 html[data-lang="en"] [data-lang-block="pt"],
 html[data-lang="en"] [data-item-lang="pt"],

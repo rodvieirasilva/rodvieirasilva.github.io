@@ -1,5 +1,6 @@
 node_modules/
 site/
+templates/_build_info.html
 .DS_Store
 test-results/
 playwright-report/

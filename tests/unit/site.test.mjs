@@ -129,6 +129,10 @@ test("SEO artifacts (llms.txt, robots.txt, sitemap.xml, favicon.ico, OG & Twitte
   assert.match(indexHtml, /name="twitter:card" content="summary_large_image"/);
   assert.match(indexHtml, /"@type": "Person"/);
   assert.match(indexHtml, /rel="manifest" href="\/site\.webmanifest"/);
+  assert.match(indexHtml, /class="br-build-meta"/);
+  assert.match(indexHtml, /data-release-tag="v[^"]+"/);
+  assert.match(indexHtml, /data-release-commit="[0-9a-f]{7,}|local"/);
+  assert.match(indexHtml, /data-release-timestamp="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z"/);
 });
 
 test("EN and PT-BR resume pages include experience without exposing private phone numbers", () => {
