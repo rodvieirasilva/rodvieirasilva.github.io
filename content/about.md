@@ -8,13 +8,13 @@ description: Background, interests, and contact information for Rodrigo Vieira d
 
 I'm **Rodrigo Vieira da Silva**, a Computer Engineer based in **Barueri, São Paulo, Brazil**, passionate about building reliable systems, clean developer tooling, and practical software that solves real-world problems.
 
-My journey started in technical school (**[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)**) and **[FACENS](https://facens.br/)**, where competitive programming (SBC Programming Contests) shaped how I think about algorithms, edge cases, and performance. Since then, I've worked across startups, financial analytics platforms, federal judicial systems, and global security & brand-protection teams.
+My journey started in technical school (**[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)**) and **[FACENS](https://facens.br/)**, where competitive programming ([SBC Programming Contests](projects-programming-contest-problems.html)) shaped how I think about algorithms, edge cases, and performance. Since then, I've worked across startups, financial analytics platforms, federal judicial systems, and global security & brand-protection teams.
 
 ## What I Enjoy Exploring
 
-- **Systems & Linux Craftsmanship:** Building native utilities in **Rust** and customizing **Omarchy Linux** (Arch + Hyprland + Quickshell).
-- **Cloud & Architecture:** Designing pragmatic distributed systems, serverless backends, and Infrastructure as Code with Terraform, Docker, and Kubernetes.
-- **Applied AI & Local-First Tools:** Building hybrid local search (**SQLite FTS5 + vectors**), NLP pipelines, and practical developer automation.
+- **Systems & Linux Craftsmanship:** Building native utilities in **Rust** ([SoundThis](projects-soundthis.html), [phonecam](projects-phonecam.html)) and customizing **Omarchy Linux** ([setup-asus](projects-setup-asus.html) · [Omarchy 4.6 notes](posts-omarchy-4-6-customizing-every-screen.html)).
+- **Cloud & Architecture:** Designing pragmatic distributed systems, serverless backends, and Infrastructure as Code with Terraform, Docker, and Kubernetes (see my [Resume](resume.html)).
+- **Applied AI & Local-First Tools:** Building hybrid local search (**SQLite FTS5 + vectors** in [mymessages](projects-mymessages.html)), local-first backup tooling ([UBack](projects-uback.html)), and practical developer automation.
 - **Continuous Learning:** Completed an **MBA in Project Management at [USP/Esalq](https://mbauspesalq.com/)** (Apr 2025 – Nov 2026) to bridge deep technical execution with strategic delivery, FinOps, and multicriteria decision-making.
 
 ## Engineering Values

@@ -88,17 +88,26 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 - **Bacharelado em Engenharia da Computação** — **[FACENS (Faculdade de Engenharia de Sorocaba)](https://facens.br/)** *(2011 – 2015)*
   - Bolsa integral · Orador da turma · Representante de turma
 - **Disciplinas de Mestrado (Aluno Especial)** — **[UFSCar (Universidade Federal de São Carlos)](https://www.ufscar.br/)** *(2016 – 2017)*
-  - Machine Learning (96h) · Clustering (96h) · Tecnologias de Banco de Dados (96h) · e-Science (96h)
+  - Machine Learning (96h) · Clustering (96h) · Tecnologias de Banco de Dados (96h, [DadosTSE Data Warehouse](projects-dadostse-db-ufscar-pt.html)) · e-Science (96h)
 - **Técnico em Programação de Computadores** — **[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)** *(2009 – 2010)*
 
 ---
 
 ## Prêmios, Honrarias e Publicações
 
-- **1º Lugar** — Maratona de Programação Regional SBC (Sorocaba, 2014)
+- **1º Lugar** — Maratona de Programação Regional SBC (Sorocaba, 2014) · [Problemas Autorais de Maratona](projects-programming-contest-problems-pt.html)
 - **Participação** — XIX Maratona de Programação Brasileira SBC (Fortaleza, 2014)
 - **3º Lugar** — Maratona de Programação Regional SBC (Sorocaba, 2013 e 2015)
-- **Publicação** — *Framework for building compilers with fuzzy concepts*
+- **Publicação** — [*Framework for building compilers with fuzzy concepts*](projects-compiler-with-fuzzy-pt.html)
+
+---
+
+## Contribuições Open-Source
+
+- **[jdx/mise](https://github.com/jdx/mise)** — Adição de configuração `shell` para compatibilidade com Windows nas tarefas do `mise` ([PR #2967](https://github.com/jdx/mise/pull/2967), mergeado).
+- **[nushell/nushell.github.io](https://github.com/nushell/nushell.github.io)** — Correção na documentação de `prepend` vs. `append` no guia de migração do CMD para o Nushell ([PR #1614](https://github.com/nushell/nushell.github.io/pull/1614), mergeado).
+- **[omacom/omarchy-pkgs](https://github.com/omacom/omarchy-pkgs)** — Submissão de pacote upstream Arch Linux / Omarchy para o [SoundThis](projects-soundthis-pt.html) ([PR #2637](https://github.com/omacom/omarchy-pkgs/pull/2637)).
+- **Autor e Mantenedor** — [WhatsHide](projects-whatshide-pt.html) (1.000+ usuários na Chrome Web Store), [Many Equations](projects-manyequations-pt.html), [UBack](projects-uback-pt.html), [mymessages](projects-mymessages-pt.html), [SoundThis](projects-soundthis-pt.html), [phonecam](projects-phonecam-pt.html), [pje-fluxo](projects-pje-fluxo-pt.html) e [setup-asus](projects-setup-asus-pt.html) — veja [todos os projetos](projects.html).
 
 ---
 

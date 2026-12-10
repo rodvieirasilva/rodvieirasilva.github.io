@@ -86,17 +86,26 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 - **B.S. in Computer Engineering** — **[FACENS (Sorocaba College of Engineering)](https://facens.br/)** *(2011 – 2015)*
   - Full scholarship · Class speaker · Head of the class
 - **Guest Master Degree Courses** — **[UFSCar (Federal University of São Carlos)](https://www.ufscar.br/)** *(2016 – 2017)*
-  - Machine Learning (96h) · Clustering (96h) · Database Technologies (96h) · e-Science (96h)
+  - Machine Learning (96h) · Clustering (96h) · Database Technologies (96h, [DadosTSE Data Warehouse](projects-dadostse-db-ufscar.html)) · e-Science (96h)
 - **Technical Course in Computer Programming** — **[ETEC Fernando Prestes](https://etecfernandoprestes.cps.sp.gov.br/)** *(2009 – 2010)*
 
 ---
 
 ## Honors, Awards & Publications
 
-- **1st Place** — Regional SBC Programming Contest (Sorocaba, 2014)
+- **1st Place** — Regional SBC Programming Contest (Sorocaba, 2014) · [Authorial Contest Problems](projects-programming-contest-problems.html)
 - **Participant** — XIX SBC Brazilian Programming Contest (Fortaleza, 2014)
 - **3rd Place** — Regional SBC Programming Contest (Sorocaba, 2013 & 2015)
-- **Publication** — *Framework for building compilers with fuzzy concepts*
+- **Publication** — [*Framework for building compilers with fuzzy concepts*](projects-compiler-with-fuzzy.html)
+
+---
+
+## Open-Source Contributions
+
+- **[jdx/mise](https://github.com/jdx/mise)** — Added `shell` settings for Windows compatibility in `mise` tasks ([PR #2967](https://github.com/jdx/mise/pull/2967), merged).
+- **[nushell/nushell.github.io](https://github.com/nushell/nushell.github.io)** — Fixed `prepend` vs. `append` documentation in Nushell's Windows CMD migration guide ([PR #1614](https://github.com/nushell/nushell.github.io/pull/1614), merged).
+- **[omacom/omarchy-pkgs](https://github.com/omacom/omarchy-pkgs)** — Upstream Arch Linux / Omarchy package submission for [SoundThis](projects-soundthis.html) ([PR #2637](https://github.com/omacom/omarchy-pkgs/pull/2637)).
+- **Author & Maintainer** — [WhatsHide](projects-whatshide.html) (1,000+ Chrome Web Store users), [Many Equations](projects-manyequations.html), [UBack](projects-uback.html), [mymessages](projects-mymessages.html), [SoundThis](projects-soundthis.html), [phonecam](projects-phonecam.html), [pje-fluxo](projects-pje-fluxo.html), and [setup-asus](projects-setup-asus.html) — see [all projects](projects.html).
 
 ---
 
