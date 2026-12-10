@@ -21,8 +21,9 @@
 - [SoundThis](https://rodvieirasilva.github.io/projects-soundthis.html): Real-time desktop audio streaming server in Rust for Omarchy Linux (~30–50ms latency over WebSockets + Web Audio API).
 - [phonecam](https://rodvieirasilva.github.io/projects-phonecam.html): High-performance smartphone webcam virtual device manager in Rust for Omarchy Linux.
 
-## Machine-Readable Feeds & Indexes
+## Machine-Readable Feeds, Indexes & WebMCP
 
+- **WebMCP (`document.modelContext.registerTool`)**: Exposes structured client-side tools (`search_site`, `list_projects`, `get_profile_and_resume`, `switch_language`, `switch_theme`) for WebMCP-enabled browser AI agents.
 - [Sitemap](https://rodvieirasilva.github.io/sitemap.xml): Full XML sitemap of all generated URLs.
 - [RSS Feed](https://rodvieirasilva.github.io/index.rss): Main RSS feed.
 - [JSON Feed](https://rodvieirasilva.github.io/index.json): Main JSON Feed.

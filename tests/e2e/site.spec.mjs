@@ -119,3 +119,63 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     server.close();
   }
 });
+
+test("registers and executes WebMCP tools via document.modelContext.registerTool", async () => {
+  const server = createSiteServer();
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  const baseUrl = `http://127.0.0.1:${port}`;
+
+  const executablePath = resolveChromiumExecutable();
+  const browser = await chromium.launch({
+    headless: true,
+    ...(executablePath ? { executablePath } : {}),
+    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+  });
+
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.addInitScript(() => {
+      window.__webmcpTools = new Map();
+      Object.defineProperty(document, "modelContext", {
+        configurable: true,
+        value: {
+          registerTool(tool) {
+            window.__webmcpTools.set(tool.name, tool);
+          },
+        },
+      });
+    });
+
+    await page.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
+
+    const registeredNames = await page.evaluate(() => Array.from(window.__webmcpTools.keys()));
+    assert.deepEqual(
+      registeredNames.sort(),
+      ["get_profile_and_resume", "list_projects", "search_site", "switch_language", "switch_theme"]
+    );
+
+    const searchRes = JSON.parse(
+      await page.evaluate(() => window.__webmcpTools.get("search_site").execute({ query: "SoundThis" }))
+    );
+    assert.ok(searchRes.count >= 1, "WebMCP search_site should find SoundThis");
+
+    const projectsRes = JSON.parse(
+      await page.evaluate(() => window.__webmcpTools.get("list_projects").execute({ language: "en" }))
+    );
+    assert.ok(projectsRes.count >= 6, "WebMCP list_projects should return EN projects");
+
+    const profileRes = JSON.parse(
+      await page.evaluate(() => window.__webmcpTools.get("get_profile_and_resume").execute({}))
+    );
+    assert.equal(profileRes.yearsExperience, new Date().getFullYear() - 2011);
+
+    const themeRes = JSON.parse(
+      await page.evaluate(() => window.__webmcpTools.get("switch_theme").execute({ theme: "light" }))
+    );
+    assert.equal(themeRes.theme, "light");
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
