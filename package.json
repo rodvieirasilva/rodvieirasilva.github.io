@@ -10,6 +10,7 @@
     "gif": "node scripts/generate-media.mjs --gif"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "playwright-core": "^1.51.1"
   }
 }

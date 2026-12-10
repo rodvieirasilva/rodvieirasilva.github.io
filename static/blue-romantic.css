@@ -143,6 +143,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .br-brand {
@@ -162,6 +163,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .br-icon-btn {
@@ -187,7 +189,8 @@ a:hover {
   color: #ffffff;
 }
 
-.br-mobile-only {
+.br-mobile-only,
+.br-mobile-social-row {
   display: none;
 }
 
@@ -744,6 +747,14 @@ article h3 {
   margin-bottom: 0.35rem;
 }
 
+article p a,
+article li a,
+article h3 a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
 article hr {
   border-color: var(--br-border);
   margin: 1.75rem 0;
@@ -751,6 +762,15 @@ article hr {
 
 article table {
   border-color: var(--br-border);
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+article pre {
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 /* Pagination & Group Archive */
@@ -762,6 +782,10 @@ article table {
   margin-top: 2.75rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--br-border);
+}
+
+.br-pagination .br-btn {
+  white-space: nowrap;
 }
 
 .br-pagination-slot {
@@ -841,9 +865,14 @@ html[data-lang="pt"] [data-item-lang="en"] {
 .br-lang-btn {
   width: auto;
   padding: 0 0.7rem;
+  gap: 0.35rem;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+}
+
+body.show {
+  overflow: hidden;
 }
 
 .marmite-background-overlay {
@@ -861,7 +890,10 @@ html[data-lang="pt"] [data-item-lang="en"] {
   max-width: 640px !important;
   width: calc(100% - 2rem) !important;
   z-index: 1001 !important;
-  top: 42% !important;
+  top: 2rem !important;
+  transform: translateX(-50%) !important;
+  max-height: calc(100dvh - 4rem) !important;
+  overflow: hidden !important;
 }
 
 .show .marmite-search-bar {
@@ -909,8 +941,12 @@ html[data-lang="pt"] [data-item-lang="en"] {
 
 .marmite-search-bar-result {
   width: 100%;
-  max-height: 55vh !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(100dvh - 12rem) !important;
   overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 #marmite-search-bar-result {
@@ -953,8 +989,37 @@ html[data-lang="pt"] [data-item-lang="en"] {
 
 /* Responsive */
 @media (max-width: 768px) {
+  .br-shell {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  .br-topbar-inner {
+    min-height: 60px;
+    gap: 0.5rem;
+  }
+
   .br-brand {
-    font-size: 1.08rem;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .br-controls {
+    gap: 0.35rem;
+  }
+
+  .br-icon-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+
+  .br-lang-btn {
+    width: auto;
+    padding: 0 0.55rem;
+    font-size: 0.76rem;
   }
 
   .br-desktop-social {
@@ -980,25 +1045,41 @@ html[data-lang="pt"] [data-item-lang="en"] {
     padding: 0.7rem 0.5rem;
   }
 
+  .br-mobile-social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.75rem 0.5rem 0.35rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid var(--br-border);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
   .br-hero-cover {
-    height: 140px;
+    height: 156px;
   }
 
   .br-hero-ascii {
-    display: none;
+    display: block;
+    font-size: 0.5rem;
+    line-height: 1.2;
+    right: 0.65rem;
+    top: 44%;
+    color: rgba(235, 244, 255, 0.52);
   }
 
   .br-hero-profile {
     flex-direction: column;
     align-items: flex-start;
     padding: 0 1.25rem 1.5rem;
-    margin-top: -60px;
+    margin-top: -54px;
     gap: 0.85rem;
   }
 
   .br-avatar {
-    width: 112px;
-    height: 112px;
+    width: 104px;
+    height: 104px;
   }
 
   .br-hero-meta {
@@ -1006,12 +1087,42 @@ html[data-lang="pt"] [data-item-lang="en"] {
   }
 
   .br-hero-title {
-    font-size: 1.7rem;
+    font-size: 1.65rem;
   }
 
   .br-content-body,
   .br-page-card > article,
   .br-page-card > div:not(.br-hero):not(.br-content-body) {
-    padding: 1.35rem 1.25rem;
+    padding: 1.35rem 1.15rem;
+  }
+
+  .br-project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .br-pagination {
+    gap: 0.45rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+  }
+
+  .br-pagination .br-btn {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .br-pagination-info {
+    font-size: 0.8rem;
+  }
+
+  .marmite-search-bar {
+    top: 1rem !important;
+    width: calc(100% - 1.25rem) !important;
+    max-height: calc(100dvh - 2rem) !important;
+    padding: 1rem !important;
+  }
+
+  .marmite-search-bar-result {
+    max-height: calc(100dvh - 10rem) !important;
   }
 }

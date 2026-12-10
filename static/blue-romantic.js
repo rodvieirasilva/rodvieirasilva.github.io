@@ -10,7 +10,9 @@
       posts: "Posts",
       search_title: "Search",
       search_placeholder: "Search posts, projects, resume...",
-      lang_badge: "🇺🇸 EN",
+      lang_flag: "🇺🇸",
+      lang_code: "EN",
+      lang_aria: "EN — Switch language",
     },
     pt: {
       home: "Início",
@@ -20,7 +22,9 @@
       posts: "Posts",
       search_title: "Buscar",
       search_placeholder: "Buscar posts, projetos, currículo...",
-      lang_badge: "🇧🇷 PT-BR",
+      lang_flag: "🇧🇷",
+      lang_code: "PT-BR",
+      lang_aria: "PT-BR — Alternar idioma",
     },
   };
 
@@ -42,9 +46,17 @@
     document.documentElement.setAttribute("lang", normalized === "pt" ? "pt-BR" : "en");
     localStorage.setItem("br-lang", normalized);
 
+    var langFlag = document.querySelector(".br-lang-flag");
+    if (langFlag) {
+      langFlag.textContent = strings.lang_flag;
+    }
     var langLabel = document.querySelector(".br-lang-label");
     if (langLabel) {
-      langLabel.textContent = strings.lang_badge;
+      langLabel.textContent = strings.lang_code;
+    }
+    var langToggle = document.getElementById("br-lang-toggle");
+    if (langToggle) {
+      langToggle.setAttribute("aria-label", strings.lang_aria);
     }
 
     // Update nav tab labels and localized page URLs
