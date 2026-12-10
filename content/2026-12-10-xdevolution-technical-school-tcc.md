@@ -12,7 +12,7 @@ In November 2010 I presented my TCC for the Computer Technician course at **ETEC
 
 ## The Project
 
-XDEvolution (*Sistema de Controle de Vídeo Locadora*) is a desktop application to manage a video rental store: movie, customer and user registration, rentals, returns, deadlines and reports, backed by SQL Server. It was built by **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva, and me - advised by Neucy D. Xavier Pinto and Neusa Camargo, and presented on 2010-11-29.
+XDEvolution (*Sistema de Controle de Vídeo Locadora*) is a desktop application to manage a video rental store: movie, customer and user registration, rentals, returns, deadlines and reports, backed by SQL Server. It was built by **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva, and me - advised by Neucy D. Xavier Pinto and Neusa Camargo, and presented on 2010-11-29. The six of us are still friends: we keep in touch, even if distantly and less often than we would like.
 
 ## The Stack of 2010
 
@@ -28,9 +28,11 @@ The piece I am still proudest of is `EncodingTools.cs`, a 500+ line utility that
 
 In 2010 that was genuinely difficult: Brazilian pages mixed ISO-8859-1, Windows-1252, UTF-8 and HTML entities, and getting `ç`, `ã` or `é` wrong broke the whole import. That routine ended up being one of the most reusable pieces I ever wrote - I used it again in other jobs.
 
+It also powered a feature that sounds obvious today: the movie registration form filled itself in. You pointed it at a movie page, it downloaded the HTML, captured the encoding, and scraped the original title, director, duration, year, studio and synopsis into the fields. In 2010, public movie databases and APIs were barely an idea - IMDb had no public API, and most Brazilian catalogs were ordinary web pages with no structure at all.
+
 ## Publishing It in 2026
 
-The code survived in an SVN repository on Assembla. To publish it, I kept the original four commits but rewrote the history with `git filter-branch`: database credentials were replaced with `CHANGE_ME` placeholders and the compiled `bin/`/`obj/` artifacts (which embedded copies of those strings) were removed from every revision. The repository now also has a README, mise tasks, a Gitleaks scan and a CI workflow.
+The code survived in an SVN repository on Assembla, one of the old projects I [rescued into a local archive](posts-rescuing-old-assembla-projects.html). To publish it, I kept the original four commits but rewrote the history with `git filter-branch`: database credentials were replaced with `CHANGE_ME` placeholders and the compiled `bin/`/`obj/` artifacts (which embedded copies of those strings) were removed from every revision. The repository now also has a README, mise tasks, a Gitleaks scan and a CI workflow.
 
 A TCC is a strange artifact: it captures you at a specific moment, with the tools you had. Looking at it sixteen years later, the code is dated in the best way - and the 10/10 is still in the README.
 

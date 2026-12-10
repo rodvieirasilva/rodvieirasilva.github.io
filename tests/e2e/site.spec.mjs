@@ -243,6 +243,11 @@ test("registers and executes WebMCP tools via document.modelContext.registerTool
     });
 
     await page.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
+    await page.waitForFunction(
+      () => window.__webmcpTools && window.__webmcpTools.size >= 5,
+      null,
+      { timeout: 15000 }
+    );
 
     const registeredNames = await page.evaluate(() => Array.from(window.__webmcpTools.keys()));
     assert.deepEqual(

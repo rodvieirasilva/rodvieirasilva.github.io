@@ -13,7 +13,7 @@ Em novembro de 2010 apresentei meu TCC do Curso Técnico em Informática na **ET
 
 ## O Projeto
 
-O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desktop para administrar uma vídeo locadora: cadastro de filmes, clientes e usuários, locações, devoluções, prazos e relatórios, com persistência em SQL Server. Foi feito pelo **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva e eu -, orientado por Neucy D. Xavier Pinto e Neusa Camargo, e apresentado em 29/11/2010.
+O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desktop para administrar uma vídeo locadora: cadastro de filmes, clientes e usuários, locações, devoluções, prazos e relatórios, com persistência em SQL Server. Foi feito pelo **Grupo SoftWar** - Andressa Camila Campos Soares, Bruna Cristina Berges, Bruno Cezar Schio, Guilherme Marques de Queiroz, Lelis Alves da Silva e eu -, orientado por Neucy D. Xavier Pinto e Neusa Camargo, e apresentado em 29/11/2010. Nós seis continuamos amigos: mantemos contato, mesmo que distantes e com menos frequência do que gostaríamos.
 
 ## A Stack de 2010
 
@@ -29,9 +29,11 @@ A peça de que ainda tenho mais orgulho é o `EncodingTools.cs`, um utilitário 
 
 Em 2010 isso era genuinamente complicado: as páginas brasileiras misturavam ISO-8859-1, Windows-1252, UTF-8 e entidades HTML, e errar o `ç`, o `ã` ou o `é` quebrava a importação inteira. Essa rotina acabou sendo uma das peças mais reaproveitáveis que já escrevi - usei de novo em outros trabalhos.
 
+Ela também alimentava um recurso que hoje parece óbvio: o formulário de cadastro de filme se preenchia sozinho. Você apontava para a página de um filme, ele baixava o HTML, capturava o encoding e raspava (scraping) o título original, direção, duração, ano, estúdio e sinopse direto para os campos. Em 2010, APIs e bases públicas de filmes eram mal uma ideia - o IMDb não tinha API pública, e a maioria dos catálogos brasileiros era página web comum, sem estrutura nenhuma.
+
 ## Publicando em 2026
 
-O código sobreviveu em um repositório SVN no Assembla. Para publicar, mantive os quatro commits originais mas reescrevi o histórico com `git filter-branch`: credenciais de banco viraram placeholders `CHANGE_ME` e os artefatos compilados de `bin/` e `obj/` (que embutiam cópias dessas strings) saíram de todas as revisões. O repositório agora também tem README, tarefas do mise, varredura Gitleaks e workflow de CI.
+O código sobreviveu em um repositório SVN no Assembla, um dos projetos antigos que [resgatei para um arquivo local](posts-resgatando-projetos-antigos-assembla.html). Para publicar, mantive os quatro commits originais mas reescrevi o histórico com `git filter-branch`: credenciais de banco viraram placeholders `CHANGE_ME` e os artefatos compilados de `bin/` e `obj/` (que embutiam cópias dessas strings) saíram de todas as revisões. O repositório agora também tem README, tarefas do mise, varredura Gitleaks e workflow de CI.
 
 TCC é um artefato estranho: ele captura você em um momento específico, com as ferramentas que você tinha. Olhando dezesseis anos depois, o código está datado do melhor jeito - e o 10/10 continua no README.
 
