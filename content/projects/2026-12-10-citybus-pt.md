@@ -5,7 +5,7 @@ slug: citybus-pt
 date: 2026-11-25
 translates: projects-citybus
 tags: android, java, jsp, axis2, facens
-description: Sistema de transporte público de Sorocaba - cliente Android e servidor Java JSP/Axis2 SOAP - feito em 2011-2012 como iniciação científica na FACENS (originalmente SoroBus), agora publicado com histórico saneado.
+description: App de transporte público de Sorocaba - cliente Android e servidor Java JSP/Axis2 SOAP - feito em 2011-2012 como iniciação científica na FACENS (originalmente SoroBus), agora publicado com histórico saneado.
 extra:
   language: Java
   repo_url: https://github.com/rodvieirasilva/citybus
@@ -14,7 +14,7 @@ extra:
   featured: false
 ---
 
-**CityBus** (originalmente **SoroBus**) é um sistema de transporte público de Sorocaba: um app Android para o passageiro e um servidor Java que entrega os dados dos ônibus. Fiz o projeto em 2011-2012 como **iniciação científica na FACENS**.
+**CityBus** (originalmente **SoroBus**) é um app de transporte público de Sorocaba: um app Android para o passageiro e um servidor Java que entrega os dados dos ônibus. Fiz o projeto em 2011-2012 como **iniciação científica na FACENS**.
 
 ## O Que Ele Faz
 
