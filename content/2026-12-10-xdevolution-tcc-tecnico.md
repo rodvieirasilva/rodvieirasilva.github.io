@@ -23,7 +23,7 @@ O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desk
 
 É exatamente a cara de um projeto desktop de 2010: sem gerenciador de pacotes, binários versionados no repositório e string de conexão do banco em arquivo de configuração. A splash screen até deslizava o logo para o lugar com uma animação controlada por timer - um detalhe pequeno de que a gente se orgulhava na época.
 
-![Tela de splash deslizando pela área de trabalho](/static/posts/xdevolution/splash.gif)
+![Tela de splash deslizando pela área de trabalho](/static/posts/xdevolution/splash-anim.gif)
 
 *A animação da splash, reconstruída a partir da imagem original e do passo de 12 px por tick do código - o app WinForms de 2010 não roda aqui, então isto não é uma gravação de tela.*
 
