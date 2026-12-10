@@ -79,8 +79,13 @@ test("marmite.json contains expected EN and PT-BR pages and project blog posts",
   assert.ok(projectPosts.some((p) => p.slug === "projects-whatshide"));
   assert.ok(projectPosts.some((p) => p.slug === "projects-whatshide-pt"));
 
+  const regularPosts = manifest.posts.filter((p) => p.stream === "posts");
+  assert.ok(
+    regularPosts.some((p) => p.slug === "posts-welcome-to-my-new-home-on-the-web"),
+    "Expected the welcome post in the posts stream"
+  );
   const postsHtml = readSiteFile("posts.html");
-  assert.match(postsHtml, /posts-welcome-to-my-new-home-on-the-web\.html/);
+  assert.match(postsHtml, /href="\/posts-[a-z0-9-]+\.html"/);
   assert.doesNotMatch(postsHtml, /projects-whatshide\.html/);
   assert.doesNotMatch(postsHtml, /projects-soundthis\.html/);
 
