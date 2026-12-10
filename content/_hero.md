@@ -11,7 +11,7 @@ Today I work in a globally distributed team at **[Markmonitor](https://www.markm
 - **Automate the repetitive** — CI/CD, IaC, and developer tooling multiply every team's leverage.
 - **Stay curious** — from compilers and competitive programming to cloud FinOps, Rust systems, and applied AI.
 
-### Quotes
+<div class="br-quotes-spacer"></div>
 
 > *"The one who gets wisdom loves life; the one who cherishes understanding will soon prosper."* — **Proverbs 19:8**
 

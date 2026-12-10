@@ -441,6 +441,10 @@ a:hover {
   color: var(--br-heading);
 }
 
+.br-quotes-spacer {
+  height: 1.5rem;
+}
+
 .br-intro-prose blockquote {
   border-left: 3px solid var(--br-romantic);
   background: var(--br-surface-elevated);
