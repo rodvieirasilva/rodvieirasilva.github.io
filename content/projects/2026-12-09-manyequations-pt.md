@@ -42,4 +42,4 @@ Modernizar o Many Equations a partir da v1 web (e resgatar 34 equações do cód
 ## Artigo Relacionado
 
 - [Reescrevendo o Many Equations: do Angular 10 (2020) ao React 19 + TanStack (2026)](posts-reescrevendo-many-equations-angular-para-react.html)
-- [Voltando no Tempo: as Primeiras Versões do WhatsHide (2016) e do Many Equations (2020)](posts-voltando-no-tempo-primeiras-versoes-whatshide-manyequations.html)
+- [Voltando no Tempo: Many Equations (2011 → 2020)](posts-voltando-no-tempo-manyequations.html)

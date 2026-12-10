@@ -28,7 +28,7 @@ On 2026-12-04, one commit replaced the whole front end: 445 files changed, +17,5
 - **Math:** mathjs 15, solving variables without `eval`.
 - **Quality:** Vitest + Testing Library, Playwright, ESLint, Prettier, knip, jscpd, and a `mise run verify` task that runs everything.
 
-v2.0.0 was tagged the same day, and v2.1.0 about an hour and a half later.
+v2.0.0 was tagged the same day, and v2.1.0 about an hour and a half later. The app is live at [manyequations.web.app](https://manyequations.web.app).
 
 ## The Compatibility Contract
 
@@ -46,5 +46,5 @@ Then the fun part started: EN/PT-BR/ES localization, per-equation offline mode, 
 ## Related Pages
 
 - Project: [Many Equations](projects-manyequations.html)
-- Back in time: [the first versions of WhatsHide and Many Equations](posts-back-in-time-first-versions-whatshide-manyequations.html)
+- Back in time: [the first versions of Many Equations](posts-back-in-time-manyequations.html)
 - WhatsHide went through the same process: [from jQuery to Manifest V3](posts-modernizing-whatshide-chrome-extension.html)

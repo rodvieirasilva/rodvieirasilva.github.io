@@ -8,7 +8,7 @@ tags: chrome-extension, typescript, javascript, vite, testing
 description: How a 2016 WhatsApp Web helper built with jQuery and AngularJS became a dependency-free Manifest V3 extension in TypeScript with Vite, Vitest coverage, Playwright accessibility tests, and an automated Chrome Web Store release pipeline.
 ---
 
-A Chrome extension that hides WhatsApp Web chats sounds like a weekend project, and in December 2016 that is exactly what WhatsHide was: a `manifest.json`, a copy of jQuery, a copy of AngularJS, and a popup with a checkbox list. Ten years later it is a Manifest V3 extension with 1,000+ users on the Chrome Web Store, zero runtime dependencies, and a release pipeline that uploads and publishes new versions through the Chrome Web Store API v2.
+A Chrome extension that hides WhatsApp Web chats sounds like a weekend project, and in December 2016 that is exactly what WhatsHide was: a `manifest.json`, a copy of jQuery, a copy of AngularJS, and a popup with a checkbox list. Ten years later it is a Manifest V3 extension with 1,000+ users on the [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), zero runtime dependencies, and a release pipeline that uploads and publishes new versions through the Chrome Web Store API v2.
 
 This post tells the modernization story at a high level. The [WhatsHide project page](projects-whatshide.html) has the deep technical details; here I want to explain how a decade-old extension gets from there to here.
 
@@ -46,5 +46,5 @@ WhatsHide kept the same product promise — hide the chats you choose — while 
 ## Related Pages
 
 - Project: [WhatsHide](projects-whatshide.html)
-- Back in time: [the first versions of WhatsHide and Many Equations](posts-back-in-time-first-versions-whatshide-manyequations.html)
+- Back in time: [WhatsHide's first version](posts-back-in-time-whatshide.html)
 - Many Equations went through the same process: [from Angular 10 to React 19](posts-rewriting-many-equations-angular-to-react.html)

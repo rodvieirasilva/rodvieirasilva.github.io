@@ -41,4 +41,4 @@ Rebuilding Many Equations from a legacy v1 web app (and reviving 34 formulas fro
 ## Related Post
 
 - [Rewriting Many Equations: From Angular 10 (2020) to React 19 and TanStack (2026)](posts-rewriting-many-equations-angular-to-react.html)
-- [Back in Time: The First Versions of WhatsHide (2016) and Many Equations (2020)](posts-back-in-time-first-versions-whatshide-manyequations.html)
+- [Back in Time: Many Equations (2011 → 2020)](posts-back-in-time-manyequations.html)
