@@ -17,6 +17,21 @@ My journey started in technical school (**[ETEC Fernando Prestes](https://etecfe
 - **Applied AI & Local-First Tools:** Building hybrid local search (**SQLite FTS5 + vectors**), NLP pipelines, and practical developer automation.
 - **Continuous Learning:** Completed an **MBA in Project Management at [USP/Esalq](https://mbauspesalq.com/)** (Apr 2025 – Nov 2026) to bridge deep technical execution with strategic delivery, FinOps, and multicriteria decision-making.
 
+## Engineering Values
+
+- **Clarity over cleverness** — maintainable architecture outlives short-term hacks.
+- **Measure before optimizing** — performance and reliability start with observability and solid fundamentals.
+- **Automate the repetitive** — CI/CD, IaC, and developer tooling multiply every team's leverage.
+- **Stay curious** — from compilers and competitive programming to cloud FinOps, Rust systems, and applied AI.
+
+<div class="br-quotes-spacer"></div>
+
+> *"The one who gets wisdom loves life; the one who cherishes understanding will soon prosper."* — **Proverbs 19:8**
+
+> *"What love can do, that dares love attempt."* — **William Shakespeare**, *Romeo and Juliet*, Act II, Scene II
+
+> *"As complexity rises, precise statements lose meaning and meaningful statements lose precision."* — **Lotfi A. Zadeh**
+
 ## Connect
 
 - **GitHub:** [github.com/rodvieirasilva](https://github.com/rodvieirasilva)

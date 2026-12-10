@@ -204,6 +204,15 @@
         });
       }
     }
+
+    // Home hero avatar: starts solid (opacity 1), reveals portrait behind robot ONLY on click
+    var heroAvatarToggle = document.getElementById("br-hero-avatar-toggle");
+    if (heroAvatarToggle) {
+      heroAvatarToggle.addEventListener("click", function () {
+        var next = heroAvatarToggle.classList.toggle("is-revealed");
+        heroAvatarToggle.setAttribute("aria-pressed", String(next));
+      });
+    }
   }
 
   if (document.readyState === "loading") {

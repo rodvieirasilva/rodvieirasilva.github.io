@@ -343,17 +343,81 @@ a:hover {
 }
 
 .br-avatar-wrap {
+  position: relative;
+  display: block;
+  width: 144px;
+  height: 144px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
   flex-shrink: 0;
+  cursor: pointer;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.br-avatar {
+.br-avatar-wrap.is-revealed {
+  width: 242px;
+}
+
+.br-hero-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 144px;
   height: 144px;
   border-radius: 50%;
-  object-fit: cover;
+  overflow: hidden;
   border: 5px solid var(--br-avatar-ring);
   box-shadow: 0 12px 30px rgba(8, 16, 34, 0.45);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.35s ease;
+}
+
+.br-hero-circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+
+.br-hero-photo-circle {
+  background: radial-gradient(circle at 50% 30%, #2a4786 0%, #122042 100%);
+  z-index: 2;
+}
+
+html[data-theme="light"] .br-hero-photo-circle {
+  background: radial-gradient(circle at 50% 30%, #dce7ff 0%, #b8ccf7 100%);
+}
+
+.br-hero-robot-circle {
   background: var(--br-surface-elevated);
+  opacity: 1;
+  transform: translateX(0) rotate(0deg) scale(1);
+  clip-path: circle(50%);
+  will-change: transform, opacity;
+  z-index: 3;
+}
+
+.br-hero-robot-circle img {
+  transform: scale(1.05);
+}
+
+.br-avatar-wrap.is-revealed .br-hero-robot-circle {
+  transform: translateX(98px) rotate(14deg) scale(0.9);
+  opacity: 0.72;
+  box-shadow: 0 8px 20px rgba(8, 16, 34, 0.25);
+}
+
+.br-avatar-wrap.is-revealed .br-hero-photo-circle {
+  transform: scale(1.02);
+}
+
+.br-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .br-hero-meta {
@@ -1223,9 +1287,22 @@ body.show {
     gap: 0.85rem;
   }
 
-  .br-avatar {
+  .br-avatar-wrap {
     width: 104px;
     height: 104px;
+  }
+
+  .br-avatar-wrap.is-revealed {
+    width: 180px;
+  }
+
+  .br-hero-circle {
+    width: 104px;
+    height: 104px;
+  }
+
+  .br-avatar-wrap.is-revealed .br-hero-robot-circle {
+    transform: translateX(74px) rotate(14deg) scale(0.9);
   }
 
   .br-hero-meta {

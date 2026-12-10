@@ -105,13 +105,17 @@ test("homepage and projects stream render project cards with images, techs, TCC 
   const indexHtml = readSiteFile("index.html");
   assert.match(indexHtml, /Rodrigo Vieira da Silva/);
   assert.match(indexHtml, /static\/avatar\.jpg/);
+  assert.match(indexHtml, /static\/profile-photo\.png/);
   assert.match(indexHtml, /projects-soundthis\.html/);
   assert.match(indexHtml, /projects-soundthis-pt\.html/);
   assert.match(indexHtml, /static\/projects\/soundthis\.png/);
-  assert.match(indexHtml, /Lotfi A\. Zadeh/);
-  assert.match(indexHtml, /Shakespeare/);
-  assert.match(indexHtml, /Proverbs 19:8/);
-  assert.match(indexHtml, /Provérbios 19:8/);
+  assert.match(indexHtml, /linkedin\.com\/in\/rodrigo-v-6b35002a/);
+  const aboutHtml = readSiteFile("about.html");
+  const aboutPtHtml = readSiteFile("about-pt.html");
+  assert.match(aboutHtml, /Lotfi A\. Zadeh/);
+  assert.match(aboutHtml, /Shakespeare/);
+  assert.match(aboutHtml, /Proverbs 19:8/);
+  assert.match(aboutPtHtml, /Provérbios 19:8/);
   assert.doesNotMatch(indexHtml, /Built with.*Blue Romantic/);
 
   const whatshidePost = readSiteFile("projects-whatshide.html");

@@ -19,6 +19,21 @@ Minha trajetória começou no curso técnico (**[ETEC Fernando Prestes](https://
 - **IA Aplicada e Ferramentas Local-First:** Busca híbrida local (**SQLite FTS5 + vetores**), pipelines de NLP e automações práticas para o dia a dia.
 - **Aprendizado Contínuo:** Concluí o **MBA em Gestão de Projetos pela [USP/Esalq](https://mbauspesalq.com/)** (Abr 2025 – Nov 2026), unindo profundidade técnica com gestão estratégica, FinOps e análise de decisão multicritério.
 
+## Valores de Engenharia
+
+- **Clareza acima de complexidade** — arquiteturas simples e legíveis duram mais.
+- **Medir antes de otimizar** — performance e confiabilidade começam com observabilidade e fundamentos sólidos.
+- **Automatizar o repetitivo** — CI/CD, IaC e boas ferramentas multiplicam o impacto do time.
+- **Curiosidade contínua** — de compiladores e maratonas de programação a Cloud FinOps, Rust e IA aplicada.
+
+<div class="br-quotes-spacer"></div>
+
+> *"Aquele que adquire entendimento ama sua alma. Aquele que conserva a inteligência acha o bem."* — **Provérbios 19:8**
+
+> *"O que o amor ousa, ao amor é permitido."* — **William Shakespeare**, *Romeu e Julieta*, Segundo Ato, Cena II
+
+> *"À medida que a complexidade aumenta, as declarações precisas perdem relevância e as declarações relevantes perdem precisão."* — **Lotfi A. Zadeh**
+
 ## Contato
 
 - **GitHub:** [github.com/rodvieirasilva](https://github.com/rodvieirasilva)

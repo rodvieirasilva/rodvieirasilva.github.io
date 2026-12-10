@@ -45,6 +45,17 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     });
     assert.ok(avatarLoaded, "GitHub avatar should load with naturalWidth > 0");
 
+    // Verify Home hero avatar starts opaque, does NOT reveal on hover, and toggles ONLY on click
+    await page.hover("#br-hero-avatar-toggle");
+    const heroRevealedOnHover = await page.locator("#br-hero-avatar-toggle").evaluate((el) => el.classList.contains("is-revealed"));
+    assert.equal(heroRevealedOnHover, false, "Home hero avatar should not reveal on hover");
+    await page.click("#br-hero-avatar-toggle");
+    const heroRevealedOnClick = await page.locator("#br-hero-avatar-toggle").evaluate((el) => el.classList.contains("is-revealed"));
+    assert.equal(heroRevealedOnClick, true, "Home hero avatar should reveal on click");
+    await page.click("#br-hero-avatar-toggle");
+    const heroHiddenOnSecondClick = await page.locator("#br-hero-avatar-toggle").evaluate((el) => !el.classList.contains("is-revealed"));
+    assert.equal(heroHiddenOnSecondClick, true, "Home hero avatar should hide on second click");
+
     // Verify theme toggle (dark -> light -> dark)
     assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-theme")), "dark");
     await page.click("#br-theme-toggle");
