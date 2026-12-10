@@ -84,7 +84,7 @@
         {% endif %}
       </div>
       {% if content.description %}
-      <p class="br-project-banner-desc">{{ content.description }}</p>
+      <p class="br-project-banner-desc">{{ content.description | replace(from='\"', to="'") | replace(from='"', to="") }}</p>
       {% endif %}
       {% if content.extra.technologies %}
       <div class="br-tech-list" style="margin-top: 0.65rem;">

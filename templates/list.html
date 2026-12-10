@@ -100,7 +100,7 @@
                             {% endif %}
                         </div>
                     </div>
-                    <p>{{ project.description }}</p>
+                    <p>{{ project.description | replace(from='\"', to="'") | replace(from='"', to="") }}</p>
                     {% if project.extra.technologies %}
                     <div class="br-tech-list">
                         {% for tech in project.extra.technologies %}
@@ -201,7 +201,7 @@
                         {% endif %}
                     </div>
                 </div>
-                <p>{{ project.description }}</p>
+                <p>{{ project.description | replace(from='\"', to="'") | replace(from='"', to="") }}</p>
                 {% if project.extra.technologies %}
                 <div class="br-tech-list">
                     {% for tech in project.extra.technologies %}

@@ -103,6 +103,10 @@ test("homepage and projects stream render project cards with images, techs, TCC 
   const whatshidePtPost = readSiteFile("projects-whatshide-pt.html");
   assert.match(whatshidePtPost, /Visitar Página do Projeto/);
   assert.match(whatshidePtPost, /Ver no GitHub/);
+
+  const fuzzyPost = readSiteFile("projects-compiler-with-fuzzy.html");
+  assert.doesNotMatch(fuzzyPost, /\\"/, "Descriptions must not contain escaped quotes");
+  assert.doesNotMatch(fuzzyPost, /br-project-banner-desc">"/, "Banner descriptions must not have literal surrounding quotes");
 });
 
 test("SEO artifacts (llms.txt, robots.txt, sitemap.xml, favicon.ico, OG & Twitter cards, canonical, JSON-LD) are valid", () => {
