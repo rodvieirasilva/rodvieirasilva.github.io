@@ -22,7 +22,7 @@ extra:
 - **Execução Sem Root:** Um instalador nativo único (`phonecam install`) configura o carregamento automático do `v4l2loopback`, opções do módulo e regras `udev`, garantindo execução diária 100% como usuário comum.
 - **Instância Única e Encerramento Limpo:** Usa exclusão mútua via `flock` no kernel para evitar conflitos no dispositivo e garante a liberação limpa do `/dev/video10` e dos subprocessos (`scrcpy`, `ffmpeg`, `mpv`) em qualquer saída (`SIGINT`, `SIGTERM`, `SIGHUP`, fechamento da janela).
 - **Controles de Câmera e Transformações em Tempo Real:** Seleção bidirecional entre câmera traseira/frontal e lentes, presets de recorte (16:9, 4:3, 1:1, sensor completo), mudança de resolução, espelhamento horizontal, rotação 180° e inversão de cores.
-- **ADB Sem Fio e Reconexão Tolerante a Falhas:** Alternância de USB para TCP/IP com um clique, além de quadros de standby automáticos e reconexão em segundo plano caso o cabo USB desconecte ou o Wi-Fi oscile.
+- **ADB Sem Fio e Reconexão Tolerante a Falhas:** Alternância de USB para TCP/IP com um clique, além de frames de standby automáticos e reconexão em segundo plano caso o cabo USB desconecte ou o Wi-Fi oscile.
 
 ## Desafios de Engenharia e Lições Aprendidas
 
@@ -40,5 +40,5 @@ Construir um pipeline confiável de câmera virtual no Linux — e provar que el
 4. **Estabilidade e Velocidade no CI Headless:**
    Executar testes completos de loopback, OCR, TUI e GTK4 nos runners Ubuntu do GitHub Actions revelou armadilhas de ambiente: o ImageMagick falhava ao renderizar texto headless (`unable to read font '(null)'`) até incluirmos `fonts-dejavu-core` e busca explícita de fontes TrueType; e remover ~300 pacotes redundantes do antigo SDK Qt, combinando `apt` não-interativo com mirrors da Azure, reduziu a instalação de dependências de mais de 12 minutos para menos de 1 minuto em builds x86_64 e ARM64 (`aarch64-unknown-linux-musl`).
 
-5. **Baixo Consumo e Gate de Segurança:**
+5. **Baixo Consumo e Checagem de Segurança:**
    Benchmarks contínuos no CI garantem uso de memória RSS abaixo de 50 MB (~23 MB medidos com 0 KB de drift) e CPU abaixo de 35% (~1,2%), acompanhados de varredura de segredos com `Gitleaks` no `mise` e no GitHub Actions.

@@ -29,7 +29,7 @@ extra:
 Desenvolver e evoluir o SoundThis até a **v0.6.0** trouxe desafios práticos importantes de sistemas, web e DevOps:
 
 1. **Versionamento de API com Wildcards sem Loops de Redirecionamento**
-   Ao migrar as rotas para `/api/v1/*`, os redirecionamentos genéricos (`/api/{*path}` e `/v1/{*path}`) inicialmente faziam requisições inexistentes em `/api/v1/...` caírem no wildcard e redirecionarem para `/api/v1/v1/...` (`308`) em vez de retornar `404`. Adicionar uma guarda explícita para o prefixo `v1` resolveu o loop mantendo a compatibilidade retroativa.
+   Ao migrar as rotas para `/api/v1/*`, os redirecionamentos genéricos (`/api/{*path}` e `/v1/{*path}`) inicialmente faziam requisições inexistentes em `/api/v1/...` caírem no wildcard e redirecionarem para `/api/v1/v1/...` (`308`) em vez de retornar `404`. Adicionar uma verificação explícita para o prefixo `v1` resolveu o loop mantendo a compatibilidade retroativa.
 
 2. **Hardening para Container Alpine Não-Root**
    Migrar o container Docker para uma base minimalista **Alpine Linux** rodando como usuário sem privilégios revelou dois detalhes sutis:
@@ -46,5 +46,5 @@ Desenvolver e evoluir o SoundThis até a **v0.6.0** trouxe desafios práticos im
 5. **Ciclo de Vida Desktop Nativo e Diagnóstico de Áudio**
    Adotar **GTK4 / Libadwaita** compilado eliminou dependências de runtime do Qt, trazendo foco de instância única e transição transparente para segundo plano via `systemd` (`keep_streaming`). Na captura de áudio, redirecionar o `stderr` do `parec` para um logger assíncrono em nível `debug` garantiu visibilidade real para falhas no PipeWire/PulseAudio.
 
-6. **Portões Estritos de Qualidade e Segurança**
+6. **Padrões Estritos de Qualidade e Segurança**
    Todas as alterações passam por cobertura `>= 80%` em Rust (`cargo llvm-cov`) e TypeScript (`Vitest`), `clippy -D warnings` e ESLint com zero avisos, testes E2E no Playwright e varredura automatizada de segredos com `Gitleaks` no `mise` e no CI.

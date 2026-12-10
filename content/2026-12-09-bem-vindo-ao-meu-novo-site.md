@@ -21,18 +21,18 @@ Inspirado no layout editorial em abas do [rdenadai.dev](https://rdenadai.dev/), 
 
 ## Desafios e Aprendizados no Caminho
 
-Construir e automatizar o site de ponta a ponta trouxe desafios técnicos bem concretos — e os testes automatizados ajudaram a capturar quase todos eles na hora:
+Construir e automatizar o site de ponta a ponta trouxe desafios técnicos bem concretos — e os testes automatizados ajudaram a pegar quase todos eles na hora:
 
 1. **Limpeza do Histórico Git Legado**
    Antes de começar o site novo, o repositório ainda guardava uma pasta antiga do `pje-fluxo` (com `node_modules` versionado) e commits antigos de `test.xml`. Extraí o [pje-fluxo](projects-pje-fluxo-pt.html) para seu próprio repositório com testes unitários e E2E, Gitleaks, `mise` e CI/CD no GitHub Actions, movi o `test.xml` para fora, reescrevi o histórico do `rodvieirasilva.github.io` para um commit inicial limpo e removi branches obsoletas antes de publicar.
 2. **Sobrescrita de Arquivos Estáticos Embutidos no Marmite**
-   Logo no primeiro teste E2E com Playwright, o botão de tema não respondia. Ao inspecionar `site/static/`, descobrimos que o tema padrão embutido do Marmite sobrescrevia `custom.css` e `custom.js` com arquivos vazios de 0 bytes. Renomear nossos assets para `blue-romantic.css` e `blue-romantic.js` eliminou o conflito definitivamente.
+   Logo no primeiro teste E2E com Playwright, o botão de tema não respondia. Ao inspecionar `site/static/`, descobri que o tema padrão embutido do Marmite sobrescrevia `custom.css` e `custom.js` com arquivos vazios de 0 bytes. Renomear os assets para `blue-romantic.css` e `blue-romantic.js` eliminou o conflito definitivamente.
 3. **Conflito de Scripts e Alternância de Tema**
    A verificação de `pageerror` no E2E pegou o `marmite.js` lançando `Cannot read properties of null (reading 'addEventListener')` por esperar elementos do cabeçalho padrão e forçando `data-theme="light"` no Chromium headless. Remover o `marmite.js` desnecessário e sincronizar `picoPreferredColorScheme` no `blue-romantic.js` zerou os erros de console e eliminou qualquer *flash* de tema.
 4. **Transformando Projetos em Posts Nativos (`stream: projects`)**
    Em vez de uma página estática de projetos, cada projeto virou um post próprio em `content/projects/` com `frontmatter.yaml` compartilhado, imagens de preview, badges de tecnologias e links diretos para a página do projeto e o GitHub. A flag `--check-internal-links true` do Marmite identificou imediatamente que subpastas recebem o prefixo `projects-` no slug, mantendo todos os links internos validados no build.
 5. **Filtro Bilíngue EN / PT-BR e Escopo no Tera**
-   Ao adicionar traduções completas em PT-BR (`language: pt` + `translates:`), esbarramos em dois detalhes do Tera: posts no idioma padrão vinham com string vazia `""` em vez de `null` (fazendo `| default(value="en")` não disparar) e `{% set %}` dentro de `{% if %}` ficava restrito ao escopo do bloco. Usar a expressão inline `{% if project.language == 'pt' %}pt{% else %}en{% endif %}` resolveu a filtragem na Home e na página de Projetos.
+   Ao adicionar traduções completas em PT-BR (`language: pt` + `translates:`), esbarrei em dois detalhes do Tera: posts no idioma padrão vinham com string vazia `""` em vez de `null` (fazendo `| default(value="en")` não disparar) e `{% set %}` dentro de `{% if %}` ficava restrito ao escopo do bloco. Usar a expressão inline `{% if project.language == 'pt' %}pt{% else %}en{% endif %}` resolveu a filtragem na Home e na página de Projetos.
 6. **Busca Integrada com Fuse.js e Scroll Duplo**
    Habilitar `enable_search: true` e `search_show_matches: true` ativou busca instantânea no cliente com trechos destacados em `<mark>` em inglês e português. Dois ajustes deixaram tudo redondo: registrar o MIME type `.mjs` no servidor local de testes (`scripts/serve-site.mjs`) para o módulo `fuse.basic.min.mjs` carregar no Playwright, e remover o `overflow-y: auto` duplicado em `#marmite-search-bar-result` para eliminar a barra de rolagem dupla.
 7. **Verificação Contínua e Geração Automática de Mídia**

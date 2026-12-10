@@ -25,7 +25,7 @@ Engenheiro da Computação com mais de **<span data-years-since="2011">15</span>
 - Manutenção e depuração de microsserviços e sistemas legados em **Java (Spring Boot)**, **Python** e **HTMX/JavaScript** nos ambientes de desenvolvimento, homologação e produção.
 - Referência técnica em serviços críticos, liderando diagnósticos complexos e alinhamento com stakeholders externos (suporte DigiCert, MarkMonitor DPAs).
 - Desenvolvimento de sistemas de gerenciamento de certificados SSL/TLS na AWS, cobrindo todo o ciclo de vida (emissão, reemissão, limpeza) com regras de validação e integridade de dados.
-- Construção de motor de validação de conformidade de zonas e DNS (padrões RFC, registros PTR/TTL e certificados) com ampla cobertura de testes unitários e de integração.
+- Desenvolvimento de motor de validação de conformidade de zonas e DNS (padrões RFC, registros PTR/TTL e certificados) com ampla cobertura de testes unitários e de integração.
 - Otimização de consultas SQL e definição de restrições de integridade em banco de dados (índices únicos, tratamento de nulos).
 - Conteinerização de microsserviços com **Docker** e orquestração multiambiente em **Kubernetes**.
 
