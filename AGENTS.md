@@ -69,6 +69,7 @@ Keep the site tightly interconnected so readers, search engines, and LLMs can na
 - **Do not put SEO root files in `static/`:** Marmite overwrites `site/robots.txt` and `site/favicon.ico`. Keep them in `seo/` — `mise run build` copies `seo/*` into `site/` after Marmite runs.
 - **Marmite dot-digit preprocessor bug:** Marmite rewrites `.<digit>` (e.g., `v1.0.0` → `v1[0].0`) in raw template text. `scripts/stamp-release.mjs` avoids this via Tera string concatenation (`{{ "v1" ~ "." ~ "0" ~ "." ~ "0" }}`).
 - **Tera engine limits:** `{% set %}` inside `{% if %}` is block-scoped (use `{% set_global %}` or inline expressions); `now()` and `| filter(...)` are not registered in Marmite's Tera build.
+- **Social previews & sharing:** every post renders a LinkedIn share button (`templates/content.html`). The preview text and image come from the Open Graph tags: `og:title` (post title + site name), `description`, and `og:image` (the first image in the post body, or `static/og-card.png` when the post has none). Include at least one image in a post for a rich preview. `tests/unit/site.test.mjs` asserts every post has an absolute `og:image`, an `og:title` and a description.
 - **Navigation order:** Header tabs must remain in exact order: `Home · Projects · Posts · Resume · About` (`Início · Projetos · Posts · Currículo · Sobre`), enforced by `tests/e2e/site.spec.mjs`.
 - **Footer:** Keep `Built with Marmite` (no "Blue Romantic" text in the footer) plus the auto-stamped release tag, commit SHA, and UTC timestamp (`templates/_build_info.html`, gitignored).
 

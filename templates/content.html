@@ -191,6 +191,15 @@
     </div>
   </footer>
   {% endif %}
+  {% if content.stream == "posts" %}
+  <div class="br-share">
+    <a class="br-btn br-btn-ghost br-share-linkedin"
+       href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url }}/{{ content.slug }}.html"
+       target="_blank" rel="noopener">
+      {% if content.language and content.language == "pt" %}Compartilhar no LinkedIn ↗{% else %}Share on LinkedIn ↗{% endif %}
+    </a>
+  </div>
+  {% endif %}
 </article>
 
 {% if site.enable_related_content and not content.series %}

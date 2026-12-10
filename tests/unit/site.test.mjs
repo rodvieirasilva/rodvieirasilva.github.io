@@ -225,3 +225,20 @@ test("project dates are unique so pagination order is deterministic", () => {
     assert.equal(dates.size, 1, `${project} has different EN/PT dates: ${[...dates].join(", ")}`);
   }
 });
+
+test("every post has social preview metadata (og:image, og:title, description)", () => {
+  const manifest = JSON.parse(readSiteFile("marmite.json"));
+  const posts = manifest.posts.filter((p) => p.stream === "posts");
+  assert.ok(posts.length > 0, "Expected posts in the manifest");
+
+  for (const post of posts) {
+    const html = readSiteFile(`${post.slug}.html`);
+    assert.match(
+      html,
+      /<meta property="og:image" content="https:\/\/[^"]+"/,
+      `${post.slug} is missing an absolute og:image`
+    );
+    assert.match(html, /<meta property="og:title" content="[^"]+"/, `${post.slug} is missing og:title`);
+    assert.match(html, /<meta name="description" content="[^"]+"/, `${post.slug} is missing a description`);
+  }
+});
