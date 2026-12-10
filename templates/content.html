@@ -66,6 +66,25 @@
   {% endif %}
 
   {% include "content_title.html" ignore missing %}
+  {% if content.slug == "about" or content.slug == "about-pt" %}
+  {% set is_about_pt = content.slug == "about-pt" %}
+  <div class="br-about-identity">
+    <div class="br-about-avatars">
+      <div class="br-about-circle br-about-photo-circle">
+        <img src="{{ url_for(path='static/profile-photo.png') }}" alt="Rodrigo Vieira da Silva" width="124" height="124" />
+      </div>
+      <div class="br-about-circle br-about-robot-circle">
+        <img src="{{ url_for(path='static/avatar.jpg') }}" alt="{% if is_about_pt %}Avatar de robô do GitHub{% else %}GitHub robot avatar{% endif %}" width="88" height="88" />
+      </div>
+    </div>
+    <div class="br-about-identity-text">
+      <p class="br-about-identity-name">Rodrigo Vieira da Silva</p>
+      <p class="br-about-identity-caption">
+        {% if is_about_pt %}A pessoa por trás do avatar de robô{% else %}The human behind the robot avatar{% endif %}
+      </p>
+    </div>
+  </div>
+  {% endif %}
   {% if content.extra.repo_url or content.extra.home_url %}
   {% set is_pt = content.language and content.language == "pt" %}
   <div class="br-project-banner">
