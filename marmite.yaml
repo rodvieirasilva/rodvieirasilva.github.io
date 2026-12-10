@@ -21,9 +21,9 @@ footer: '<span>© Rodrigo Vieira da Silva · Built with <a href="https://github.
 menu:
   - ["Home", "index.html"]
   - ["Projects", "projects.html"]
+  - ["Posts", "posts.html"]
   - ["Resume", "resume.html"]
   - ["About", "about.html"]
-  - ["Posts", "posts.html"]
 
 streams:
   posts:
