@@ -79,6 +79,11 @@ test("marmite.json contains expected EN and PT-BR pages and project blog posts",
   assert.doesNotMatch(postsHtml, /projects-whatshide\.html/);
   assert.doesNotMatch(postsHtml, /projects-soundthis\.html/);
 
+  const archiveHtml = readSiteFile("archive.html");
+  assert.match(archiveHtml, /posts-welcome-to-my-new-home-on-the-web\.html/);
+  assert.doesNotMatch(archiveHtml, /projects-whatshide\.html/);
+  assert.doesNotMatch(archiveHtml, /projects-soundthis\.html/);
+
   const projectsHtml = readSiteFile("projects.html");
   assert.match(projectsHtml, /projects-whatshide\.html/);
   assert.doesNotMatch(projectsHtml, /posts-welcome-to-my-new-home-on-the-web\.html/);

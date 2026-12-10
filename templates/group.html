@@ -2,21 +2,34 @@
 {% block main %}
 <div class="br-content-body">
     <div class="br-section-head" style="margin-bottom: 1.25rem;">
+        {% if kind == "archive" %}
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="en">Archive</h1>
+        <h1 class="br-list-heading" style="margin: 0;" data-lang-block="pt">Arquivo</h1>
+        {% else %}
         <h1 class="br-list-heading" style="margin: 0;">{{ title }}</h1>
+        {% endif %}
         <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="en">Posts &rarr;</a>
         <a href="{{ url_for(path='posts.html') }}" class="br-more-link" data-lang-block="pt">Posts &rarr;</a>
     </div>
     <div class="group-details h-feed">
         {% for name, items in group(kind=kind) -%}
         {% if kind == "stream" and name == "draft" %}{% continue %}{% endif %}
+        {% set_global group_count = 0 %}
+        {% for item in items | remove_draft %}
+            {% if kind != "archive" or item.stream != "projects" %}
+                {% set_global group_count = group_count + 1 %}
+            {% endif %}
+        {% endfor %}
+        {% if group_count == 0 %}{% continue %}{% endif %}
         <details class="br-group-details" {% if loop.index == 1 %}open{% endif %}>
             <summary role="button" class="outline contrast {{ kind }}-group-title">
                 {% if kind == "author" %}{% include "group_author_avatar.html" ignore missing %}{% endif %}
                 {% if kind == "stream" %}{{ stream_display_name(stream=name) }}{% elif kind == "series" %}{{ series_display_name(series=name) }}{% elif kind == "language" %}{{ language_display_name(language=name) }}{% else %}{{ name }}{% endif %}
-                <sup>{{ items | remove_draft | length }}</sup>
+                <sup>{{ group_count }}</sup>
             </summary>
             <ul class="br-group-list">
             {% for item in items | remove_draft %}
+                {% if kind == "archive" and item.stream == "projects" %}{% continue %}{% endif %}
                 <li class="h-entry"{% if kind != "language" %} data-item-lang="{% if item.language == 'pt' %}pt{% else %}en{% endif %}"{% endif %}>
                     <a href="{{ url_for(path=item.slug ~ '.html') }}" class="u-url p-name">{{ item.title }}</a>
                     <small>

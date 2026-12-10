@@ -83,6 +83,22 @@
     if (searchInput) {
       searchInput.setAttribute("placeholder", strings.search_placeholder);
     }
+
+    // Update group/archive item counts to reflect visible items in active language
+    document.querySelectorAll(".br-group-details").forEach(function (details) {
+      var langItems = details.querySelectorAll("li[data-item-lang]");
+      if (langItems.length === 0) return;
+      var visibleCount = 0;
+      langItems.forEach(function (li) {
+        if (li.getAttribute("data-item-lang") === normalized) {
+          visibleCount += 1;
+        }
+      });
+      var sup = details.querySelector("summary sup");
+      if (sup) {
+        sup.textContent = String(visibleCount);
+      }
+    });
   }
 
   function updateDynamicYears() {
