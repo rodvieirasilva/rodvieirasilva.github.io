@@ -1,7 +1,8 @@
 ---
+language: en
 title: Many Equations
 slug: manyequations
-date: 2026-12-09
+date: 2026-12-08
 tags: typescript, react, firebase, math, pwa, playwright
 description: Interactive web app to study, compute, plot, and share 47+ mathematical and physics equations — built on React 19, KaTeX, Chart.js, and Firebase Spark ($0/month) with full EN/PT-BR/ES localization and per-equation offline support.
 extra:

@@ -1,7 +1,7 @@
 ---
 title: Many Equations
 slug: manyequations-pt
-date: 2026-12-09
+date: 2026-12-08
 language: pt
 translates: projects-manyequations
 tags: typescript, react, firebase, math, pwa, playwright
