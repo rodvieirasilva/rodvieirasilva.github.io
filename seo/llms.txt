@@ -6,8 +6,8 @@
 
 - [Home](https://rodvieirasilva.github.io/): Overview, engineering values, TCC epigraph quotes, featured projects, and recent writing.
 - [Projects](https://rodvieirasilva.github.io/projects.html): Paginated showcase of projects, each with its own dedicated write-up, technology tags, and links to GitHub / project home.
-- [Resume (EN)](https://rodvieirasilva.github.io/resume.html): Work experience (Markmonitor, Galileu Hub, Economatica, TRF3, GreenD, Falcon, ETEC), Education (MBA in Project Management at USP/Esalq, B.S. in Computer Engineering at FACENS, UFSCar), SBC Programming Contest honors, publication, and technical skills.
-- [Currículo (PT-BR)](https://rodvieirasilva.github.io/resume-pt.html): Portuguese version of the resume.
+- [Resume (EN)](https://rodvieirasilva.github.io/resume.html): Work experience (Markmonitor, Galileu Hub, Economatica, TRF3, GreenD, Falcon, ETEC), Education (MBA in Project Management at USP/Esalq, B.S. in Computer Engineering at FACENS, UFSCar), SBC Programming Contest honors, publication, open-source contributions, and technical skills ([PDF](https://rodvieirasilva.github.io/rodrigo-vieira-da-silva-resume-en.pdf) · [Markdown](https://rodvieirasilva.github.io/rodrigo-vieira-da-silva-resume-en.md)).
+- [Currículo (PT-BR)](https://rodvieirasilva.github.io/resume-pt.html): Portuguese version of the resume ([PDF](https://rodvieirasilva.github.io/rodrigo-vieira-da-silva-resume-pt.pdf) · [Markdown](https://rodvieirasilva.github.io/rodrigo-vieira-da-silva-resume-pt.md)).
 - [About (EN)](https://rodvieirasilva.github.io/about.html) / [Sobre (PT-BR)](https://rodvieirasilva.github.io/about-pt.html): Background, interests, and contact channels.
 - [Posts](https://rodvieirasilva.github.io/posts.html): Technical writing, engineering notes, and updates (EN & PT-BR).
 - [Archive by Year](https://rodvieirasilva.github.io/archive.html): Chronological index of all content.

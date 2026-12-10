@@ -156,6 +156,24 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
       assert.equal(revealedAgain, true, `Expected second click to reveal again on ${aboutPath}`);
     }
 
+    // Verify Resume & Currículo pages expose working Download PDF and Download .md links
+    for (const resumeCheck of [
+      { path: "/resume.html", pdf: "rodrigo-vieira-da-silva-resume-en.pdf", md: "rodrigo-vieira-da-silva-resume-en.md" },
+      { path: "/resume-pt.html", pdf: "rodrigo-vieira-da-silva-resume-pt.pdf", md: "rodrigo-vieira-da-silva-resume-pt.md" },
+    ]) {
+      await page.goto(`${baseUrl}${resumeCheck.path}`, { waitUntil: "networkidle" });
+      const pdfLink = page.locator(`.br-resume-downloads a[href*="${resumeCheck.pdf}"]`);
+      const mdLink = page.locator(`.br-resume-downloads a[href*="${resumeCheck.md}"]`);
+      assert.equal(await pdfLink.count(), 1, `Expected PDF download button on ${resumeCheck.path}`);
+      assert.equal(await mdLink.count(), 1, `Expected Markdown download button on ${resumeCheck.path}`);
+      const pdfRes = await page.request.get(`${baseUrl}/${resumeCheck.pdf}`);
+      assert.equal(pdfRes.status(), 200);
+      assert.match(pdfRes.headers()["content-type"] || "", /application\/pdf/);
+      const mdRes = await page.request.get(`${baseUrl}/${resumeCheck.md}`);
+      assert.equal(mdRes.status(), 200);
+      assert.match(mdRes.headers()["content-type"] || "", /text\/markdown/);
+    }
+
     // Verify header tab order stays consistent across every main page (EN & PT-BR)
     const expectedTabKeys = ["home", "projects", "posts", "resume", "about"];
     const expectedEnLabels = ["Home", "Projects", "Posts", "Resume", "About"];

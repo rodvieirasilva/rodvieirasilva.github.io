@@ -20,6 +20,10 @@ test("generates required EN and PT-BR pages, feeds, search index, and manifest",
     "projects.html",
     "resume.html",
     "resume-pt.html",
+    "rodrigo-vieira-da-silva-resume-en.pdf",
+    "rodrigo-vieira-da-silva-resume-pt.pdf",
+    "rodrigo-vieira-da-silva-resume-en.md",
+    "rodrigo-vieira-da-silva-resume-pt.md",
     "about.html",
     "about-pt.html",
     "archive.html",
@@ -166,4 +170,18 @@ test("EN and PT-BR resume pages include experience without exposing private phon
     }
     assert.doesNotMatch(html, /99777-?1897/, `Personal phone number must not appear in ${file}`);
   }
+
+  for (const pdfFile of ["rodrigo-vieira-da-silva-resume-en.pdf", "rodrigo-vieira-da-silva-resume-pt.pdf"]) {
+    const buf = fs.readFileSync(path.join(SITE_DIR, pdfFile));
+    assert.ok(buf.length > 5000, `Expected non-empty PDF: ${pdfFile}`);
+    assert.equal(buf.subarray(0, 5).toString("ascii"), "%PDF-", `Expected valid PDF header in ${pdfFile}`);
+  }
+  const enMd = readSiteFile("rodrigo-vieira-da-silva-resume-en.md");
+  const ptMd = readSiteFile("rodrigo-vieira-da-silva-resume-pt.md");
+  assert.doesNotMatch(enMd, /^---/, "Exported EN resume .md should not include YAML frontmatter");
+  assert.doesNotMatch(ptMd, /^---/, "Exported PT resume .md should not include YAML frontmatter");
+  assert.match(enMd, /Markmonitor/);
+  assert.match(ptMd, /Markmonitor/);
+  assert.doesNotMatch(enMd, /99777-?1897/);
+  assert.doesNotMatch(ptMd, /99777-?1897/);
 });

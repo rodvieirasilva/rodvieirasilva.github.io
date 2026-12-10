@@ -8,8 +8,8 @@ description = "Install Node dependencies for tests and media generation"
 run = "npm install"
 
 [tasks.build]
-description = "Stamp release metadata and build the static site with Marmite into ./site"
-run = "node scripts/stamp-release.mjs && marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/"
+description = "Stamp release metadata, build the static site with Marmite, copy SEO files, and generate resume PDF/MD exports"
+run = "node scripts/stamp-release.mjs && marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/ && node scripts/generate-resume-exports.mjs"
 
 [tasks.dev]
 description = "Stamp release metadata, then build, watch, and serve locally with Marmite"

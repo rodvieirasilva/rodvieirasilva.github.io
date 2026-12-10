@@ -66,6 +66,18 @@
   {% endif %}
 
   {% include "content_title.html" ignore missing %}
+  {% if content.slug == "resume" or content.slug == "resume-pt" %}
+  {% set is_resume_pt = content.slug == "resume-pt" %}
+  <div class="br-resume-downloads">
+    {% if is_resume_pt %}
+    <a href="{{ url_for(path='rodrigo-vieira-da-silva-resume-pt.pdf') }}" download="rodrigo-vieira-da-silva-curriculo.pdf" class="br-btn br-btn-primary">Baixar PDF ↓</a>
+    <a href="{{ url_for(path='rodrigo-vieira-da-silva-resume-pt.md') }}" download="rodrigo-vieira-da-silva-curriculo.md" class="br-btn br-btn-ghost">Baixar .md ↓</a>
+    {% else %}
+    <a href="{{ url_for(path='rodrigo-vieira-da-silva-resume-en.pdf') }}" download="rodrigo-vieira-da-silva-resume.pdf" class="br-btn br-btn-primary">Download PDF ↓</a>
+    <a href="{{ url_for(path='rodrigo-vieira-da-silva-resume-en.md') }}" download="rodrigo-vieira-da-silva-resume.md" class="br-btn br-btn-ghost">Download .md ↓</a>
+    {% endif %}
+  </div>
+  {% endif %}
   {% if content.slug == "about" or content.slug == "about-pt" %}
   {% set is_about_pt = content.slug == "about-pt" %}
   <div class="br-about-identity">

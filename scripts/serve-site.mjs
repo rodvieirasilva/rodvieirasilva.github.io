@@ -14,6 +14,8 @@ const MIME_TYPES = {
   ".json": "application/json; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".pdf": "application/pdf",
   ".xml": "application/xml; charset=utf-8",
   ".rss": "application/rss+xml; charset=utf-8",
   ".svg": "image/svg+xml",
