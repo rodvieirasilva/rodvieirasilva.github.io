@@ -122,7 +122,7 @@ test("renders homepage, toggles theme & EN/PT-BR language, searches index, and n
     await page.click('#br-nav-tabs a[data-tab-key="posts"]');
     await page.waitForURL("**/posts.html");
     const visibleEnPosts = await page.locator(".br-post-row:visible").count();
-    assert.equal(visibleEnPosts, 2, `Expected 2 visible EN blog posts (no projects or PT duplicates), got ${visibleEnPosts}`);
+    assert.equal(visibleEnPosts, 3, `Expected 3 visible EN blog posts (no projects or PT duplicates), got ${visibleEnPosts}`);
     const projectLinksInPosts = await page.locator('.br-post-row a[href*="projects-"]').count();
     assert.equal(projectLinksInPosts, 0, "Expected zero project links in Posts page");
 
