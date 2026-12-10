@@ -24,15 +24,23 @@ It is exactly what a 2010 desktop project looked like: no package manager, binar
 
 ## The Screens
 
+![Main menu of the video rental system](/static/posts/xdevolution/menu.jpg)
+
+*Main menu - the hub of the rental system.*
+
 ![Splash screen sliding across the desktop](/static/posts/xdevolution/splash.gif)
 
 *The splash screen animation, reconstructed from the original image asset and the 12 px timer step in the code - the 2010 WinForms app cannot run here, so this is not a screen recording.*
 
-![Main menu of the video rental system](/static/posts/xdevolution/menu.jpg)
 ![Movie registration screen with automatic data capture](/static/posts/xdevolution/filmes.jpg)
+
+*Movie registration: the form that filled itself in from a movie page.*
+
 ![Customer registration screen](/static/posts/xdevolution/clientes.jpg)
 
-*Screenshots extracted from the original TCC document.*
+*Customer registration - with webcam capture for the photo.*
+
+*All screenshots extracted from the original TCC document.*
 
 ## The Hardest Part: Capturing Page Encoding
 

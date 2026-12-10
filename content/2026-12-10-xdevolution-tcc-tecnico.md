@@ -25,15 +25,23 @@ O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desk
 
 ## As Telas
 
+![Menu principal do sistema de vídeo locadora](/static/posts/xdevolution/menu.jpg)
+
+*Menu principal - o centro do sistema de locação.*
+
 ![Tela de splash deslizando pela área de trabalho](/static/posts/xdevolution/splash.gif)
 
 *A animação da splash, reconstruída a partir da imagem original e do passo de 12 px por tick do código - o app WinForms de 2010 não roda aqui, então isto não é uma gravação de tela.*
 
-![Menu principal do sistema de vídeo locadora](/static/posts/xdevolution/menu.jpg)
 ![Tela de cadastro de filmes com captura automática de dados](/static/posts/xdevolution/filmes.jpg)
+
+*Cadastro de filmes: o formulário que se preenchia sozinho a partir da página do filme.*
+
 ![Tela de cadastro de clientes](/static/posts/xdevolution/clientes.jpg)
 
-*Capturas extraídas do documento original do TCC.*
+*Cadastro de clientes - com captura por webcam para a foto.*
+
+*Todas as capturas extraídas do documento original do TCC.*
 
 ## A Parte Mais Difícil: Capturar o Encoding das Páginas
 
