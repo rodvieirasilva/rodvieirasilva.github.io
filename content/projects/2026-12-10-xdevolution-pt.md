@@ -9,7 +9,7 @@ description: Sistema de controle de vídeo locadora em C#/.NET 3.5 e SQL Server 
 extra:
   language: C#
   repo_url: https://github.com/rodvieirasilva/xdevolution
-  image: static/projects/xdevolution.jpg
+  image: static/projects/xdevolution.png
   technologies: ["C#", ".NET Framework 3.5", "WinForms", "WPF", "SQL Server"]
   featured: false
 ---

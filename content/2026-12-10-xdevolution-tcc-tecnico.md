@@ -25,6 +25,8 @@ O XDEvolution (*Sistema de Controle de Vídeo Locadora*) é uma aplicação desk
 
 ## As Telas
 
+![Tela de splash do XDEvolution sobre fundo escuro](/static/posts/xdevolution/cover.png)
+
 ![Menu principal do sistema de vídeo locadora](/static/posts/xdevolution/menu.jpg)
 
 *Menu principal - o centro do sistema de locação.*

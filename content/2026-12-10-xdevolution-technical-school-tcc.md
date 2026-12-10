@@ -24,6 +24,8 @@ It is exactly what a 2010 desktop project looked like: no package manager, binar
 
 ## The Screens
 
+![XDEvolution splash screen over a dark background](/static/posts/xdevolution/cover.png)
+
 ![Main menu of the video rental system](/static/posts/xdevolution/menu.jpg)
 
 *Main menu - the hub of the rental system.*
