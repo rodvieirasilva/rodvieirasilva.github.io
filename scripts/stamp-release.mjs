@@ -21,20 +21,29 @@ const commit = git(["rev-parse", "--short", "HEAD"], "local");
 const fullCommit = git(["rev-parse", "HEAD"], "");
 const timestamp = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 
+// Marmite's template preprocessor rewrites `.<digit>` (e.g. `v1.0.0` -> `v1[0].0`)
+// across raw template text. Splitting dots into Tera string concatenations avoids it.
+const teraSafe = (s) => `{{ "${s.replaceAll('"', '\\"').replaceAll(".", '" ~ "." ~ "')}" }}`;
+
+const safeTag = teraSafe(tag);
+const safeCommit = teraSafe(commit);
+const safeFullCommit = teraSafe(fullCommit);
+const safeTimestamp = teraSafe(timestamp);
+
 const tagHtml = tag.startsWith("v") && !tag.endsWith("-dev")
-  ? `<a href="${REPO_URL}/releases/tag/${tag}" target="_blank" rel="noopener">${tag}</a>`
-  : `<span>${tag}</span>`;
+  ? `<a href="${REPO_URL}/releases/tag/${safeTag}" target="_blank" rel="noopener">${safeTag}</a>`
+  : `<span>${safeTag}</span>`;
 
 const commitHtml = fullCommit
-  ? `<a href="${REPO_URL}/commit/${fullCommit}" target="_blank" rel="noopener">${commit}</a>`
-  : `<span>${commit}</span>`;
+  ? `<a href="${REPO_URL}/commit/${safeFullCommit}" target="_blank" rel="noopener">${safeCommit}</a>`
+  : `<span>${safeCommit}</span>`;
 
-const html = `<div class="br-build-meta" data-release-tag="${tag}" data-release-commit="${commit}" data-release-timestamp="${timestamp}">
+const html = `<div class="br-build-meta" data-release-tag="${safeTag}" data-release-commit="${safeCommit}" data-release-timestamp="${safeTimestamp}">
   <span>Release ${tagHtml}</span>
   <span aria-hidden="true">·</span>
   <span>Commit ${commitHtml}</span>
   <span aria-hidden="true">·</span>
-  <time datetime="${timestamp}">${timestamp}</time>
+  <time datetime="${safeTimestamp}">${safeTimestamp}</time>
 </div>
 `;
 
