@@ -171,6 +171,26 @@
         tab.classList.add("is-active");
       }
     });
+
+    // Reveal the human behind the robot avatar on scroll or tap (hover handled via CSS)
+    var aboutIdentity = document.querySelector(".br-about-identity");
+    if (aboutIdentity) {
+      var manualToggle = false;
+      var syncAboutReveal = function () {
+        if (manualToggle) return;
+        aboutIdentity.classList.toggle("is-revealed", window.scrollY > 24);
+      };
+      window.addEventListener("scroll", syncAboutReveal, { passive: true });
+      syncAboutReveal();
+
+      var aboutAvatars = aboutIdentity.querySelector(".br-about-avatars");
+      if (aboutAvatars) {
+        aboutAvatars.addEventListener("click", function () {
+          manualToggle = true;
+          aboutIdentity.classList.toggle("is-revealed");
+        });
+      }
+    }
   }
 
   if (document.readyState === "loading") {
