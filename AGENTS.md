@@ -74,7 +74,72 @@ Keep the site tightly interconnected so readers, search engines, and LLMs can na
 
 ---
 
-## 5. Verification & Release Workflow
+## 5. Playbook: Creating a New Post or Project
+
+### Creating a New Blog Post (`stream: posts`)
+
+1. **Create paired EN and PT-BR files** in `content/`:
+   - EN: `content/YYYY-MM-DD-<en-slug>.md`
+   - PT-BR: `content/YYYY-MM-DD-<pt-slug>.md`
+2. **Required frontmatter:**
+   ```yaml
+   ---
+   language: en          # or pt
+   stream: posts
+   title: "Post Title"
+   slug: my-post-slug    # Marmite generates posts-my-post-slug.html
+   date: YYYY-MM-DD
+   translates: posts-my-en-slug  # PT-BR file only (include the `posts-` prefix)
+   tags: rust, linux, cloud
+   description: Concise 1–2 sentence summary for cards, search snippets, and SEO.
+   ---
+   ```
+3. **Cross-link before finishing:**
+   - Link to related older posts (`posts-<slug>.html`) and relevant projects (`projects-<slug>.html` / `projects-<slug>-pt.html`) matching the post's language.
+   - Add a reciprocal link in the related project write-up or in `about.md` / `about-pt.md` when relevant.
+4. **Quality & verification:**
+   - Keep PT-BR idiomatic (no literal English calques) and never expose private data.
+   - Run `mise run test && mise run gitleaks` (verifies `--check-internal-links true`, search index, E2E, WCAG 2.1 AA, and 0 secrets).
+
+### Creating a New Project (`stream: projects`)
+
+1. **Create paired EN and PT-BR files** in `content/projects/`:
+   - EN: `content/projects/YYYY-MM-DD-<slug>.md`
+   - PT-BR: `content/projects/YYYY-MM-DD-<slug>-pt.md`
+2. **Add a preview screenshot** (when available) under `static/projects/<slug>.png`.
+3. **Required frontmatter:**
+   ```yaml
+   ---
+   title: Project Name
+   slug: my-project          # PT-BR: my-project-pt -> projects-my-project-pt.html
+   date: YYYY-MM-DD
+   language: en              # or pt
+   translates: projects-my-project  # PT-BR file only
+   tags: rust, cli, linux
+   description: Concise summary (avoid unescaped quotes).
+   extra:
+     language: Rust
+     repo_url: https://github.com/rodvieirasilva/my-project
+     home_url: https://example.com   # optional
+     image: static/projects/my-project.png  # optional
+     technologies: ["Rust", "SQLite", "Playwright"]
+     badge: "1,000+ users"           # optional highlight pill
+     featured: false                 # true only for the top 6 Home projects
+   ---
+   ```
+4. **Maintain featured & pagination priority:**
+   - Home must keep **exactly 6** `featured: true` projects in descending `date` order.
+   - If the new project is **not** featured, set its `date` earlier than the 6th featured project so `/projects.html` continues to lead with the 6 featured projects.
+   - If promoting a new project into the top 6 featured slots, demote one existing featured project (`featured: false`), update the top-6 order assertion in `tests/e2e/site.spec.mjs`, and regenerate `docs/screenshot.png` & `docs/demo.gif` via `mise run media`.
+5. **Cross-link & SEO:**
+   - Link the new project from `content/resume.md` / `content/resume-pt.md` (Open-Source Contributions or relevant section) and `content/about.md` / `content/about-pt.md` if applicable.
+   - Link any related blog post (`posts-<slug>.html`) from a `## Related Post` / `## Artigo Relacionado` section.
+   - Add major/featured projects to `seo/llms.txt`.
+6. **Verify:** Run `mise run test && mise run gitleaks`.
+
+---
+
+## 6. Verification & Release Workflow
 
 Before committing or cutting a release (see `RELEASE.md` for full details):
 
