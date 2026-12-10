@@ -26,6 +26,7 @@ extra:
 - **Page encoding capture:** a 500+ line `EncodingTools` utility built on the Windows `IMultiLanguage` COM API to detect the code page of downloaded pages, convert them to UTF-8, and decode HTML entities - a genuinely hard problem in 2010 that I reused in later jobs.
 - **A written test routine:** CRUD flows, foreign-key deletion cases, permission checks, and capacity tests (10,000 movies with images), with the measured load times recorded.
 - **Real engineering artifacts:** requirements, DFD, DER, data dictionary and a schedule in the TCC document, specified with an actual client (Master DVD).
+- **Webcam capture in 2010:** customer, dependent and user photos - and movie covers - captured straight from the camera in the registration forms, with a file picker as fallback.
 - **Preserved history, sanitized:** the original SVN commits were rescued from Assembla and rewritten to remove database credentials and build artifacts before publication.
 
 ## Related Post

@@ -50,7 +50,7 @@ Olhando com os olhos de 2026, algumas escolhas eram melhores do que um trabalho 
 - **Uma rotina de testes registrada:** o `Rotina Testes.txt` lista cada fluxo de CRUD, cada caso de exclusão com chave estrangeira, checagens de permissão e até testes de capacidade - 10.000 filmes com imagens, 5.000 filmes com 1.000 imagens - com os tempos de carga medidos (e as falhas anotadas com honestidade).
 - **Documentação de engenharia completa:** o documento do TCC traz requisitos funcionais e não funcionais, DFD, DER, dicionário de dados por entidade, cronograma e especificação de telas.
 - **Um cliente de verdade:** o sistema foi especificado junto com o dono da Master DVD, uma vídeo locadora familiar, depois de entrevistas e observação do processo manual que ele substituiu.
-- **A stack de 2010, bem usada:** Extreme Programming como processo, DataSets tipados, um componente WPF para thumbnails, Crystal Reports para a notinha de locação e rankings, captura por webcam para as capas dos filmes e um detector de encoding em nível de COM.
+- **A stack de 2010, bem usada:** Extreme Programming como processo, DataSets tipados, um componente WPF para thumbnails, Crystal Reports para a notinha de locação e rankings, captura por webcam para fotos de clientes e capas de filmes, e um detector de encoding em nível de COM.
 
 ## Publicando em 2026
 

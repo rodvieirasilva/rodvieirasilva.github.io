@@ -49,7 +49,7 @@ Looking at it with 2026 eyes, some choices were better than a 2010 school projec
 - **A written test routine:** `Rotina Testes.txt` lists every CRUD flow, every foreign-key deletion case, permission checks, and even capacity tests - 10,000 movies with images, 5,000 movies with 1,000 images - with the measured load times recorded (and the failures noted honestly).
 - **Full engineering documentation:** the TCC document has functional and non-functional requirements, DFD, DER, a data dictionary per entity, a schedule, and a UI specification.
 - **A real client:** it was specified together with the owner of Master DVD, a family video rental store, after interviews and observation of the manual process it replaced.
-- **The 2010 stack, used well:** Extreme Programming as the process, typed DataSets, a WPF component for thumbnails, Crystal Reports for the rental receipts and rankings, webcam capture for movie covers, and a COM-level encoding detector.
+- **The 2010 stack, used well:** Extreme Programming as the process, typed DataSets, a WPF component for thumbnails, Crystal Reports for the rental receipts and rankings, webcam capture for customer photos and movie covers, and a COM-level encoding detector.
 
 ## Publishing It in 2026
 
