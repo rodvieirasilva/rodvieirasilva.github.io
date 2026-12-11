@@ -32,7 +32,7 @@ Every piece of content must be maintained as a paired **English (`en`)** and **B
 - **Projects (`stream: projects` → `/projects.html`, `/projects.rss`):**
   - Stored in `content/projects/YYYY-MM-DD-<slug>.md` (EN) and `content/projects/YYYY-MM-DD-<slug>-pt.md` (PT-BR).
   - Home displays **exactly 6** `featured: true` projects in descending `date` order.
-  - `/projects.html` displays **9 items per page** (`pagination: 18` in `marmite.yaml`, i.e., 9 EN + 9 PT-BR), starting with the 6 featured projects in the same priority order.
+  - `/projects.html` displays **9 items per page** (`pagination: 18` in `marmite.yaml`, i.e., 9 EN + 9 PT-BR), starting with the 6 featured projects in the same priority order. A project only enters that top-6 when `featured: true` is set in its frontmatter - non-featured projects are listed after them.
 - **Static Pages:**
   - `content/resume.md` & `content/resume-pt.md`
   - `content/about.md` & `content/about-pt.md`

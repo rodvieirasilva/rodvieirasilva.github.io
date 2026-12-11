@@ -176,7 +176,9 @@
     <p class="br-page-lead" data-lang-block="pt">Cada projeto tem uma página dedicada com detalhes técnicos e links diretos para o site e o repositório no GitHub.</p>
 
     <div class="br-project-grid br-project-grid-page">
-        {% for project in content_list %}
+        {# featured projects first (descending date), then the rest #}
+                {% for project in content_list %}
+        {% if project.extra.featured %}
         <article class="br-project-card" data-item-lang="{% if project.language == 'pt' %}pt{% else %}en{% endif %}">
             {% if project.extra.image %}
             <a class="br-project-thumb" href="{{ url_for(path=project.slug ~ '.html') }}">
@@ -220,6 +222,56 @@
                 </div>
             </div>
         </article>
+        
+        {% endif %}
+        {% endfor %}
+        {% for project in content_list %}
+        {% if not project.extra.featured %}
+        <article class="br-project-card" data-item-lang="{% if project.language == 'pt' %}pt{% else %}en{% endif %}">
+            {% if project.extra.image %}
+            <a class="br-project-thumb" href="{{ url_for(path=project.slug ~ '.html') }}">
+                <img src="{{ url_for(path=project.extra.image) }}" alt="{{ project.title }}" loading="lazy" />
+            </a>
+            {% endif %}
+            <div class="br-project-card-body">
+                <div class="br-project-top">
+                    <a class="br-project-name" href="{{ url_for(path=project.slug ~ '.html') }}">{{ project.title }}</a>
+                    <div class="br-project-badges">
+                        {% if project.extra.badge %}
+                        <span class="br-pill br-badge-highlight">{{ project.extra.badge }}</span>
+                        {% endif %}
+                        {% if project.extra.language %}
+                        <span class="br-pill">{{ project.extra.language }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <p>{{ project.description | replace(from='\"', to="'") | replace(from='"', to="") }}</p>
+                {% if project.extra.technologies %}
+                <div class="br-tech-list">
+                    {% for tech in project.extra.technologies %}
+                    <span class="br-tech-pill">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="br-project-actions">
+                    <a class="br-card-link br-card-link-primary" href="{{ url_for(path=project.slug ~ '.html') }}">
+                        {% if project.language == "pt" %}Ler post →{% else %}Read post →{% endif %}
+                    </a>
+                    <div class="br-project-ext-links">
+                        {% if project.extra.home_url %}
+                        <a class="br-card-link" href="{{ project.extra.home_url }}" target="_blank" rel="noopener">
+                            {% if project.language == "pt" %}Página ↗{% else %}Project Home ↗{% endif %}
+                        </a>
+                        {% endif %}
+                        {% if project.extra.repo_url %}
+                        <a class="br-card-link" href="{{ project.extra.repo_url }}" target="_blank" rel="noopener">GitHub ↗</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </article>
+        
+        {% endif %}
         {% endfor %}
     </div>
 
