@@ -8,6 +8,11 @@
 <meta property="og:description" content="{% if content.description %}{{ content.description | replace(from='"', to="") | truncate(length=160, end="...") }}{% else %}{{ site.tagline }}{% endif %}">
 <meta property="og:image" content="{% if content.card_image %}{{ url_for(path=content.card_image, abs=true) }}{% elif content.extra and content.extra.image %}{{ url_for(path=content.extra.image, abs=true) }}{% else %}{{ url_for(path='static/og-card.png', abs=true) }}{% endif %}">
 <meta property="og:image:alt" content="{{ content.title }}">
+{% if not content.card_image and content.extra and content.extra.image and (content.extra.image | replace(from='static/posts/covers/', to='') != content.extra.image) %}
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endif %}
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="{% if content.language == 'pt' %}pt_BR{% else %}en_US{% endif %}">
@@ -20,6 +25,9 @@
 {% if content.date %}
 <meta property="article:published_time" content="{{ content.date | date(format='%+') }}">
 {% endif %}
+{% for tag in content.tags %}
+<meta property="article:tag" content="{{ tag }}">
+{% endfor %}
 {% if site.url and content.authors %}
 <meta property="article:author" content="{{ url_for(path='author-' ~ content.authors[0] ~ '.html', abs=true) }}">
 {% endif %}
