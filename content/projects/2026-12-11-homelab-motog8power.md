@@ -1,0 +1,29 @@
+---
+title: "HomeLab: Moto G8 Power Home Server"
+slug: homelab-motog8power
+date: 2026-12-11
+tags: homelab, android, termux, magisk, dns, adguard-home, caddy, rust, mcp
+description: A rooted Moto G8 Power running as the always-on homelab server - AdGuard Home DNS and DHCP, Caddy reverse proxy, SSH, and WhatsApp/Telegram APIs - all deployed as code.
+extra:
+  language: Shell
+  repo_url: https://github.com/rodvieirasilva/setup-motg8power
+  technologies: ["Android", "Magisk", "Termux", "AdGuard Home", "Caddy", "Rust", "waxum", "MCP"]
+  featured: false
+---
+
+The homelab's always-on services moved from a DragonBoard (Debian + Technitium DNS) to a rooted **Moto G8 Power** (`moto g(8) power`, `sofiar`, Android 11, Magisk + Termux). The phone now handles DNS, DHCP, the reverse proxy, SSH access and the messaging APIs, while the Ryzen machine keeps running the heavy Docker workloads.
+
+What runs on it:
+
+- **AdGuard Home** on port 53 - DoH upstreams, DNSSEC, local rewrites for the homelab zones, plus the DHCP server (the router's DHCP was retired without any device changing IP)
+- **Caddy** on 80/443 with an internal CA - `dns.home.arpa`, `caddy.home.arpa`, `proxy.home.arpa`, `waha.home.arpa`, `telegram.home.arpa`
+- **SSH** - a root sshd from `/data/adb` (works before unlock) and Termux's sshd on 8022, key and password auth
+- **waxum** - the Rust WhatsApp API gateway, cross-compiled for Android (static musl via Zig, and the Android NDK)
+- **telegram-mcp** - a Telegram MCP server for coding agents
+- A fixed adb port (`5555`), Magisk boot scripts, and a reversible debloat of Motorola/Google apps
+
+Everything is reproducible from the [setup-motg8power](https://github.com/rodvieirasilva/setup-motg8power) repository: install, configure, check and test scripts plus the documentation.
+
+## Related Post
+
+- [From DragonBoard to Moto G8 Power: A New Home for the Homelab](posts-homelab-from-dragonboard-to-motog8power.html)

@@ -1,0 +1,31 @@
+---
+title: "HomeLab: Servidor Doméstico Moto G8 Power"
+slug: homelab-motog8power-pt
+date: 2026-12-11
+language: pt
+translates: projects-homelab-motog8power
+tags: homelab, android, termux, magisk, dns, adguard-home, caddy, rust, mcp
+description: Um Moto G8 Power rooteado como servidor doméstico sempre ligado - AdGuard Home para DNS e DHCP, proxy reverso Caddy, SSH e APIs de WhatsApp/Telegram - tudo implantado como código.
+extra:
+  language: Shell
+  repo_url: https://github.com/rodvieirasilva/setup-motg8power
+  technologies: ["Android", "Magisk", "Termux", "AdGuard Home", "Caddy", "Rust", "waxum", "MCP"]
+  featured: false
+---
+
+Os serviços sempre ligados do homelab saíram de um DragonBoard (Debian + Technitium DNS) para um **Moto G8 Power** rooteado (`moto g(8) power`, `sofiar`, Android 11, Magisk + Termux). O celular agora cuida do DNS, do DHCP, do proxy reverso, do acesso SSH e das APIs de mensageria, enquanto a máquina Ryzen continua rodando as cargas pesadas em Docker.
+
+O que roda nele:
+
+- **AdGuard Home** na porta 53 - upstreams DoH, DNSSEC, reescritas locais para as zonas do homelab, além do servidor DHCP (o DHCP do roteador foi aposentado sem nenhum aparelho trocar de IP)
+- **Caddy** nas portas 80/443 com CA interna - `dns.home.arpa`, `caddy.home.arpa`, `proxy.home.arpa`, `waha.home.arpa`, `telegram.home.arpa`
+- **SSH** - um sshd de root a partir de `/data/adb` (funciona antes do desbloqueio) e o sshd do Termux na 8022, com autenticação por chave e senha
+- **waxum** - o gateway de API do WhatsApp em Rust, compilado para Android (musl estático via Zig e Android NDK)
+- **telegram-mcp** - servidor MCP do Telegram para agentes de código
+- Porta adb fixa (`5555`), scripts de boot do Magisk e debloat reversível de apps da Motorola/Google
+
+Tudo é reproduzível a partir do repositório [setup-motg8power](https://github.com/rodvieirasilva/setup-motg8power): scripts de instalação, configuração, verificação e teste, além da documentação.
+
+## Post Relacionado
+
+- [Do DragonBoard ao Moto G8 Power: Uma Nova Casa para o Homelab](posts-homelab-do-dragonboard-ao-motog8power.html)
