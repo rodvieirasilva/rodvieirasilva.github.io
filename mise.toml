@@ -10,7 +10,7 @@ run = "npm install"
 
 [tasks.build]
 description = "Stamp release metadata, build the static site with Marmite, copy SEO files, and generate resume PDF/MD exports"
-run = "node scripts/stamp-release.mjs && marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/ && node scripts/generate-resume-exports.mjs"
+run = "node scripts/stamp-release.mjs && rm -rf site && marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/ && node scripts/generate-resume-exports.mjs"
 
 [tasks.dev]
 description = "Stamp release metadata, then build, watch, and serve locally with Marmite"
@@ -37,6 +37,11 @@ run = "gitleaks detect --source . --no-git --verbose"
 [tasks."lint:ci"]
 description = "Lint the GitHub Actions workflows with actionlint"
 run = "actionlint .github/workflows/*.yml"
+
+[tasks.covers]
+description = "Generate og covers for posts without images"
+depends = ["build"]
+run = "node scripts/generate-post-covers.mjs"
 
 [tasks.screenshot]
 description = "Generate homepage screenshot in docs/screenshot.png"

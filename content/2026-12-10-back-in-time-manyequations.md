@@ -4,6 +4,8 @@ stream: posts
 title: "Back in Time: Many Equations (2011 → 2020)"
 slug: back-in-time-manyequations
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-back-in-time-manyequations.png
 tags: history, android, angular, firebase, retro
 description: From a 2011 Eclipse/Java Android app built as a class assignment to an Angular 10 and Firebase 7 web app in 2020 - the first versions of Many Equations, before the 2026 React rewrite.
 ---

@@ -4,6 +4,8 @@ stream: posts
 title: "Resgatando Meus Projetos Antigos do Assembla: Dumps SVN, Conversão para Git e Uma Década de Projetos Paralelos"
 slug: resgatando-projetos-antigos-assembla
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-resgatando-projetos-antigos-assembla.png
 translates: posts-rescuing-old-assembla-projects
 tags: svn, git, backup, assembla, migration
 description: Como arquivei uma conta inteira do Assembla - 15 repositórios Subversion, 603 revisões e 2,2 GB de dumps - e converti tudo para Git sem perder um único commit.

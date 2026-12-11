@@ -4,6 +4,8 @@ stream: posts
 title: "Aquisição em Projetos de TI: O Processo Decisório em Startups sob Restrição Orçamentária (TCC do MBA)"
 slug: aquisicao-projetos-ti-startups-restricao-orcamentaria
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-aquisicao-projetos-ti-startups-restricao-orcamentaria.png
 translates: posts-it-project-procurement-startups-budget-constraints
 tags: project-management, finops, cloud, architecture, mba, usp-esalq
 description: Resumo do meu TCC no MBA em Gestão de Projetos pela USP/Esalq sobre aquisição de infraestrutura em nuvem em startups sob restrição orçamentária — unindo análise make-or-buy, matriz multicritério, gestão de riscos e a proposição preliminar do modelo MEAD.

@@ -4,6 +4,8 @@ stream: posts
 title: "Voltando no Tempo: WhatsHide (2016)"
 slug: voltando-no-tempo-whatshide
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-voltando-no-tempo-whatshide.png
 translates: posts-back-in-time-whatshide
 tags: history, chrome-extension, retro, javascript
 description: Um olhar sobre o primeiro commit do WhatsHide - uma extensão Chrome Manifest V2 de 2016 feita com jQuery e AngularJS, um laço de polling agressivo e um popup que funciona como cápsula do tempo daquela época.

@@ -4,6 +4,8 @@ stream: posts
 title: "Back in Time: WhatsHide (2016)"
 slug: back-in-time-whatshide
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-back-in-time-whatshide.png
 tags: history, chrome-extension, retro, javascript
 description: A look at the very first commit of WhatsHide - a 2016 Manifest V2 Chrome extension built with jQuery and AngularJS, a tight polling loop, and a popup that works as a time capsule of that era.
 ---

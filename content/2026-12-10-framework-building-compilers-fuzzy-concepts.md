@@ -4,6 +4,8 @@ stream: posts
 title: "Framework for Building Compilers with Fuzzy Concepts (Computer Engineering Thesis)"
 slug: framework-building-compilers-fuzzy-concepts
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-framework-building-compilers-fuzzy-concepts.png
 tags: compilers, fuzzy-logic, csharp, automata, facens, ai
 description: Summary of my B.S. in Computer Engineering thesis at FACENS (2015) — combining Fuzzy Finite Automata, Fuzzy Regex, modified LR(1) and CYK parsers in a C# framework that tolerates and recovers from lexical and syntactic errors.
 ---

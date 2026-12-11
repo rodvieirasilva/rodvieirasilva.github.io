@@ -4,6 +4,8 @@ stream: posts
 title: "Building ai-utils: Technology-Agnostic Engineering Checklists for AI Coding Agents"
 slug: ai-utils-engineering-checklists
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-ai-utils-engineering-checklists.png
 tags: ai, agents, checklists, mise, gitleaks, mcp
 description: How I started ai-utils to codify repeatable, stack-independent engineering checklists for Frontend, Backend, CLI, TUI, and Desktop projects — ready for both human engineers and AI coding agents.
 ---

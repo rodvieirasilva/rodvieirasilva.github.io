@@ -4,6 +4,8 @@ stream: posts
 title: "Rescuing My Old Assembla Projects: SVN Dumps, Git Conversion and a Decade of Side Projects"
 slug: rescuing-old-assembla-projects
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-rescuing-old-assembla-projects.png
 tags: svn, git, backup, assembla, migration
 description: How I archived an entire Assembla account - 15 Subversion repositories, 603 revisions and 2.2 GB of dumps - and converted everything into Git without losing a single commit.
 ---

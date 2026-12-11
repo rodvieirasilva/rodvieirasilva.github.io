@@ -4,6 +4,8 @@ stream: posts
 title: "Customizing Every Screen on Omarchy 4.6: Boot, Login, Shutdown & Monitor Toggles"
 slug: omarchy-4-6-customizing-every-screen
 date: 2026-12-09
+extra:
+  image: static/posts/covers/posts-omarchy-4-6-customizing-every-screen.png
 tags: omarchy, linux, hyprland, quickshell, dotfiles
 description: Engineering notes from upgrading an ASUS K501UX to Omarchy 4.6 — overcoming initramfs Quickshell hooks, QML symlink traps, shutdown covers, and cloning the top-bar monitor plugin, now open-sourced in setup-asus.
 ---

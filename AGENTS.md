@@ -69,7 +69,12 @@ Keep the site tightly interconnected so readers, search engines, and LLMs can na
 - **Do not put SEO root files in `static/`:** Marmite overwrites `site/robots.txt` and `site/favicon.ico`. Keep them in `seo/` — `mise run build` copies `seo/*` into `site/` after Marmite runs.
 - **Marmite dot-digit preprocessor bug:** Marmite rewrites `.<digit>` (e.g., `v1.0.0` → `v1[0].0`) in raw template text. `scripts/stamp-release.mjs` avoids this via Tera string concatenation (`{{ "v1" ~ "." ~ "0" ~ "." ~ "0" }}`).
 - **Tera engine limits:** `{% set %}` inside `{% if %}` is block-scoped (use `{% set_global %}` or inline expressions); `now()` and `| filter(...)` are not registered in Marmite's Tera build.
-- **Social previews & sharing:** every post renders a LinkedIn share button (`templates/content.html`). The preview text and image come from the Open Graph tags: `og:title` (post title + site name), `description`, and `og:image` (the first image in the post body, or `static/og-card.png` when the post has none). Include at least one image in a post for a rich preview. `tests/unit/site.test.mjs` asserts every post has an absolute `og:image`, an `og:title` and a description.
+- **Social previews & sharing:** every post renders a LinkedIn share button (`templates/content.html`). The preview text and image come from the Open Graph tags: `og:title` (post title + site name), `description`, and `og:image`. Marmite uses the first image in the post body; if the post has none, set `extra.image` in the frontmatter. Never leave a post without an image: the fallback is `static/og-card.png`, which contains the profile avatar and looks wrong when shared. To create a title cover for a post without images, run `mise run covers` (generates `static/posts/covers/posts-<slug>.png` with `scripts/generate-post-covers.mjs`) and add:
+  ```yaml
+  extra:
+    image: static/posts/covers/posts-<slug>.png
+  ```
+  `tests/unit/site.test.mjs` asserts every post has an absolute `og:image`, an `og:title` and a description. Twitter uses the same values through the `twitter:*` tags, and Facebook/LinkedIn read the Open Graph ones (`og:url`, `og:type`, `og:site_name`, `og:locale`, `article:published_time`, `article:author` are already emitted).
 - **Navigation order:** Header tabs must remain in exact order: `Home · Projects · Posts · Resume · About` (`Início · Projetos · Posts · Currículo · Sobre`), enforced by `tests/e2e/site.spec.mjs`.
 - **Footer:** Keep `Built with Marmite` (no "Blue Romantic" text in the footer) plus the auto-stamped release tag, commit SHA, and UTC timestamp (`templates/_build_info.html`, gitignored).
 
@@ -99,6 +104,7 @@ Keep the site tightly interconnected so readers, search engines, and LLMs can na
    - Link to related older posts (`posts-<slug>.html`) and relevant projects (`projects-<slug>.html` / `projects-<slug>-pt.html`) matching the post's language.
    - Add a reciprocal link in the related project write-up or in `about.md` / `about-pt.md` when relevant.
 4. **Quality & verification:**
+   - Give the post a social image: use an image in the body, or `mise run covers` + `extra.image` (see the social-preview note in section 4).
    - Keep PT-BR idiomatic (no literal English calques) and never expose private data.
    - Run `mise run test && mise run gitleaks` (verifies `--check-internal-links true`, search index, E2E, WCAG 2.1 AA, and 0 secrets).
 

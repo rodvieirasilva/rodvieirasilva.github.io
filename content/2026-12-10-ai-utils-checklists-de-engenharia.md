@@ -4,6 +4,8 @@ stream: posts
 title: "Construindo o ai-utils: Checklists de Engenharia Agnósticos de Tecnologia para Agentes de IA"
 slug: ai-utils-checklists-de-engenharia
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-ai-utils-checklists-de-engenharia.png
 translates: posts-ai-utils-engineering-checklists
 tags: ai, agents, checklists, mise, gitleaks, mcp
 description: Como iniciei o ai-utils para reunir checklists de engenharia repetíveis e independentes de stack para Frontend, Backend, CLI, TUI e Desktop — prontos para desenvolvedores e agentes de IA.

@@ -4,6 +4,8 @@ stream: posts
 title: "Rewriting Many Equations: From Angular 10 (2020) to React 19 and TanStack (2026)"
 slug: rewriting-many-equations-angular-to-react
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-rewriting-many-equations-angular-to-react.png
 tags: angular, react, typescript, firebase, vite
 description: Why I froze an Angular 10 and Firebase 7 equation app for six years, and how I rebuilt it in React 19, Vite, TanStack, Firebase 13 and Tailwind v4 without losing the legacy Firestore data model.
 ---

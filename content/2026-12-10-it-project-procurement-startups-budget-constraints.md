@@ -4,6 +4,8 @@ stream: posts
 title: "IT Project Procurement: Decision-Making in Startups Under Budget Constraints (MBA Thesis)"
 slug: it-project-procurement-startups-budget-constraints
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-it-project-procurement-startups-budget-constraints.png
 tags: project-management, finops, cloud, architecture, mba, usp-esalq
 description: Summary of my USP/Esalq MBA in Project Management thesis on cloud infrastructure procurement in budget-constrained startups — combining make-or-buy analysis, multicriteria decision matrices, risk registers, and the preliminary MEAD governance model.
 ---

@@ -3,6 +3,8 @@ title: Bem-vindo à Minha Nova Casa na Web
 slug: bem-vindo-ao-meu-novo-site
 stream: posts
 date: 2026-12-09
+extra:
+  image: static/posts/covers/posts-bem-vindo-ao-meu-novo-site.png
 language: pt
 translates: posts-welcome-to-my-new-home-on-the-web
 tags: meta, marmite, web, mise, playwright

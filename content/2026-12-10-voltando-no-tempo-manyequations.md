@@ -4,6 +4,8 @@ stream: posts
 title: "Voltando no Tempo: Many Equations (2011 → 2020)"
 slug: voltando-no-tempo-manyequations
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-voltando-no-tempo-manyequations.png
 translates: posts-back-in-time-manyequations
 tags: history, android, angular, firebase, retro
 description: De um app Android em Eclipse/Java de 2011 feito como atividade de aula a um app web Angular 10 e Firebase 7 em 2020 - as primeiras versões do Many Equations, antes da reescrita em React de 2026.

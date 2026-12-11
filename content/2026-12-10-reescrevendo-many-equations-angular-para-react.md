@@ -4,6 +4,8 @@ stream: posts
 title: "Reescrevendo o Many Equations: do Angular 10 (2020) ao React 19 + TanStack (2026)"
 slug: reescrevendo-many-equations-angular-para-react
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-reescrevendo-many-equations-angular-para-react.png
 translates: posts-rewriting-many-equations-angular-to-react
 tags: angular, react, typescript, firebase, vite
 description: Por que deixei um app de equações em Angular 10 e Firebase 7 parado por seis anos, e como o reconstruí em React 19, Vite, TanStack, Firebase 13 e Tailwind v4 sem perder o modelo de dados legado do Firestore.

@@ -4,6 +4,8 @@ stream: posts
 title: "Framework para Construção de Compiladores com Conceitos Fuzzy (TCC de Engenharia da Computação)"
 slug: framework-construcao-compiladores-conceitos-fuzzy
 date: 2026-12-10
+extra:
+  image: static/posts/covers/posts-framework-construcao-compiladores-conceitos-fuzzy.png
 translates: posts-framework-building-compilers-fuzzy-concepts
 tags: compilers, fuzzy-logic, csharp, automata, facens, ai
 description: Resumo do meu TCC de Engenharia da Computação na FACENS (2015) — unindo Autômatos Finitos Nebulosos, REGEX Fuzzy e analisadores LR(1) modificado e CYK em um framework C# capaz de tolerar e recuperar erros léxicos e sintáticos.
