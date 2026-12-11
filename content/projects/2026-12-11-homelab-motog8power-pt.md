@@ -13,7 +13,7 @@ extra:
   featured: false
 ---
 
-Os serviços sempre ligados do homelab saíram de um DragonBoard (Debian + Technitium DNS) para um **Moto G8 Power** rooteado (`moto g(8) power`, `sofiar`, Android 11, Magisk + Termux). O celular agora cuida do DNS, do DHCP, do proxy reverso, do acesso SSH e das APIs de mensageria, enquanto a máquina Ryzen continua rodando as cargas pesadas em Docker.
+Um **Moto G8 Power** rooteado (`moto g(8) power`, `sofiar`, Android 11, Magisk + Termux) rodando como o servidor doméstico sempre ligado do homelab. O celular cuida do DNS, do DHCP, do proxy reverso, do acesso SSH e das APIs de mensageria, enquanto a máquina Ryzen continua rodando as cargas pesadas em Docker.
 
 O que roda nele:
 

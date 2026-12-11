@@ -11,7 +11,7 @@ extra:
   featured: false
 ---
 
-The homelab's always-on services moved from a DragonBoard (Debian + Technitium DNS) to a rooted **Moto G8 Power** (`moto g(8) power`, `sofiar`, Android 11, Magisk + Termux). The phone now handles DNS, DHCP, the reverse proxy, SSH access and the messaging APIs, while the Ryzen machine keeps running the heavy Docker workloads.
+A rooted **Moto G8 Power** (`moto g(8) power`, `sofiar`, Android 11, Magisk + Termux) running as the always-on homelab server. The phone handles DNS, DHCP, the reverse proxy, SSH access and the messaging APIs, while the Ryzen machine keeps running the heavy Docker workloads.
 
 What runs on it:
 
