@@ -8,6 +8,8 @@ tags: chrome-extension, typescript, javascript, vite, testing
 description: How a 2016 WhatsApp Web helper built with jQuery and AngularJS became a dependency-free Manifest V3 extension in TypeScript with Vite, Vitest coverage, Playwright accessibility tests, and an automated Chrome Web Store release pipeline.
 ---
 
+![WhatsHide logo over a dark background](/static/posts/whatshide/cover.png)
+
 A Chrome extension that hides WhatsApp Web chats sounds like a weekend project, and in December 2016 that is exactly what WhatsHide was: a `manifest.json`, a copy of [jQuery](https://jquery.com/), a copy of [AngularJS](https://docs.angularjs.org/), and a popup with a checkbox list. Ten years later it is a Manifest V3 extension with 1,000+ users on the [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), zero runtime dependencies, and a release pipeline that uploads and publishes new versions through the Chrome Web Store API v2.
 
 This post tells the modernization story at a high level. The [WhatsHide project page](projects-whatshide.html) has the deep technical details; here I want to explain how a decade-old extension gets from there to here.

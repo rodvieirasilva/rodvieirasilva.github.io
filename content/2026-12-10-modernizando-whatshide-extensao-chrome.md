@@ -9,6 +9,8 @@ tags: chrome-extension, typescript, javascript, vite, testing
 description: Como um plugin de WhatsApp Web de 2016 feito com jQuery e AngularJS virou uma extensão Manifest V3 sem dependências em tempo de execução, escrita em TypeScript com Vite, cobertura Vitest, testes de acessibilidade com Playwright e publicação automatizada na Chrome Web Store.
 ---
 
+![Logo do WhatsHide sobre fundo escuro](/static/posts/whatshide/cover.png)
+
 Uma extensão do Chrome para esconder conversas do WhatsApp Web parece projeto de fim de semana — e, em dezembro de 2016, o WhatsHide era exatamente isso: um `manifest.json`, uma cópia do [jQuery](https://jquery.com/), uma cópia do [AngularJS](https://docs.angularjs.org/) e um popup com uma lista de checkboxes. Dez anos depois, é uma extensão Manifest V3 com mais de 1.000 usuários na [Chrome Web Store](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews), nenhuma dependência em tempo de execução e uma esteira de release que envia e publica versões pela Chrome Web Store API v2.
 
 Este post conta a história da modernização em alto nível. A [página do projeto WhatsHide](projects-whatshide-pt.html) traz os detalhes técnicos; aqui quero explicar como uma extensão de uma década chega de lá até aqui.
