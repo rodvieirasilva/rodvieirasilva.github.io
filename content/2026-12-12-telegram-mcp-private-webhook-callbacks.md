@@ -57,7 +57,7 @@ Then came the comment that actually mattered:
 Yes. The pinned URL had the port, but the explicit `Host` header was set to just `host` - the hostname. So a request to `http://example.local:8080/` went out as:
 
 ```
-POST http://192.168.15.18:8080/...
+POST http://192.168.1.10:8080/...
 Host: example.local
 ```
 
@@ -77,15 +77,15 @@ Two tests were added: one asserting the `Host` header and pinned URL for a non-d
 
 ```mermaid
 sequenceDiagram
-    participant App as mymessages (phone)
+    participant App as mymessages
     participant TM as telegram-mcp
     participant DNS as DNS
     participant RX as Receiver :8080
-    App->>TM: register http://mymessages.home.arpa:8080/v1/webhook/telegram
-    TM->>TM: callback_url: scheme + address check
+    App->>TM: register callback
+    TM->>TM: validate scheme + address
     TM->>DNS: resolve mymessages.home.arpa
-    DNS-->>TM: 192.168.15.18
-    TM->>RX: POST http://192.168.15.18:8080/...<br/>Host: mymessages.home.arpa:8080
+    DNS-->>TM: 192.168.1.10
+    TM->>RX: POST (Host: mymessages.home.arpa:8080)
     RX-->>TM: 200 OK
     TM-->>App: event delivered
 ```

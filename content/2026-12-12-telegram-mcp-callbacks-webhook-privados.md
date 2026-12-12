@@ -58,7 +58,7 @@ Aí veio o comentário que realmente importou:
 Exato. A URL fixada tinha a porta, mas o cabeçalho `Host` explícito era só `host` - o nome. Então uma requisição para `http://example.local:8080/` saía assim:
 
 ```
-POST http://192.168.15.18:8080/...
+POST http://192.168.1.10:8080/...
 Host: example.local
 ```
 
@@ -78,15 +78,15 @@ Dois testes entraram: um verificando o cabeçalho `Host` e a URL fixada com port
 
 ```mermaid
 sequenceDiagram
-    participant App as mymessages (celular)
+    participant App as mymessages
     participant TM as telegram-mcp
     participant DNS as DNS
     participant RX as Receptor :8080
-    App->>TM: registra http://mymessages.home.arpa:8080/v1/webhook/telegram
-    TM->>TM: callback_url: esquema + endereço
+    App->>TM: registra callback
+    TM->>TM: valida esquema + endereço
     TM->>DNS: resolve mymessages.home.arpa
-    DNS-->>TM: 192.168.15.18
-    TM->>RX: POST http://192.168.15.18:8080/...<br/>Host: mymessages.home.arpa:8080
+    DNS-->>TM: 192.168.1.10
+    TM->>RX: POST (Host: mymessages.home.arpa:8080)
     RX-->>TM: 200 OK
     TM-->>App: evento entregue
 ```

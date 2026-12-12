@@ -1501,3 +1501,19 @@ body.show {
     padding: 0.08rem 0.4rem;
   }
 }
+
+/* Mermaid diagrams: fit the content column, scroll horizontally when narrow. */
+.mermaid-diagram {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mermaid-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 560px;
+  max-width: 100%;
+}
