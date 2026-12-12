@@ -109,6 +109,7 @@ Computer Engineer with over **<span data-years-since="2011">15</span> years of e
 - **[jdx/mise](https://github.com/jdx/mise)** — Added `shell` settings for Windows compatibility in `mise` tasks ([PR #2967](https://github.com/jdx/mise/pull/2967), merged).
 - **[nushell/nushell.github.io](https://github.com/nushell/nushell.github.io)** — Fixed `prepend` vs. `append` documentation in Nushell's Windows CMD migration guide ([PR #1614](https://github.com/nushell/nushell.github.io/pull/1614), merged).
 - **[omacom/omarchy-pkgs](https://github.com/omacom/omarchy-pkgs)** — Upstream Arch Linux / Omarchy package submission for [SoundThis](projects-soundthis.html) ([PR #2637](https://github.com/omacom/omarchy-pkgs/pull/2637)).
+- **[chigwell/telegram-mcp](https://github.com/chigwell/telegram-mcp)** — Opt-in private webhook callbacks (`TELEGRAM_ALLOW_PRIVATE_WEBHOOKS`), with non-default `Host` ports and IPv6 literals preserved ([PR #615](https://github.com/chigwell/telegram-mcp/pull/615), merged) · [post](posts-telegram-mcp-private-webhook-callbacks.html).
 - **Author & Maintainer** — [WhatsHide](projects-whatshide.html) (1,000+ Chrome Web Store users), [Many Equations](projects-manyequations.html), [UBack](projects-uback.html), [mymessages](projects-mymessages.html), [SoundThis](projects-soundthis.html), [phonecam](projects-phonecam.html), [ai-utils](projects-ai-utils.html), and [others](projects.html).
 
 ---
