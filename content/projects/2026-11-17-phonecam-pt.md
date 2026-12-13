@@ -42,3 +42,7 @@ Construir um pipeline confiável de câmera virtual no Linux — e provar que el
 
 5. **Baixo Consumo e Checagem de Segurança:**
    Benchmarks contínuos no CI garantem uso de memória RSS abaixo de 50 MB (~23 MB medidos com 0 KB de drift) e CPU abaixo de 35% (~1,2%), acompanhados de varredura de segredos com `Gitleaks` no `mise` e no GitHub Actions.
+
+## Artigo Relacionado
+
+- [PhoneCam: Transformando um Android em Webcam do Linux com Rust](posts-phonecam-webcam-virtual-rust.html)

@@ -19,3 +19,7 @@ Coleção bilíngue (**Português** e **Inglês**) de problemas autorais de algo
 
 - Contém enunciados completos, formato de entrada/saída, restrições, casos de teste de exemplo e soluções de referência.
 - Inclui problemas originais como **Estrela de Silva** (`estrela_silva` / `silva_star`).
+
+## Artigo Relacionado
+
+- [Escrevendo Problemas de Maratona: Silva Star e a Arte de um Enunciado Justo](posts-criando-problemas-de-maratona.html)

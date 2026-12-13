@@ -1,4 +1,5 @@
 ---
+language: en
 title: Programming Contest Problems
 slug: programming-contest-problems
 date: 2026-11-27
@@ -17,3 +18,7 @@ A bilingual (**English** and **Português**) collection of original algorithm an
 
 - Includes complete problem statements, input/output specifications, constraints, sample test cases, and reference solutions.
 - Features original problems such as **Silva Star** (`silva_star` / `estrela_silva`).
+
+## Related Post
+
+- [Authoring Programming Contest Problems: Silva Star and the Art of a Fair Statement](posts-authoring-programming-contest-problems.html)

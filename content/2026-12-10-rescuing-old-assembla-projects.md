@@ -51,6 +51,28 @@ One gotcha: Git cannot even `init` on an SMB network share without chmod/locking
 
 No project names, no file names - just a decade of side projects, safely out of a service I no longer depend on.
 
+## What the Archive Looks Like
+
+Everything lands in one folder, reused across runs:
+
+```
+backups/assembla/
+├── spaces.json                 # all spaces
+├── spaces/<space>/             # per-space metadata, repo URLs, tickets, documents
+├── svn/<space>.dump            # full SVN repository dumps
+├── git/<space>/                # converted Git repositories
+├── backup.log                  # appended run log
+└── SHA256SUMS                  # checksums of the dumps
+```
+
+Three design decisions are hidden in that tree. The API metadata is saved next to the code, so tickets and repository URLs survive even if a dump fails. The log is appended, never overwritten, so a second run tells you what changed. And the checksums are written at dump time, which means a corrupted download is detectable years later, when re-downloading is no longer an option.
+
+## What the API Could Not Give Me
+
+Two things never made it into the archive through the API: wiki pages and binary files. The Assembla API simply does not expose them, so they had to come from the UI's *Space Settings → Backup and Data Export*. It is the kind of gap you discover only when you try to restore something - which is exactly why the project keeps a note about it in the README.
+
+The same goes for credentials: the SVN server only accepts the account login, not the API keys, and `.env` (with the keys) is gitignored while `backups/` never leaves my own storage. A backup tool that leaks the thing it backs up would be a bad joke.
+
 ## What I Learned
 
 - A backup is only real if you have seen it restored. All 15 Git repositories pass `git fsck`.

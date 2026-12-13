@@ -47,7 +47,13 @@ O painel `omarchy.monitor` redesenhado no Omarchy 4.6 ficou mais limpo, mas remo
 2. A opção **"Disable display"** no menu de clique direito do mapa de layout, logo abaixo das opções de rotação.
 3. Um script auxiliar (`toggle-monitor.sh`) que delega a tela interna ao `omarchy-hyprland-monitor-internal toggle`, gerencia monitores externos pelos arquivos de estado em `~/.local/state/omarchy/toggles/hypr/` (preservando resolução, escala e posição ao reativar) e impede desativar o último monitor ativo.
 
-## 5. Ajustes do dia a dia e publicação segura
+## 5. Tela de bloqueio e protetor de tela
+
+Mais duas superfícies do Omarchy receberam o mesmo tratamento. A tela de bloqueio (`omarchy.lock`) foi clonada como o plugin de monitores, com o logo RJ no lugar do símbolo padrão. A arte do protetor de tela ocioso é gerada a partir do mesmo logo, então a identidade visual sobrevive à cadeia inteira ocioso → bloqueio → desligamento, em vez de parar no desktop.
+
+O princípio é sempre o mesmo: clone o componente original, mantenha o clone no espaço do usuário e nunca edite `/usr/share/omarchy/`.
+
+## 6. Ajustes do dia a dia e publicação segura
 
 Para fechar o script de provisionamento:
 
@@ -55,3 +61,9 @@ Para fechar o script de provisionamento:
 - Configurei credenciais pessoais OAuth do Google Drive no `rclone` lidas exclusivamente de arquivos locais fora do git (`.credentials`, `.smbcredentials`, `.client_secret.apps.googleusercontent.json`).
 - Desativei o autostart do ícone de bandeja do Remmina (`disable_tray_icon=true` e remoção de `~/.config/autostart/remmina-applet.desktop`).
 - Auditei todo o histórico git com `gitleaks detect --log-opts="--all"` (zero vazamentos) e validei os 40 testes em `tests/test_setup.sh` antes de tornar [rodvieirasilva/setup-asus](https://github.com/rodvieirasilva/setup-asus) público.
+
+## Páginas Relacionadas
+
+- Projeto: [Setup ASUS](projects-setup-asus-pt.html)
+- O plugin de controle da ventoinha na barra superior: [omarchy-asus-fan](projects-omarchy-asus-fan-pt.html)
+- [Meu currículo](resume-pt.html)

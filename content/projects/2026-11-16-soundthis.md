@@ -1,4 +1,5 @@
 ---
+language: en
 title: SoundThis
 slug: soundthis
 date: 2026-12-05
@@ -46,3 +47,7 @@ Building and evolving SoundThis through **v0.6.0** surfaced several practical sy
 
 6. **Strict Quality & Security Gates**
    Every change is guarded by `>= 80%` test coverage across both Rust (`cargo llvm-cov`) and TypeScript (`Vitest`), zero-warning `clippy -D warnings` and ESLint checks, Playwright E2E runs, and automated `Gitleaks` secret scanning in both `mise` and CI.
+
+## Related Post
+
+- [SoundThis: Streaming My Desktop's Audio to Any Browser in Rust](posts-soundthis-desktop-audio-streaming.html)

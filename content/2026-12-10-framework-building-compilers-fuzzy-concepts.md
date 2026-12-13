@@ -63,6 +63,22 @@ To validate every layer end-to-end, I built a desktop database query application
 
 The lexical layer fixed `"Clientee"` → `"Cliente"`, while the fuzzy syntactic layer recognized the inverted comparison `"1 maior que Codigo"` → `"codigo maior que 1"` and highlighted the suggested correction before executing the query.
 
+## The Solution, Project by Project
+
+The GitHub repository is a Visual Studio solution from 2015, and its project list is almost a table of contents for the thesis:
+
+- `CompilerWithFuzzy.Core` - the shared abstractions every other project builds on.
+- `CompilerWithFuzzy.AutomaFuzzy` - the fuzzy finite automata and fuzzy regex engine.
+- `CompilerWithFuzzy.GrammarFuzzy` - the grammar model and the declarative XML grammar parsing.
+- `CompilerWithFuzzy.Compiler` - the lexical strategies and the LR(1) and CYK syntactic analyses.
+- `CompilerWithFuzzy.Examples` - the sample grammars and the forgiving SQL query application.
+- `CompilerWithFuzzy.Compiler.Tests` - the test project, because even a 2015 thesis deserves tests.
+- `CompilerWithFuzzy.Logger` - logging, kept separate so the algorithms stay readable.
+
+Around them: `grammarsV4/` with the XML grammars, `Documentos/` with the thesis, and `Librarys/`, `packages/` and `.nuget/` with vendored dependencies - plus a `clean.bat`, because of course there is a Windows batch file. In 2015, restoring NuGet packages was not always a given, so binary dependencies lived next to the code.
+
+That structure is the thesis in miniature: separate the fuzzy theory (automata, grammar) from the compiler pipeline, keep the examples out of the engine, and make the whole thing configurable from XML instead of hardcoded.
+
 ## Reflections & Legacy
 
 Looking back over a decade later, this thesis planted seeds that still shape how I engineer software today — from building custom parsers (like a Lucene/Irony parser at [TRF3](resume.html)) to designing fault-tolerant developer tools. Even the three epigraph quotes from this thesis (Proverbs 19:8, Shakespeare's *Romeo and Juliet*, and Lotfi A. Zadeh) still live on my [About](about.html) page.

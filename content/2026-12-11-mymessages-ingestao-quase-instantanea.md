@@ -39,6 +39,20 @@ O pipeline é idempotente em três níveis:
 2. **Hash do conteúdo** - um SHA-256 sobre a mensagem normalizada pega reentregas com id diferente.
 3. **Mídia** - cada anexo é indexado pelo próprio SHA-256, então quando os mesmos bytes chegam de novo o arquivo já gravado é reaproveitado em vez de escrito outra vez. Como a mídia fica dentro da árvore de backup do UBack, um arquivo capturado ao vivo e depois visto por uma importação de backup é um arquivo no disco, não dois.
 
+## O Cursor É uma Promessa
+
+Consulta periódica precisa de cursor, e cursor é fácil de errar de um jeito que perde mensagens em silêncio. O `sync_checkpoints` é indexado por `(adaptador, escopo)` - o waxum mantém um cursor por sessão, o Telegram um por conversa mais um para o log de eventos - e uma passada só confirma o cursor depois que todas as mensagens dela foram processadas.
+
+Dois detalhes fazem isso ser seguro. O `history.overlap` (padrão `20`) relê essa quantidade de mensagens *atrás* do cursor na passada seguinte; reler sai de graça, porque mensagens já capturadas são puladas por id/hash antes de qualquer download de mídia. E se uma mensagem da janela ainda falhar, o cursor é confirmado logo *antes* dela, nunca depois, então a próxima passada tenta de novo. Um crash custa algumas releituras, nunca uma mensagem perdida.
+
+## O Cofre Também Vive como E-mail
+
+O banco SQLite é o armazenamento de consulta, mas não é o arquivo. Toda mensagem também pode ser gravada como um arquivo **Maildir / RFC 5322 `.eml`** padrão, com os anexos MIME completos - o formato que qualquer cliente de e-mail lê há décadas.
+
+Essa escolha compra duas coisas. Primeiro, longevidade: se o mymessages sumir amanhã, as mensagens continuam legíveis no Thunderbird, no mutt ou em qualquer script que saiba ler e-mail. Segundo, reconstrução sem perda: o banco SQLite pode ser apagado e completamente reindexado a partir do arquivo Maildir a qualquer momento, porque o índice é dado derivado e a árvore de e-mails é a fonte da verdade. Os anexos podem até ser guardados como referências externas sem duplicação, para que o mesmo arquivo de mídia não seja copiado em toda mensagem que o menciona.
+
+É a mesma filosofia do resto do cofre: capture uma vez, guarde num formato aberto e trate o índice rápido como descartável.
+
 ## Metadados: qual adaptador, qual forma de captura
 
 Toda mensagem registra de onde veio, e isso é pesquisável como qualquer outro campo:

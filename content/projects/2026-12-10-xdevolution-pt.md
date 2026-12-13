@@ -7,6 +7,8 @@ translates: projects-xdevolution
 tags: csharp, dotnet, winforms, sqlserver, tcc
 description: Sistema de controle de vídeo locadora em C#/.NET 3.5 e SQL Server - meu TCC do curso técnico na ETEC Fernando Prestes (nota 10/10), feito pelo grupo SoftWar e agora publicado no GitHub com histórico saneado.
 extra:
+  archived: true
+  since: "2010"
   language: C#
   repo_url: https://github.com/rodvieirasilva/xdevolution
   image: static/projects/xdevolution.png

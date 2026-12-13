@@ -7,6 +7,7 @@ translates: projects-whatshide
 tags: typescript, chrome-extension, privacy, playwright
 description: Extensão Chrome Manifest V3 (1.000+ usuários na Chrome Web Store) para ocultar conversas privadas no WhatsApp Web com filtros por palavras-chave e proteção por senha.
 extra:
+  since: "2016"
   language: TypeScript
   repo_url: https://github.com/rodvieirasilva/whatshide
   home_url: https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews

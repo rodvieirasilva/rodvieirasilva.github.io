@@ -2,7 +2,10 @@
 language: en
 stream: posts
 title: Welcome to My New Home on the Web
+slug: welcome-to-my-new-home-on-the-web
 date: 2026-12-09
+extra:
+  image: static/posts/covers/posts-welcome-to-my-new-home-on-the-web.png
 tags: meta, marmite, web, mise, playwright
 description: How I rebuilt rodvieirasilva.github.io with Marmite, mise, Playwright E2E tests, Gitleaks, EN/PT-BR support, and the real technical challenges solved along the way.
 ---
@@ -16,6 +19,20 @@ I wanted a static site generator that is fast, minimal, and effortless to mainta
 ## The Design
 
 Inspired by the clean, tabbed editorial layout of [rdenadai.dev](https://rdenadai.dev/), I crafted a starry twilight blue dark theme (with a moonlit light-mode toggle), an ASCII-art night sky header, serif/sans editorial typography, and the three epigraph quotes from my Computer Engineering thesis (*Framework for building compilers with fuzzy concepts*).
+
+## The Site, Concretely
+
+The repository is small enough to understand in an afternoon:
+
+- `content/` - every post as Markdown, in EN/PT-BR pairs linked by `translates:`, plus `projects/`, `about`, `resume` and the hero snippet.
+- `templates/` - the Tera overrides: `list.html` (home and streams), `content.html` (post layout), `_build_info.html` (the footer with version, commit SHA and UTC timestamp).
+- `static/` - `blue-romantic.css` and `blue-romantic.js` for the theme, plus `webmcp.js`.
+- `seo/` - `robots.txt`, `favicon.ico`, `llms.txt` and the web manifest, copied into `site/` after Marmite runs.
+- `tests/unit` - Node tests over the built site (pages, feeds, search index, SEO tags, project cards).
+- `tests/e2e` - Playwright against desktop, tablet and mobile viewports, with WCAG 2.1 AA checks and a zero-console-warnings policy.
+- `scripts/` - release stamping, the local server, media generation and post covers.
+
+Two content streams keep the site organized: `posts` is the story (blog, archive, RSS) and `projects` is the catalog (`/projects.html`, paginated nine entries per language). Everything is plain Markdown, and everything is verified by the build and the tests.
 
 ## Challenges & Lessons Learned Along the Way
 
@@ -35,6 +52,10 @@ Building and automating a real static site end to end surfaced several fun, conc
    Enabling `enable_search: true` and `search_show_matches: true` gave instant client-side search with highlighted `<mark>` snippets across both EN and PT-BR content. Two polish fixes made it rock-solid: adding the `.mjs` MIME type in our local test server (`scripts/serve-site.mjs`) so `fuse.basic.min.mjs` loads cleanly in Playwright E2E tests, and removing the duplicate `overflow-y: auto` on `#marmite-search-bar-result` so search results have a single clean scrollbar.
 7. **Automated Verification & Media Generation**
    Every push runs **Gitleaks**, Marmite build with internal-link checks, Node content/manifest unit tests, and **Playwright** headless Chromium E2E tests before deploying `./site` directly to GitHub Pages via GitHub Actions — and `mise run media` regenerates the README screenshot and demo GIF automatically with Playwright + `ffmpeg`.
+8. **SEO Files Marmite Wants to Own**
+   Putting `robots.txt` and `favicon.ico` in `static/` looked natural, but Marmite overwrites both in the output. They now live in `seo/` and are copied into `site/` after the build - a small detail that decides whether search engines see the real robots file or the generator's default.
+9. **The Dot-Digit Preprocessor Bug**
+   Marmite rewrites `.<digit>` sequences in raw template text, so a version string written as `v1.0.0` in a template came out as `v1[0].0`. The release stamping script works around it with Tera string concatenation (`{{ "v1" ~ "." ~ "0" ~ "." ~ "0" }}`). The lesson is general: test the output, not the template.
 
 ## What's Next
 

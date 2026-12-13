@@ -6,6 +6,8 @@ date: 2026-11-26
 tags: csharp, dotnet, winforms, sqlserver, tcc
 description: Video rental management system in C#/.NET 3.5 and SQL Server - my 2010 technical-school TCC at ETEC Fernando Prestes (score 10/10), built by the SoftWar group and now published on GitHub with sanitized history.
 extra:
+  archived: true
+  since: "2010"
   language: C#
   repo_url: https://github.com/rodvieirasilva/xdevolution
   image: static/projects/xdevolution.png

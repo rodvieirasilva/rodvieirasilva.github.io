@@ -39,6 +39,22 @@ Reescrever é fácil de errar quando o modelo de dados muda sem aviso. A restri�
 
 Aí veio a parte boa: localização em EN/PT-BR/ES, modo offline por equação, curtidas e favoritas, URLs kebab-case, checagens WCAG 2.1 AA, testes E2E de celular e tablet, suporte a PWA, ferramentas WebMCP e 47 equações embutidas — incluindo 27 equações de física importadas do app Android original de 2011. O projeto já está vivo, de um jeito ou de outro, há 15 anos.
 
+## A Arquitetura a que Chegamos
+
+O código novo é pequeno o bastante para descrever num parágrafo:
+
+- `src/routes` - rotas do TanStack Router baseadas em arquivos: autenticação (`sign-in`, `sign-up`, `forgot-password`, `verify-email`), `equations` (lista e detalhe), `equation` (visualização e formulário), mais home e about.
+- `src/lib` - a lógica de verdade: `equations.ts` (repositório sobre o Firestore), `firebase.ts`, `i18n.ts`, `math-eval.ts`, `export-ai.ts` e `loose-label.ts`, cada um com o seu arquivo de teste.
+- `src/hooks`, `src/components`, `src/types`, `src/data/demo-equations` - blocos de UI, tipos compartilhados e as equações embutidas que tornam o modo demo possível.
+
+São 32 arquivos de teste entre unitários e de componente, rodando em Vitest 5 com Testing Library e cobertura v8, além do Playwright para os fluxos E2E. `VITE_DEMO_MODE=true` roda o app inteiro localmente com as equações embutidas e sem credenciais do Firebase - a diferença entre um repositório que qualquer pessoa testa em um minuto e um que precisa ser configurado antes.
+
+## Os Detalhes que Tornaram a Troca Segura
+
+O contrato de compatibilidade não era só nomes de campo. As regras e os índices do Firestore acompanhavam o modelo de dados (`firestore.rules`, `firestore.indexes.json`), então o cliente novo tinha que respeitar as mesmas regras de acesso que o antigo. Só a última peça - a matemática - ganhou um upgrade de verdade: o `mathjs` 15 avalia expressões com escopo e resolve variáveis sem `eval`, e o catálogo de unidades carrega 62 grandezas físicas e 63 unidades do SI.
+
+A camada voltada para IA é a parte que em 2020 seria ficção científica: `public/llms.txt` para agentes LLM, JSON-LD do Schema.org `MathSolver` e `CreativeWork` em cada página de equação, exportação "Copiar como Markdown (IA)" e "Baixar JSON", e parâmetros de calculadora linkáveis (`/equations/quadratic-formula?a=1&b=-5&c=6`).
+
 ## O Que Aprendi
 
 - **Reescrita precisa de contrato de compatibilidade**, ou vira um app novo com os dados do antigo.

@@ -51,6 +51,28 @@ ip rule add pref 51 from all lookup wlan0
 
 The boot script re-adds it on every boot.
 
+## The daemon, the boot script and the ports
+
+The whole install is a static arm64 tarball from `pkgs.tailscale.com` unpacked into `/data/adb/tailscale`, with the state and the control socket next to the binaries. `tailscaled` runs as root with a real TUN interface:
+
+```sh
+tailscaled --tun=tailscale0 \
+  --state=/data/adb/tailscale/tailscaled.state \
+  --socket=/data/adb/tailscale/tailscaled.sock \
+  --port=41641
+```
+
+The boot script waits eight seconds for Android to bring the network up, starts the daemon and re-adds the routing rule. Eight seconds is not a magic number - it is the amount of patience that made the thing survive a reboot. `tailscale up` then runs with `--accept-dns=false` (so AdGuard Home stays the only DNS authority on the phone) and `--ssh` (so the tailnet can open the phone's SSH without a separate key dance).
+
+Once the phone is on the tailnet, every port is reachable from any other device on it: SSH on 22 and 8022, Caddy on 80/443, AdGuard on 53 and 3000, the waxum API on 3451. No port forwarding, no public IP, no certificate to renew by hand.
+
+## The security model
+
+Tailscale is not a public tunnel: the phone is only reachable by devices logged into the same tailnet, each one authenticated individually. That is the "login once, then everything" idea from the beginning of this post, done per device instead of per IP. MagicDNS gives every machine a stable name, and Tailscale can issue HTTPS certificates for the `*.ts.net` names, which means Caddy and the browser can agree on TLS without me managing a CA on every client.
+
+One honest warning from the setup: SELinux complains about Tailscale SSH. The regular `sshd` over the tailnet address works fine, so the warning is noise - but it is there, and the docs say so.
+
+
 ## What's next
 
 Tailscale on the other machines, HTTPS certificates for the `*.ts.net` names through Tailscale, and - if a domain ever shows up - a Cloudflare Tunnel as the public front door. The server keeps getting less local and more useful.

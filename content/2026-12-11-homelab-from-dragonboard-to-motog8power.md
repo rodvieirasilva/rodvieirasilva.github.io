@@ -31,6 +31,12 @@ The device is a `moto g(8) power` (codename `sofiar`) on Android 11, rooted with
 - **Messaging APIs** - **waxum**, a Rust WhatsApp API gateway (sessions, messages, webhooks) cross-compiled for Android, and **telegram-mcp**, a Telegram MCP server the coding agents can talk to.
 - **Debloat** - unnecessary Motorola and Google apps disabled (reversibly) with `pm disable-user`.
 
+## The setup as code
+
+Everything on the phone is reproducible from `setup-motg8power`: one `mise` task per concern (`connect`, `adb-port`, `ssh`, `dns-install`, `dns-config`, `dhcp-config`, `caddy-install`, `glance`, `waxum-build`, `waxum-install`, `tailscale`, ...), shell scripts under `scripts/setup`, and documentation generated from the device itself - `mise run info` writes `docs/device-info.md` from the phone.
+
+The device details are recorded too: a Moto G8 Power (Snapdragon 665, six cores, 4 GB of RAM, 49 GB on `/data`). Configuration lives as code (`caddy/`, `dns-rewrites.conf`, `debloat.conf`, `dhcp-reservations.example.txt`), while the real DHCP reservations and MAC lists stay in a gitignored `.local` file. That last detail matters when the repository is public and the addresses are not.
+
 ## Cross-compiling Rust for Android
 
 The interesting part: Android uses **bionic** libc, while the published Linux binaries are linked against glibc - they simply don't run. Two routes worked from the x86_64 workstation:

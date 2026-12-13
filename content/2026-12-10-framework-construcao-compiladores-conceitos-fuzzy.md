@@ -64,6 +64,22 @@ Para validar todas as camadas em uma aplicação real, construí uma ferramenta 
 
 A análise léxica corrigiu `"Clientee"` → `"Cliente"`, enquanto a análise sintática fuzzy entendeu a inversão `"1 maior que Codigo"` → `"codigo maior que 1"`, destacando a correção sugerida em tela antes de executar a consulta.
 
+## A Solução, Projeto por Projeto
+
+O repositório no GitHub é uma solution do Visual Studio de 2015, e a lista de projetos é quase um sumário da tese:
+
+- `CompilerWithFuzzy.Core` - as abstrações compartilhadas sobre as quais os outros projetos são construídos.
+- `CompilerWithFuzzy.AutomaFuzzy` - os autômatos finitos fuzzy e o motor de regex fuzzy.
+- `CompilerWithFuzzy.GrammarFuzzy` - o modelo de gramática e a leitura das gramáticas declarativas em XML.
+- `CompilerWithFuzzy.Compiler` - as estratégias léxicas e as análises sintáticas LR(1) e CYK.
+- `CompilerWithFuzzy.Examples` - as gramáticas de exemplo e a aplicação de consulta SQL facilitada.
+- `CompilerWithFuzzy.Compiler.Tests` - o projeto de testes, porque até um TCC de 2015 merece testes.
+- `CompilerWithFuzzy.Logger` - o log, separado para os algoritmos continuarem legíveis.
+
+Em volta: `grammarsV4/` com as gramáticas XML, `Documentos/` com a tese e `Librarys/`, `packages/` e `.nuget/` com dependências vendorizadas - além de um `clean.bat`, porque é claro que existe um arquivo batch do Windows. Em 2015, restaurar pacotes NuGet nem sempre era garantido, então dependências binárias moravam ao lado do código.
+
+Essa estrutura é a tese em miniatura: separar a teoria fuzzy (autômatos, gramática) do pipeline do compilador, manter os exemplos fora do motor e deixar tudo configurável por XML em vez de hardcoded.
+
 ## Reflexões
 
 Mais de uma década depois, esse TCC ainda ecoa na forma como penso engenharia de software — desde parsers customizados em produção (como um parser Lucene em C# com Irony no [TRF3](resume-pt.html)) até ferramentas resilientes para o dia a dia. Até as três citações da epígrafe do trabalho (Provérbios 19:8, *Romeu e Julieta* de Shakespeare e Lotfi A. Zadeh) continuam comigo na página [Sobre](about-pt.html).

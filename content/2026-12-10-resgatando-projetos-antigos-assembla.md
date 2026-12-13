@@ -52,6 +52,28 @@ Uma pegadinha: o Git não consegue nem inicializar em um compartilhamento SMB se
 
 Sem nomes de projeto, sem nomes de arquivo - só uma década de projetos paralelos, a salvo de um serviço do qual não dependo mais.
 
+## Como o Arquivo Fica
+
+Tudo cai numa pasta só, reaproveitada entre execuções:
+
+```
+backups/assembla/
+├── spaces.json                 # todos os espaços
+├── spaces/<space>/             # metadados por espaço, URLs de repositório, tickets, documentos
+├── svn/<space>.dump            # dumps completos dos repositórios SVN
+├── git/<space>/                # repositórios Git convertidos
+├── backup.log                  # log de execução, sempre acrescentado
+└── SHA256SUMS                  # checksums dos dumps
+```
+
+Três decisões de projeto estão escondidas nessa árvore. Os metadados da API são salvos ao lado do código, então tickets e URLs de repositório sobrevivem mesmo se um dump falhar. O log é acrescentado, nunca sobrescrito, então uma segunda execução conta o que mudou. E os checksums são gravados na hora do dump, o que torna um download corrompido detectável anos depois, quando baixar de novo já não é opção.
+
+## O Que a API Não Deu
+
+Duas coisas nunca entraram no arquivo pela API: páginas de wiki e arquivos binários. A API do Assembla simplesmente não os expõe, então eles tiveram que vir do *Space Settings → Backup and Data Export* da interface. É o tipo de lacuna que você só descobre quando tenta restaurar alguma coisa - e é exatamente por isso que o projeto mantém essa observação no README.
+
+O mesmo vale para credenciais: o servidor SVN só aceita o login da conta, não as chaves da API, e o `.env` (com as chaves) é ignorado pelo git enquanto a pasta `backups/` nunca sai do meu próprio armazenamento. Uma ferramenta de backup que vaza o que devia proteger seria piada de mau gosto.
+
 ## O Que Aprendi
 
 - Um backup só é real quando você vê a restauração funcionando. Os 15 repositórios Git passam no `git fsck`.

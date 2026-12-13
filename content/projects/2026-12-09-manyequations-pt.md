@@ -7,6 +7,7 @@ translates: projects-manyequations
 tags: typescript, react, firebase, math, pwa, playwright
 description: Aplicação web interativa para estudar, calcular, plotar e compartilhar mais de 47 equações de matemática e física — feita com React 19, KaTeX, Chart.js e Firebase Spark (R$ 0/mês), com suporte completo a EN/PT-BR/ES e acesso offline por equação.
 extra:
+  since: "2011"
   language: TypeScript
   repo_url: https://github.com/rodvieirasilva/manyequations
   home_url: https://manyequations.web.app

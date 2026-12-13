@@ -19,3 +19,7 @@ extra:
 
 - Exibe a temperatura da CPU em tempo real e o estado atual da ventoinha diretamente na barra.
 - Um clique alterna `pwm1_enable` entre `0` (velocidade máxima) e `2` (automático da BIOS) sem interferir no `powerprofilesctl`.
+
+## Artigo Relacionado
+
+- [Escrevendo um Widget para a Barra do Omarchy: Temperatura e Ventoinha em QML](posts-plugin-omarchy-barra-asus-fan.html)

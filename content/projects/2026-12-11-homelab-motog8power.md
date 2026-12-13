@@ -1,4 +1,5 @@
 ---
+language: en
 title: "HomeLab: Moto G8 Power Home Server"
 slug: homelab-motog8power
 date: 2026-12-11

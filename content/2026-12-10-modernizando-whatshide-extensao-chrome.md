@@ -34,6 +34,22 @@ A versão 3.0.0 (dezembro de 2026) trocou a stack inteira:
 
 A parte mais delicada foi o content script. O laço de polling antigo deu lugar a um `MutationObserver` com folha de estilo injetada, para que conversas ocultas continuem ocultas mesmo quando o virtualizador do WhatsApp reescreve estilos inline. Uma trava de reentrância e uma proteção contra texto temporariamente vazio evitam o flicker da lista — os dois problemas que detalhei na página do projeto.
 
+## O Content Script em Detalhe
+
+O coração da reescrita é uma função pequena, `applyChatFilter`, e quase toda linha dela existe por causa de um bug que eu encontrei:
+
+- **Folha de estilo injetada, não estilo inline.** A extensão adiciona `[data-whatshide-hidden="true"]{display:none !important;}` à página e marca as conversas com `data-whatshide-hidden="true"`. O virtualizador em React do WhatsApp reescreve atributos `style` o tempo todo; uma regra com `!important` sobrevive a isso, um `display:none` inline não.
+- **`aria-hidden` junto.** Uma conversa oculta que continua na árvore de acessibilidade é uma mentira para leitores de tela, então o atributo entra e sai junto com o estado visual.
+- **Proteção contra texto vazio passageiro.** Enquanto a lista recicla nós, uma conversa pode ficar vazia por um instante. O filtro mantém o estado anterior nessa janela em vez de fazer a conversa piscar de volta.
+- **Coalescência com microtask.** O observer não filtra a cada mutação. Ele agenda um único `queueMicrotask`, e uma flag `isApplying` impede que o observer reaja às próprias mudanças que o filtro faz — o clássico laço de realimentação.
+- **Ganchos para automação.** O documento ganha `data-whatshide-hidden-count` e `data-whatshide-active-keywords`, que é como os testes E2E verificam o comportamento sem raspar a interface.
+
+## O Seletor que Quebra
+
+O WhatsApp Web ofusca os nomes de classe — o seletor de fallback é literalmente `.lhggkp7q` —, então qualquer seletor fixo é uma bomba-relógio. O content script busca o seletor atual de um endpoint JSON pequeno (`api.jsonsilo.com`), com timeout de 5 segundos via `AbortController` e fallback offline. É a única chamada de rede da extensão, e o README diz isso explicitamente.
+
+O casamento de palavras ganhou o mesmo cuidado: o `normalizeText` decompõe acentos com NFD, remove diacríticos, passa para minúsculas e transforma pontuação em espaço, então "João" casa com "joao". Uma palavra-chave de várias palavras exige todos os tokens, em qualquer ordem.
+
 ## Qualidade de Verdade, Não por Sorte
 
 Ferramenta moderna só compensa quando é obrigatória. O repositório roda [Biome](https://biomejs.dev/) (zero warnings), `tsc --noEmit`, [knip](https://knip.dev/) para código morto, [Vitest](https://vitest.dev/) com piso de 80% de cobertura (hoje ~96,9%), testes ponta a ponta em [Playwright](https://playwright.dev/) com verificações de acessibilidade WCAG via [`@axe-core/playwright`](https://github.com/dequelabs/axe-core) e [Gitleaks](https://gitleaks.io/) — inclusive dentro do `.zip` empacotado.

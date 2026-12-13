@@ -46,7 +46,13 @@ Omarchy 4.6's redesigned `omarchy.monitor` panel is sleek, but it removed the qu
 2. A **"Disable display"** action in the Layout map's right-click menu right below the rotation options.
 3. A helper script (`toggle-monitor.sh`) that delegates built-in laptop panels to `omarchy-hyprland-monitor-internal toggle`, manages external monitors via Omarchy's `~/.local/state/omarchy/toggles/hypr/` state files (preserving saved resolution, scale, and layout on re-enable), and refuses to disable the last active display.
 
-## 5. Daily-Driver Polish & Going Public Safely
+## 5. Lock Screen and Idle Screensaver
+
+Two more Omarchy surfaces got the same treatment. The lock screen (`omarchy.lock`) was cloned like the monitor plugin, with the RJ logo replacing the stock mark. The idle screensaver art is generated from the same logo, so the branding survives the whole idle → lock → shutdown chain instead of stopping at the desktop.
+
+The principle is always the same: clone the upstream component, keep the clone in user space, and never edit `/usr/share/omarchy/`.
+
+## 6. Daily-Driver Polish & Going Public Safely
 
 Rounding out the provisioning script:
 
@@ -54,3 +60,9 @@ Rounding out the provisioning script:
 - Configured personal `rclone` Google Drive OAuth credentials strictly from local untracked files (`.credentials`, `.smbcredentials`, `.client_secret.apps.googleusercontent.json`).
 - Disabled Remmina's tray applet autostart (`disable_tray_icon=true` and removing `~/.config/autostart/remmina-applet.desktop`).
 - Ran `gitleaks detect --log-opts="--all"` across every commit in the repository history (0 leaks) and automated checks in `tests/test_setup.sh` (40 passing checks) before making [rodvieirasilva/setup-asus](https://github.com/rodvieirasilva/setup-asus) public.
+
+## Related Pages
+
+- Project: [Setup ASUS](projects-setup-asus.html)
+- The fan-control plugin from the top bar: [omarchy-asus-fan](projects-omarchy-asus-fan.html)
+- [My resume](resume.html)

@@ -38,6 +38,22 @@ A rewrite is easy to get wrong when it silently changes the data model. The hard
 
 Then the fun part started: EN/PT-BR/ES localization, per-equation offline mode, likes and favorites, kebab-case URLs, WCAG 2.1 AA checks, mobile E2E tests, PWA support, WebMCP tools, and 47 built-in equations — including 27 physics equations imported from the original 2011 Android app. The project has now been alive, in one form or another, for 15 years.
 
+## The Architecture We Landed On
+
+The new codebase is small enough to describe in a paragraph:
+
+- `src/routes` - file-based TanStack Router routes: auth (`sign-in`, `sign-up`, `forgot-password`, `verify-email`), `equations` (list and detail), `equation` (view, form), plus the home and about pages.
+- `src/lib` - the actual logic: `equations.ts` (repository over Firestore), `firebase.ts`, `i18n.ts`, `math-eval.ts`, `export-ai.ts` and `loose-label.ts`, each with its own test file.
+- `src/hooks`, `src/components`, `src/types`, `src/data/demo-equations` - UI building blocks, shared types and the built-in equations that make demo mode possible.
+
+There are 32 test files across unit and component levels, running on Vitest 5 with Testing Library and v8 coverage, plus Playwright for the E2E flows. `VITE_DEMO_MODE=true` runs the whole app locally with the built-in equations and no Firebase credentials - which is the difference between a repo someone can try in a minute and one they have to configure first.
+
+## The Details That Made It Safe
+
+The compatibility contract was not just field names. The Firestore rules and indexes went with the data model (`firestore.rules`, `firestore.indexes.json`), so the new client had to respect the same access rules the old one did. Only the last piece - the math - got a real upgrade: `mathjs` 15 evaluates scoped expressions and solves variables without `eval`, and the unit catalog carries 62 physical quantities and 63 SI units.
+
+The AI-facing layer is the part that would have been science fiction in 2020: `public/llms.txt` for LLM agents, Schema.org `MathSolver` and `CreativeWork` JSON-LD on every equation page, "Copy as Markdown (AI)" and "Download JSON" exports, and deep-linkable calculator query parameters (`/equations/quadratic-formula?a=1&b=-5&c=6`).
+
 ## What I Learned
 
 - **A rewrite needs a compatibility contract**, or it is just a new app with old data.

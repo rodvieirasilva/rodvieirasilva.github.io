@@ -52,6 +52,28 @@ ip rule add pref 51 from all lookup wlan0
 
 O script de boot a readiciona a cada inicialização.
 
+## O daemon, o script de boot e as portas
+
+A instalação inteira é um tarball arm64 estático do `pkgs.tailscale.com` descompactado em `/data/adb/tailscale`, com o estado e o socket de controle ao lado dos binários. O `tailscaled` roda como root com uma interface TUN de verdade:
+
+```sh
+tailscaled --tun=tailscale0 \
+  --state=/data/adb/tailscale/tailscaled.state \
+  --socket=/data/adb/tailscale/tailscaled.sock \
+  --port=41641
+```
+
+O script de boot espera oito segundos até o Android subir a rede, inicia o daemon e readiciona a regra de roteamento. Oito segundos não é número mágico - é a paciência que fez a coisa sobreviver a um reboot. Depois o `tailscale up` roda com `--accept-dns=false` (para o AdGuard Home continuar sendo a única autoridade de DNS do celular) e `--ssh` (para o tailnet abrir o SSH do aparelho sem precisar de outra dança de chaves).
+
+Com o celular no tailnet, todas as portas ficam acessíveis de qualquer outro aparelho dele: SSH na 22 e na 8022, Caddy na 80/443, AdGuard na 53 e na 3000, a API do waxum na 3451. Sem port forwarding, sem IP público, sem certificado para renovar na mão.
+
+## O modelo de segurança
+
+O Tailscale não é um túnel público: o celular só é alcançável por aparelhos logados no mesmo tailnet, cada um autenticado individualmente. É a ideia do "loga uma vez e pronto" do começo deste post, feita por aparelho em vez de por IP. O MagicDNS dá a cada máquina um nome estável, e o Tailscale pode emitir certificados HTTPS para os nomes `*.ts.net`, o que significa que o Caddy e o navegador concordam em TLS sem eu gerenciar uma CA em cada cliente.
+
+Um aviso honesto da instalação: o SELinux reclama do Tailscale SSH. O `sshd` normal pelo endereço do tailnet funciona bem, então o aviso é ruído - mas está lá, e a documentação diz isso.
+
+
 ## Próximos passos
 
 Tailscale nas outras máquinas, certificados HTTPS para os nomes `*.ts.net` via Tailscale e - se um dia aparecer um domínio - um Cloudflare Tunnel como porta de entrada pública. O servidor fica cada vez menos local e mais útil.

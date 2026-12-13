@@ -1,4 +1,5 @@
 ---
+language: en
 title: setup-asus
 slug: setup-asus
 date: 2026-12-03

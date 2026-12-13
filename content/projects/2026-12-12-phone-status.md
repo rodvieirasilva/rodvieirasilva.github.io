@@ -1,4 +1,5 @@
 ---
+language: en
 title: phone-status
 slug: phone-status
 date: 2026-12-12

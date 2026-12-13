@@ -21,6 +21,20 @@ Eu queria um gerador de sites estáticos rápido, minimalista e simples de mante
 
 Inspirado no layout editorial em abas do [rdenadai.dev](https://rdenadai.dev/), criei um tema azul noturno estrelado (com alternância para modo claro), cabeçalho com arte ASCII, tipografia editorial serifada/sans e as três citações da epígrafe do meu TCC de Engenharia da Computação (*Framework para construção de compiladores com conceitos fuzzy*).
 
+## O Site, na Prática
+
+O repositório é pequeno o bastante para entender numa tarde:
+
+- `content/` - cada post em Markdown, em pares EN/PT-BR ligados por `translates:`, mais `projects/`, `about`, `resume` e o trecho da hero.
+- `templates/` - as sobrescritas Tera: `list.html` (home e streams), `content.html` (layout dos posts), `_build_info.html` (o rodapé com versão, SHA do commit e timestamp UTC).
+- `static/` - `blue-romantic.css` e `blue-romantic.js` para o tema, além do `webmcp.js`.
+- `seo/` - `robots.txt`, `favicon.ico`, `llms.txt` e o manifest, copiados para `site/` depois que o Marmite roda.
+- `tests/unit` - testes Node sobre o site gerado (páginas, feeds, índice de busca, tags de SEO, cards de projeto).
+- `tests/e2e` - Playwright em viewports de desktop, tablet e celular, com checagens WCAG 2.1 AA e política de zero avisos no console.
+- `scripts/` - stamp de release, servidor local, geração de mídia e capas de post.
+
+Dois streams mantêm o site organizado: `posts` é a história (blog, archive, RSS) e `projects` é o catálogo (`/projects.html`, paginado em nove entradas por idioma). Tudo é Markdown puro, e tudo é verificado pelo build e pelos testes.
+
 ## Desafios e Aprendizados no Caminho
 
 Construir e automatizar o site de ponta a ponta trouxe desafios técnicos bem concretos — e os testes automatizados ajudaram a pegar quase todos eles na hora:
@@ -39,6 +53,10 @@ Construir e automatizar o site de ponta a ponta trouxe desafios técnicos bem co
    Habilitar `enable_search: true` e `search_show_matches: true` ativou busca instantânea no cliente com trechos destacados em `<mark>` em inglês e português. Dois ajustes deixaram tudo redondo: registrar o MIME type `.mjs` no servidor local de testes (`scripts/serve-site.mjs`) para o módulo `fuse.basic.min.mjs` carregar no Playwright, e remover o `overflow-y: auto` duplicado em `#marmite-search-bar-result` para eliminar a barra de rolagem dupla.
 7. **Verificação Contínua e Geração Automática de Mídia**
    Todo push executa **Gitleaks**, build do Marmite com checagem de links internos, testes unitários de integridade e testes E2E em **Playwright** antes de publicar `./site` no GitHub Pages via GitHub Actions — além das tarefas `mise run media` que geram o screenshot e o GIF do README automaticamente com Playwright + `ffmpeg`.
+8. **Arquivos de SEO que o Marmite Quer Para Si**
+   Colocar `robots.txt` e `favicon.ico` em `static/` parecia natural, mas o Marmite sobrescreve os dois na saída. Agora eles moram em `seo/` e são copiados para `site/` depois do build - um detalhe pequeno que decide se os buscadores veem o robots de verdade ou o padrão do gerador.
+9. **O Bug do Ponto-Dígito**
+   O Marmite reescreve sequências `.<dígito>` em texto cru de template, então uma versão escrita como `v1.0.0` saía como `v1[0].0`. O script de stamp de release contorna isso com concatenação de strings do Tera (`{{ "v1" ~ "." ~ "0" ~ "." ~ "0" }}`). A lição é geral: teste a saída, não o template.
 
 ## Próximos passos
 

@@ -48,3 +48,7 @@ Desenvolver e evoluir o SoundThis até a **v0.6.0** trouxe desafios práticos im
 
 6. **Padrões Estritos de Qualidade e Segurança**
    Todas as alterações passam por cobertura `>= 80%` em Rust (`cargo llvm-cov`) e TypeScript (`Vitest`), `clippy -D warnings` e ESLint com zero avisos, testes E2E no Playwright e varredura automatizada de segredos com `Gitleaks` no `mise` e no CI.
+
+## Artigo Relacionado
+
+- [SoundThis: Transmitindo o Áudio do Desktop para Qualquer Navegador em Rust](posts-soundthis-streaming-de-audio-rust.html)

@@ -18,7 +18,7 @@ Tudo começou com uma ideia tentadora: meu agente já tem um MCP somente-leitura
 
 ## De onde isso vem
 
-Duas coisas antigas minhas se encontram aqui. O [mymessages](projects-mymessages.html) é o meu cofre local de mensagens em Rust - ele indexa WhatsApp, Telegram e SMS em SQLite com busca full-text e vetorial, e fala MCP nativamente. O [ai-utils](projects-ai-utils.html) é onde guardo meus skills reutilizáveis; escrevi sobre ele em [Construindo o ai-utils](posts-ai-utils-checklists-de-engenharia.html). Esta é a história de juntar os dois - e da regra que saiu disso.
+Duas coisas antigas minhas se encontram aqui. O [mymessages](projects-mymessages-pt.html) é o meu cofre local de mensagens em Rust - ele indexa WhatsApp, Telegram e SMS em SQLite com busca full-text e vetorial, e fala MCP nativamente. O [ai-utils](projects-ai-utils-pt.html) é onde guardo meus skills reutilizáveis; escrevi sobre ele em [Construindo o ai-utils](posts-ai-utils-checklists-de-engenharia.html). Esta é a história de juntar os dois - e da regra que saiu disso.
 
 ## O problema
 

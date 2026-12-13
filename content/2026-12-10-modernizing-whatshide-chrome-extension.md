@@ -33,6 +33,23 @@ Version 3.0.0 (December 2026) replaced the whole stack:
 
 The most delicate part was the content script. The old polling loop was replaced by a `MutationObserver` plus an injected stylesheet, so hidden chats stay hidden even when WhatsApp's virtualizer rewrites inline styles. A re-entrancy guard and transient-empty-text protection keep the list from flickering — the two problems I documented in detail on the project page.
 
+## The Content Script, in Detail
+
+The core of the rewrite is a small function, `applyChatFilter`, and almost every line of it exists because of a bug I hit:
+
+- **An injected stylesheet, not inline styles.** The extension adds `[data-whatshide-hidden="true"]{display:none !important;}` to the page and marks chats with `data-whatshide-hidden="true"`. WhatsApp's React virtualizer rewrites `style` attributes constantly; a rule with `!important` survives that, an inline `display:none` does not.
+- **`aria-hidden` too.** A hidden chat that is still in the accessibility tree is a lie to screen readers, so it is set and removed together with the visual state.
+- **Transient empty text protection.** While the list recycles nodes, a chat can be momentarily empty. The filter keeps its previous hidden state in that window instead of flashing the chat back into view.
+- **Coalescing with a microtask.** The observer does not filter on every mutation. It schedules one `queueMicrotask`, and an `isApplying` flag stops the observer from reacting to the DOM changes the filter itself makes - the classic observer feedback loop.
+- **Automation hooks.** The document gets `data-whatshide-hidden-count` and `data-whatshide-active-keywords`, which is how the E2E tests assert behavior without scraping the UI.
+
+## The Selector That Breaks
+
+WhatsApp Web obfuscates its class names - the fallback selector is literally `.lhggkp7q` - so any hardcoded selector is a time bomb. The content script fetches the current chat selector from a small remote JSON endpoint (`api.jsonsilo.com`), with a 5-second `AbortController` timeout and an offline fallback. It is the only network call the extension makes, and the README says so explicitly.
+
+Matching got the same treatment: `normalizeText` decomposes accents with NFD, strips diacritics, lowercases and turns punctuation into spaces, so "João" matches "joao". A multi-word keyword requires every token to appear, in any order.
+
+
 ## Quality Gates Instead of Hope
 
 Modern tooling only pays off when it is enforced. The repository now runs [Biome](https://biomejs.dev/) (zero warnings), `tsc --noEmit`, [knip](https://knip.dev/) for unused code, [Vitest](https://vitest.dev/) with an 80% coverage floor (currently ~96.9%), [Playwright](https://playwright.dev/) end-to-end tests with [`@axe-core/playwright`](https://github.com/dequelabs/axe-core) WCAG checks, and [Gitleaks](https://gitleaks.io/) - including inside the packaged `.zip`.

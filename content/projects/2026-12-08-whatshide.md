@@ -1,10 +1,12 @@
 ---
+language: en
 title: WhatsHide
 slug: whatshide
 date: 2026-12-09
 tags: typescript, chrome-extension, privacy, playwright
 description: Manifest V3 Chrome extension (1,000+ users on Chrome Web Store) to hide private chats on WhatsApp Web using keyword filters and optional password protection.
 extra:
+  since: "2016"
   language: TypeScript
   repo_url: https://github.com/rodvieirasilva/whatshide
   home_url: https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews

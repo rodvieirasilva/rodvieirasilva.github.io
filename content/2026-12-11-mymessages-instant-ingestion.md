@@ -38,6 +38,21 @@ The pipeline is idempotent at three levels:
 2. **Content hash** - a SHA-256 over the normalized message catches re-deliveries with a different id.
 3. **Media** - attachments are keyed by their own SHA-256, so when the same bytes arrive again the stored file is reused instead of written a second time. Since media lives inside the UBack backup tree, a file captured live and later seen by a backup import is one file on disk, not two.
 
+## The Cursor Is a Promise
+
+Polling needs a cursor, and a cursor is easy to get wrong in a way that loses messages silently. `sync_checkpoints` is keyed by `(adapter, scope)` - waxum keeps one cursor per session, Telegram one per chat plus one for the event log - and a pass only commits its cursor after every message in it was processed.
+
+Two details make it safe. `history.overlap` (default `20`) re-reads that many messages *behind* the cursor on the next pass; re-reading is free because messages already captured are skipped by id/hash before any media download. And if a message in the window still fails, the cursor is committed just *before* it, never past it, so the next pass retries it. A crash costs a few re-reads, never a lost message.
+
+## The Vault Has a Second Life as Email
+
+The SQLite database is the query store, but it is not the archive. Every message can also be written as a standard **Maildir / RFC 5322 `.eml`** file with full MIME attachments - the format every email client has read for decades.
+
+That choice buys two things. First, longevity: if mymessages disappears tomorrow, the messages are still readable by Thunderbird, mutt or any script that parses email. Second, zero-loss rebuilding: the SQLite database can be erased and completely re-indexed from the Maildir archive at any moment, because the index is derived data and the email tree is the source of truth. Attachments can even be stored as zero-duplication external references, so the same media file is not copied into every message that mentions it.
+
+It is the same philosophy as the rest of the vault: capture once, store in an open format, and treat the fast index as disposable.
+
+
 ## Metadata: which adapter, which capture method
 
 Every message records how it got here, searchable like any other field:
