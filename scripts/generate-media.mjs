@@ -72,12 +72,20 @@ async function generateGif() {
       await page.waitForTimeout(350);
       await captureFrame(page, 1.8);
 
-      // 2. Switch to PT-BR on Homepage
+      // 2. Reveal the portrait behind the hero avatar (0.55s CSS transition)
+      await page.click("#br-hero-avatar-toggle");
+      for (let i = 0; i < 5; i++) {
+        await captureFrame(page, 0.1);
+      }
+      await page.waitForTimeout(350);
+      await captureFrame(page, 1.2);
+
+      // 3. Switch to PT-BR on Homepage
       await page.click("#br-lang-toggle");
       await page.waitForTimeout(300);
       await captureFrame(page, 1.6);
 
-      // 3. Open Integrated Search Modal and search for "SoundThis"
+      // 4. Open Integrated Search Modal and search for "SoundThis"
       await page.click("#search-toggle");
       await page.waitForSelector("body.show #marmite-search-input");
       await page.fill("#marmite-search-input", "SoundThis");
@@ -86,20 +94,20 @@ async function generateGif() {
       await captureFrame(page, 1.8);
       await page.keyboard.press("Escape");
 
-      // 4. Switch back to EN, toggle Light Mode briefly, then visit Projects cards
+      // 5. Switch back to EN, toggle Light Mode briefly, then visit Projects cards
       await page.click("#br-lang-toggle");
       await page.click('#br-nav-tabs a[data-tab-key="projects"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
       await captureFrame(page, 1.8);
 
-      // 5. Open a Project Blog Post (WhatsHide)
+      // 6. Open a Project Blog Post (WhatsHide)
       await page.click('a.br-project-name[href*="projects-whatshide.html"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
       await captureFrame(page, 1.8);
 
-      // 6. Visit Resume
+      // 7. Visit Resume
       await page.click('#br-nav-tabs a[data-tab-key="resume"]');
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
