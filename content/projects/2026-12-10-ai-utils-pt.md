@@ -30,3 +30,4 @@ extra:
 ## Artigo Relacionado
 
 - [Construindo o ai-utils: Checklists de Engenharia Agnósticos de Tecnologia para Agentes de IA](posts-ai-utils-checklists-de-engenharia.html)
+- [Deixei a IA Ler Anos das Minhas Conversas para Aprender Meu Jeito - e Tive que Apagar Quase Tudo](posts-blog-writer-mymessages-ai-utils-pt.html)

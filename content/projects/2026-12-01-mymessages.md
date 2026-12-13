@@ -27,3 +27,8 @@ extra:
 - **Profiling Without Production Leakage:** Built `Server-Timing` response headers, Prometheus latency histograms (`/metrics`), and a build-gated `GET /v1/debug/sql-plans` endpoint (`EXPLAIN QUERY PLAN` + slow-request ring buffer) strictly excluded from release binaries via Cargo feature flags, validated with **Hurl**, **Grafana k6**, and headless Chromium profilers.
 - **Resilient & Accessible Frontend:** Consolidated boot requests into a single `/v1/bootstrap` BFF payload, kept Dashboard loads non-cancelling when navigating away, added `AbortController` timeouts with a retry screen when the backend is unreachable, and eliminated all accessibility warnings (WCAG 2.1 via **axe-core**, decorative `aria-hidden` donut SVGs paired with semantic HTML legends, and native SVG `<a>` links in the 2D embeddings scatter plot).
 - **Zero-Dependency Self-Update & CI Quality Gates:** Implemented `mymessages update` in pure Rust (`ureq`, `flate2`, `sha2`) with SemVer comparison, SHA-256 verification against release `checksums-*.txt`, Windows `.exe.old` atomic swap, and Docker detection. Every commit and release is gated by `>= 80%` Rust & Web line coverage, `clippy`, `biome`, `jscpd`, `actionlint`, and `gitleaks`.
+
+## Read more
+
+- [Near-Instant Ingestion: WhatsApp and Telegram into One Local Vault](posts-mymessages-instant-ingestion.html) - how webhook plus bounded polling, idempotent ingestion and capture metadata work.
+- [I Let My AI Read Years of My Chats to Learn My Voice - Then Had to Delete Almost All of It](posts-blog-writer-mymessages-ai-utils.html) - using the read-only MCP to learn my writing style without publishing anything private.
