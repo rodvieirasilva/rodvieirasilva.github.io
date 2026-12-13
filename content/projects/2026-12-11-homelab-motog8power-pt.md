@@ -29,3 +29,4 @@ Tudo é reproduzível a partir do repositório [setup-motg8power](https://github
 ## Post Relacionado
 
 - [Do DragonBoard ao Moto G8 Power: Uma Nova Casa para o Homelab](posts-homelab-do-dragonboard-ao-motog8power.html)
+- [Como Meu Celular Aprendeu a Checar as Próprias Atualizações](posts-phone-status-checador-de-atualizacoes.html) - o helper de estatísticas/dashboard que roda neste celular.

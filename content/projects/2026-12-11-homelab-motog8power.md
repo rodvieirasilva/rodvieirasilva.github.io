@@ -27,3 +27,4 @@ Everything is reproducible from the [setup-motg8power](https://github.com/rodvie
 ## Related Post
 
 - [From DragonBoard to Moto G8 Power: A New Home for the Homelab](posts-homelab-from-dragonboard-to-motog8power.html)
+- [How My Phone Learned to Check Its Own Updates](posts-phone-status-update-checker.html) - the stats/dashboard helper that runs on this phone.
