@@ -131,6 +131,8 @@ Keep the site tightly interconnected so readers, search engines, and LLMs can na
      image: static/projects/my-project.png  # optional
      technologies: ["Rust", "SQLite", "Playwright"]
      badge: "1,000+ users"           # optional highlight pill
+     archived: false                 # true for historical/unmaintained projects -> "Archived" pill
+     since: "2010"                   # project origin year -> dynamic "N+ years" pill
      featured: false                 # true only for the top 6 Home projects
    ---
    ```

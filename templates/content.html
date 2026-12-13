@@ -118,6 +118,12 @@
         {% if content.extra.badge %}
         <span class="br-pill br-badge-highlight">{{ content.extra.badge }}</span>
         {% endif %}
+        {% if content.extra.archived %}
+        <span class="br-pill br-badge-archived">{% if content.language == "pt" %}Arquivado{% else %}Archived{% endif %}</span>
+        {% endif %}
+        {% if content.extra.since %}
+        <span class="br-pill br-badge-age"><span data-years-since="{{ content.extra.since }}">10</span>+ {% if content.language == "pt" %}anos{% else %}years{% endif %}</span>
+        {% endif %}
         {% if content.extra.language %}
         <span class="br-pill">{{ content.extra.language }}</span>
         {% endif %}

@@ -91,6 +91,12 @@
                             {% if project.extra.badge %}
                             <span class="br-pill br-badge-highlight">{{ project.extra.badge }}</span>
                             {% endif %}
+                            {% if project.extra.archived %}
+                            <span class="br-pill br-badge-archived">{% if project.language == "pt" %}Arquivado{% else %}Archived{% endif %}</span>
+                            {% endif %}
+                            {% if project.extra.since %}
+                            <span class="br-pill br-badge-age"><span data-years-since="{{ project.extra.since }}">10</span>+ {% if project.language == "pt" %}anos{% else %}years{% endif %}</span>
+                            {% endif %}
                             {% if project.extra.language %}
                             <span class="br-pill">{{ project.extra.language }}</span>
                             {% endif %}
@@ -192,6 +198,12 @@
                         {% if project.extra.badge %}
                         <span class="br-pill br-badge-highlight">{{ project.extra.badge }}</span>
                         {% endif %}
+                        {% if project.extra.archived %}
+                        <span class="br-pill br-badge-archived">{% if project.language == "pt" %}Arquivado{% else %}Archived{% endif %}</span>
+                        {% endif %}
+                        {% if project.extra.since %}
+                        <span class="br-pill br-badge-age"><span data-years-since="{{ project.extra.since }}">10</span>+ {% if project.language == "pt" %}anos{% else %}years{% endif %}</span>
+                        {% endif %}
                         {% if project.extra.language %}
                         <span class="br-pill">{{ project.extra.language }}</span>
                         {% endif %}
@@ -239,6 +251,12 @@
                     <div class="br-project-badges">
                         {% if project.extra.badge %}
                         <span class="br-pill br-badge-highlight">{{ project.extra.badge }}</span>
+                        {% endif %}
+                        {% if project.extra.archived %}
+                        <span class="br-pill br-badge-archived">{% if project.language == "pt" %}Arquivado{% else %}Archived{% endif %}</span>
+                        {% endif %}
+                        {% if project.extra.since %}
+                        <span class="br-pill br-badge-age"><span data-years-since="{{ project.extra.since }}">10</span>+ {% if project.language == "pt" %}anos{% else %}years{% endif %}</span>
                         {% endif %}
                         {% if project.extra.language %}
                         <span class="br-pill">{{ project.extra.language }}</span>

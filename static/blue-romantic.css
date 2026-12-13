@@ -664,6 +664,24 @@ html[data-theme="light"] .br-hero-photo-circle {
   font-weight: 600;
 }
 
+.br-badge-archived {
+  background: rgba(247, 118, 142, 0.16);
+  border-color: rgba(247, 118, 142, 0.45);
+  color: #f7768e;
+  font-weight: 600;
+}
+
+html[data-theme="light"] .br-badge-archived {
+  background: rgba(163, 22, 54, 0.08);
+  border-color: rgba(163, 22, 54, 0.3);
+  color: #a31636;
+}
+
+.br-badge-age {
+  background: rgba(125, 174, 255, 0.1);
+  border-color: rgba(125, 174, 255, 0.3);
+}
+
 .br-project-name {
   font-weight: 700;
   font-size: 1.08rem;
