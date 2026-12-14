@@ -17,7 +17,7 @@ Esta é a história desse binário: de onde veio, o que faz, e como acabei redes
 
 Meu [homelab roda num Moto G8 Power rooteado](posts-homelab-do-dragonboard-ao-motog8power.html) - DNS, DHCP, Caddy, SSH e alguns serviços de mensageria num celular cuja bateria é o no-break. Um dashboard ([Glance](https://github.com/glanceapp/glance)) mostra o estado dele, e widget de dashboard precisa de dados.
 
-A primeira versão era um arquivo só: `scripts/phone/phone-stats.go`, morando dentro do repositório [setup-motg8power](https://github.com/rodvieirasilva/setup-motg8power), compilado na máquina e empurrado para o celular. Funcionou até parar de funcionar: o script queria testes, flags, um JSON em que os templates do Glance pudessem confiar e - o desejo que começou tudo - a capacidade de se atualizar sozinho, sem eu copiar binário por adb.
+A primeira versão era um arquivo só: `scripts/phone/phone-stats.go`, morando dentro do repositório [setup-motog8power](https://github.com/rodvieirasilva/setup-motog8power), compilado na máquina e empurrado para o celular. Funcionou até parar de funcionar: o script queria testes, flags, um JSON em que os templates do Glance pudessem confiar e - o desejo que começou tudo - a capacidade de se atualizar sozinho, sem eu copiar binário por adb.
 
 Então ele virou um projeto de verdade: [phone-status](https://github.com/rodvieirasilva/phone-status), uma CLI em Go com ciclo de release próprio. O repositório do homelab continua implantando - agora baixando uma release em vez de compilar o meu script.
 

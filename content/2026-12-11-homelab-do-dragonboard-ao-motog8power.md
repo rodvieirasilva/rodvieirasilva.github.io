@@ -34,7 +34,7 @@ O aparelho é um `moto g(8) power` (codinome `sofiar`), Android 11, rooteado com
 
 ## A configuração como código
 
-Tudo no celular é reproduzível a partir do `setup-motg8power`: uma tarefa do `mise` por assunto (`connect`, `adb-port`, `ssh`, `dns-install`, `dns-config`, `dhcp-config`, `caddy-install`, `glance`, `waxum-build`, `waxum-install`, `tailscale`, ...), scripts de shell em `scripts/setup` e documentação gerada do próprio aparelho - `mise run info` escreve o `docs/device-info.md` a partir do celular.
+Tudo no celular é reproduzível a partir do `setup-motog8power`: uma tarefa do `mise` por assunto (`connect`, `adb-port`, `ssh`, `dns-install`, `dns-config`, `dhcp-config`, `caddy-install`, `glance`, `waxum-build`, `waxum-install`, `tailscale`, ...), scripts de shell em `scripts/setup` e documentação gerada do próprio aparelho - `mise run info` escreve o `docs/device-info.md` a partir do celular.
 
 Os detalhes do dispositivo também ficam registrados: um Moto G8 Power (Snapdragon 665, seis núcleos, 4 GB de RAM, 49 GB em `/data`). A configuração vive como código (`caddy/`, `dns-rewrites.conf`, `debloat.conf`, `dhcp-reservations.example.txt`), enquanto as reservas reais de DHCP e as listas de MAC ficam num arquivo `.local` ignorado pelo git. Esse último detalhe importa quando o repositório é público e os endereços não são.
 
@@ -57,6 +57,6 @@ As duas compilações do waxum foram testadas no aparelho, e o suporte a build A
 
 ## Próximos passos
 
-A primeira versão está rodando com tudo isso sobrevivendo a um reboot completo - adb, SSH, DNS, DoH, DHCP e Caddy voltam sozinhos. Próximos passos: mover mais serviços para fora das máquinas sempre ligadas, adicionar monitoramento e backup, e manter tudo reproduzível - porque tudo vive como código no [setup-motg8power](https://github.com/rodvieirasilva/setup-motg8power).
+A primeira versão está rodando com tudo isso sobrevivendo a um reboot completo - adb, SSH, DNS, DoH, DHCP e Caddy voltam sozinhos. Próximos passos: mover mais serviços para fora das máquinas sempre ligadas, adicionar monitoramento e backup, e manter tudo reproduzível - porque tudo vive como código no [setup-motog8power](https://github.com/rodvieirasilva/setup-motog8power).
 
 A versão curta deste projeto está na página [HomeLab: servidor doméstico Moto G8 Power](projects-homelab-motog8power-pt.html).

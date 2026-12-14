@@ -8,7 +8,7 @@ tags: homelab, android, termux, magisk, dns, adguard-home, caddy, rust, mcp
 description: Um Moto G8 Power rooteado como servidor doméstico sempre ligado - AdGuard Home para DNS e DHCP, proxy reverso Caddy, SSH e APIs de WhatsApp/Telegram - tudo implantado como código.
 extra:
   language: Shell
-  repo_url: https://github.com/rodvieirasilva/setup-motg8power
+  repo_url: https://github.com/rodvieirasilva/setup-motog8power
   technologies: ["Android", "Magisk", "Termux", "AdGuard Home", "Caddy", "Rust", "waxum", "MCP"]
   featured: false
 ---
@@ -24,7 +24,7 @@ O que roda nele:
 - **telegram-mcp** - servidor MCP do Telegram para agentes de código
 - Porta adb fixa (`5555`), scripts de boot do Magisk e debloat reversível de apps da Motorola/Google
 
-Tudo é reproduzível a partir do repositório [setup-motg8power](https://github.com/rodvieirasilva/setup-motg8power): scripts de instalação, configuração, verificação e teste, além da documentação.
+Tudo é reproduzível a partir do repositório [setup-motog8power](https://github.com/rodvieirasilva/setup-motog8power): scripts de instalação, configuração, verificação e teste, além da documentação.
 
 ## Post Relacionado
 

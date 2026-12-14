@@ -33,7 +33,7 @@ The device is a `moto g(8) power` (codename `sofiar`) on Android 11, rooted with
 
 ## The setup as code
 
-Everything on the phone is reproducible from `setup-motg8power`: one `mise` task per concern (`connect`, `adb-port`, `ssh`, `dns-install`, `dns-config`, `dhcp-config`, `caddy-install`, `glance`, `waxum-build`, `waxum-install`, `tailscale`, ...), shell scripts under `scripts/setup`, and documentation generated from the device itself - `mise run info` writes `docs/device-info.md` from the phone.
+Everything on the phone is reproducible from `setup-motog8power`: one `mise` task per concern (`connect`, `adb-port`, `ssh`, `dns-install`, `dns-config`, `dhcp-config`, `caddy-install`, `glance`, `waxum-build`, `waxum-install`, `tailscale`, ...), shell scripts under `scripts/setup`, and documentation generated from the device itself - `mise run info` writes `docs/device-info.md` from the phone.
 
 The device details are recorded too: a Moto G8 Power (Snapdragon 665, six cores, 4 GB of RAM, 49 GB on `/data`). Configuration lives as code (`caddy/`, `dns-rewrites.conf`, `debloat.conf`, `dhcp-reservations.example.txt`), while the real DHCP reservations and MAC lists stay in a gitignored `.local` file. That last detail matters when the repository is public and the addresses are not.
 
@@ -56,6 +56,6 @@ Both builds of waxum were tested on the device, and the Android build support we
 
 ## What's next
 
-The first version is running with everything listed above surviving a full reboot - adb, SSH, DNS, DoH, DHCP and Caddy come back on their own. Next steps: move more services off the always-on machines, add monitoring and backups, and keep the whole setup reproducible - it all lives as code in [setup-motg8power](https://github.com/rodvieirasilva/setup-motg8power).
+The first version is running with everything listed above surviving a full reboot - adb, SSH, DNS, DoH, DHCP and Caddy come back on their own. Next steps: move more services off the always-on machines, add monitoring and backups, and keep the whole setup reproducible - it all lives as code in [setup-motog8power](https://github.com/rodvieirasilva/setup-motog8power).
 
 The short version of this build is on the [HomeLab: Moto G8 Power home server](projects-homelab-motog8power.html) project page.
