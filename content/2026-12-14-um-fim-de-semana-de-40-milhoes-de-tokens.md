@@ -44,7 +44,7 @@ Mais ou menos um projeto por meio dia. O que realmente foi trabalhado neste fim 
 - **O [phone-status](posts-phone-status-checador-de-atualizacoes.html)** ([projeto](projects-phone-status-pt.html)) - o verificador de atualizações e as releases no GitHub.
 - **O [ai-utils](posts-ai-utils-checklists-de-engenharia.html)** ([projeto](projects-ai-utils-pt.html)) - uma skill nova para orientar trabalho em apps Android.
 - **O [mymessages](posts-telegram-mcp-callbacks-webhook-privados.html)** ([projeto](projects-mymessages-pt.html)) - os provedores Waxum e telegram-mcp.
-- **Este blog** - reescrevendo os posts do TCC e da Xdevolution, e o post que você está lendo.
+- **Este blog** - reescrevendo o [post do TCC](posts-xdevolution-tcc-tecnico.html) sobre a [Xdevolution](projects-xdevolution-pt.html), e o post que você está lendo.
 
 A maioria é uma história própria, com post próprio - os links acima levam lá. O que quero registrar aqui é o formato do fim de semana: quase nada do tempo foi digitando. Foi lendo o que o agente produzia, achando a premissa errada, e explicando o contexto que faltava.
 

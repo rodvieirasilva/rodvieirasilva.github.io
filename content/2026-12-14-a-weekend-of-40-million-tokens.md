@@ -43,7 +43,7 @@ Roughly one project per half-day. What actually got worked on this weekend, sess
 - **[phone-status](posts-phone-status-update-checker.html)** ([project](projects-phone-status.html)) - the update checker and GitHub releases.
 - **[ai-utils](posts-ai-utils-engineering-checklists.html)** ([project](projects-ai-utils.html)) - a new skill for guiding Android app work.
 - **[mymessages](posts-telegram-mcp-private-webhook-callbacks.html)** ([project](projects-mymessages.html)) - Waxum and telegram-mcp providers.
-- **This blog** - rewriting the TCC and Xdevolution posts, and the post you are reading.
+- **This blog** - rewriting the [TCC post](posts-xdevolution-technical-school-tcc.html) about [Xdevolution](projects-xdevolution.html), and the post you are reading.
 
 Most of them are their own story with their own post - the links above go there. What I want to capture here is the shape of the weekend: almost none of the time went into typing. It went into *reading what the agent produced, finding the one wrong assumption, and explaining the context it was missing.*
 
