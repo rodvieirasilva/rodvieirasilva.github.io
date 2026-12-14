@@ -30,3 +30,4 @@ Tudo é reproduzível a partir do repositório [setup-motg8power](https://github
 
 - [Do DragonBoard ao Moto G8 Power: Uma Nova Casa para o Homelab](posts-homelab-do-dragonboard-ao-motog8power.html)
 - [Como Meu Celular Aprendeu a Checar as Próprias Atualizações](posts-phone-status-checador-de-atualizacoes.html) - o helper de estatísticas/dashboard que roda neste celular.
+- [Como Faço Backup do Meu Homelab no Celular: 150 Mil E-mails em 5 GB](posts-arquivo-de-emails-no-celular.html) - o arquivo de e-mails: mbsync compilado no celular, movido para a área do root e deduplicado com hardlinks.

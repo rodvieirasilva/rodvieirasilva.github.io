@@ -29,3 +29,4 @@ Everything is reproducible from the [setup-motg8power](https://github.com/rodvie
 
 - [From DragonBoard to Moto G8 Power: A New Home for the Homelab](posts-homelab-from-dragonboard-to-motog8power.html)
 - [How My Phone Learned to Check Its Own Updates](posts-phone-status-update-checker.html) - the stats/dashboard helper that runs on this phone.
+- [How I Back Up My Phone Homelab: 150k Emails in 5 GB](posts-mail-archive-on-the-phone.html) - the mail archive: mbsync built on the phone, moved into root space and deduplicated with hardlinks.
