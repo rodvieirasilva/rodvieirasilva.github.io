@@ -15,7 +15,7 @@ Abri as estatísticas de uso num domingo à noite e vi que tinha queimado uns **
 
 ## De onde isso veio
 
-Eu faço a maior parte do meu trabalho paralelo em surtos, e este fim de semana foi um surto gigante. Tinha uma fila de repositórios "quase prontos" - um app de backup para Android, um widget da barra do Omarchy, uma ponte de webcam, um arquivo de e-mails num celular antigo - mais um blog que tinha ficado para trás. Normalmente cada um desses é uma noite. Desta vez sentei com o agente e emendei um no outro.
+Eu faço a maior parte do meu trabalho paralelo em surtos, e este fim de semana foi um surto gigante. Tinha uma fila de repositórios "quase prontos" - o [UBack, meu app de backup para Android](posts-uback-backup-android.html) ([projeto](projects-uback-pt.html)), o [homelab Moto G8 Power](projects-homelab-motog8power-pt.html) com o seu [arquivo de e-mails](posts-arquivo-de-emails-no-celular.html), o [phone-status](posts-phone-status-checador-de-atualizacoes.html) ([projeto](projects-phone-status-pt.html)), o [ai-utils](posts-ai-utils-checklists-de-engenharia.html) ([projeto](projects-ai-utils-pt.html)), o [mymessages](posts-telegram-mcp-callbacks-webhook-privados.html) ([projeto](projects-mymessages-pt.html)) - mais um blog que tinha ficado para trás. Normalmente cada um desses é uma noite. Desta vez sentei com o agente e emendei um no outro.
 
 Este post é a retrospectiva: o que essa quantidade de trabalho assistido de fato rendeu, e o que custou.
 
@@ -37,27 +37,26 @@ Essa proporção é a lição inteira do trabalho com IA: você paga para o mode
 
 ## O que os tokens construíram
 
-Mais ou menos um projeto por meio dia. Os deste fim de semana:
+Mais ou menos um projeto por meio dia. O que realmente foi trabalhado neste fim de semana, sessão por sessão:
 
-- **O [UBack](posts-uback-backup-android.html)**, meu app de backup Android - o que eu confio com o celular que roda meu homelab.
-- **O [SoundThis](posts-soundthis-streaming-de-audio-rust.html)**, transmitindo o áudio do meu desktop para qualquer navegador em Rust.
-- **Um widget de controle de ventoinha** para a barra do Omarchy - o [plugin](posts-plugin-omarchy-barra-asus-fan.html) e o seu [projeto](projects-omarchy-asus-fan-pt.html).
-- **O [PhoneCam](posts-phonecam-webcam-virtual-rust.html)**, transformando um Android em webcam do Linux.
-- **O visualizador de fluxo do [pje-fluxo](posts-pje-fluxo-visualizador-jbpm.html).**
-- **Um [arquivo de e-mails no celular](posts-arquivo-de-emails-no-celular.html)** - 150 mil e-mails deduplicados de 15 GB para 5 GB.
-- **A [skill de escritor deste blog](posts-blog-writer-mymessages-ai-utils-pt.html)** e o post que você está lendo.
+- **O [UBack](posts-uback-backup-android.html)**, meu [app de backup Android](projects-uback-pt.html) - backup incremental de WhatsApp para todas as tabelas, uma árvore de configuração por grupos e uma longa comparação entre backup via Glance e Maildir no Termux.
+- **O [homelab Moto G8 Power](projects-homelab-motog8power-pt.html)** - Thunderbird configurado para os backups de e-mail, o backup de e-mails movido para `/data/adb` e o [arquivo de e-mails](posts-arquivo-de-emails-no-celular.html) tomando forma.
+- **O [phone-status](posts-phone-status-checador-de-atualizacoes.html)** ([projeto](projects-phone-status-pt.html)) - o verificador de atualizações e as releases no GitHub.
+- **O [ai-utils](posts-ai-utils-checklists-de-engenharia.html)** ([projeto](projects-ai-utils-pt.html)) - uma skill nova para orientar trabalho em apps Android.
+- **O [mymessages](posts-telegram-mcp-callbacks-webhook-privados.html)** ([projeto](projects-mymessages-pt.html)) - os provedores Waxum e telegram-mcp.
+- **Este blog** - reescrevendo os posts do TCC e da Xdevolution, e o post que você está lendo.
 
-Cada um é uma história própria, com post próprio - os links acima levam lá. O que quero registrar aqui é o formato do fim de semana: quase nada do tempo foi digitando. Foi lendo o que o agente produzia, achando a premissa errada, e explicando o contexto que faltava.
+A maioria é uma história própria, com post próprio - os links acima levam lá. O que quero registrar aqui é o formato do fim de semana: quase nada do tempo foi digitando. Foi lendo o que o agente produzia, achando a premissa errada, e explicando o contexto que faltava.
 
 ## Obrigado, SubQ
 
-Tudo isso rodou no **SubQ Savant**, numa **conta de teste da SubQ** - e essa é a razão honesta pela qual eu pude ser tão ganancioso com contexto neste fim de semana. Um trial é um presente estranho: ele deixa você agir como se a ferramenta fosse gratuita tempo suficiente para descobrir o que você faria de verdade com ela.
+Tudo isso rodou no **SubQ Savant**, numa **conta de teste gratuita da [SubQ](https://subq.ai)** - e, para deixar claro: este fim de semana não me custou nada. Zero. Cada um daqueles 40 milhões de tokens foi de graça, e essa é a razão honesta pela qual eu pude ser tão ganancioso com contexto. Um trial é um presente estranho: ele deixa você agir como se a ferramenta fosse gratuita tempo suficiente para descobrir o que você faria de verdade com ela.
 
 O que descobri é que usei menos como autocomplete e mais como um par muito paciente. A parte caríssima e lenta de um projeto raramente são os primeiros 80%; é o último 20%, onde o bug é a libc do bionic ou o dedupe diz zero duplicatas e erra por 10 GB. É exatamente aí que um modelo capaz de carregar um repositório inteiro na cabeça se paga - e exatamente aí que parei de olhar para o contador de tokens.
 
 > Uma conta de teste não mostra só um produto. Ela mostra os seus próprios hábitos com ele. Terminei o fim de semana sabendo quais projetos eu vinha evitando porque exigiam mais contexto do que eu podia segurar sozinho.
 
-Valeu à SubQ pelo trial - e ao [celular do meu homelab](projects-homelab-motog8power-pt.html), que serviu metade desse trabalho sem reclamar enquanto eu seguia.
+Valeu à [SubQ](https://subq.ai) pelo trial gratuito - e ao [celular do meu homelab](projects-homelab-motog8power-pt.html), que serviu metade desse trabalho sem reclamar enquanto eu seguia.
 
 ## O que aprendi
 
