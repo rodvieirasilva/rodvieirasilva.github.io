@@ -64,7 +64,9 @@ It is a chat room where every participant is a program, and the interface is the
 
 ## The webhook that answered 401
 
-After the telegram-mcp merge, deliveries finally reached mymessages: the Telegram webhook answered 200. The waxum webhook did not - every delivery got a 401.
+A merge is not a deployment. [telegram-mcp #615](https://github.com/chigwell/telegram-mcp/pull/615) landed in [v3.5.17](https://github.com/chigwell/telegram-mcp/releases/tag/v3.5.17), and on the WhatsApp side [waxum #210](https://github.com/imtaqin/waxum/pull/210) added the private webhook allowlist while [waxum #209](https://github.com/imtaqin/waxum/pull/209) put the Android build in upstream CI. The previous post told the review story; this is what those merges looked like once the messages actually had to flow.
+
+Deliveries reached [mymessages](https://github.com/rodvieirasilva/mymessages): the Telegram webhook answered 200. The waxum webhook did not - every delivery got a 401.
 
 Two bugs were stacked. First, mymessages runs as `NT AUTHORITY\SYSTEM` under the Windows process-compose service, so `~/.credentials` resolved to the system profile instead of my user's - `WAXUM_WEBHOOK_SECRET` was never found, and the handler correctly rejected the deliveries. Second, the deployed `mymessages.exe` was stale: an SMB copy had silently failed while the exe was running, so the old watchdog kept killing the service every five minutes.
 
@@ -110,7 +112,7 @@ That is the same lesson as the web UI: "running" is not "ready". A probe has to 
 
 ## What is next
 
-On the waxum side, the same SSRF story from the Telegram post is being narrowed to a webhook-only CIDR allowlist ([#210](https://github.com/imtaqin/waxum/pull/210)), and the Android build is now part of upstream CI ([#209](https://github.com/imtaqin/waxum/pull/209)) - which means the submodule on my machine can eventually become a release download.
+On the waxum side, both PRs are merged now - the webhook-only CIDR allowlist ([#210](https://github.com/imtaqin/waxum/pull/210)) and the Android build in upstream CI ([#209](https://github.com/imtaqin/waxum/pull/209)) - which means the submodule on my machine can eventually become a release download.
 
 In the group, the next step is boring: more probes, fewer silent failures. A bot is only as good as the answer it gives when something is wrong.
 

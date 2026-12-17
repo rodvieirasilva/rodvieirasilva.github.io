@@ -65,7 +65,9 @@ sequenceDiagram
 
 ## O webhook que respondia 401
 
-Depois do merge no telegram-mcp, as entregas finalmente chegaram ao mymessages: o webhook do Telegram respondia 200. O do waxum não - toda entrega levava 401.
+Merge não é deploy. O [telegram-mcp #615](https://github.com/chigwell/telegram-mcp/pull/615) entrou na [v3.5.17](https://github.com/chigwell/telegram-mcp/releases/tag/v3.5.17), e do lado do WhatsApp o [waxum #210](https://github.com/imtaqin/waxum/pull/210) trouxe a allowlist de webhooks privados enquanto o [waxum #209](https://github.com/imtaqin/waxum/pull/209) colocou o build de Android no CI oficial. O post anterior contou a história da revisão; este é o que aconteceu com esses merges quando as mensagens precisaram de fato fluir.
+
+As entregas chegaram ao [mymessages](https://github.com/rodvieirasilva/mymessages): o webhook do Telegram respondia 200. O do waxum não - toda entrega levava 401.
 
 Eram dois bugs empilhados. Primeiro, o mymessages roda como `NT AUTHORITY\SYSTEM` dentro do serviço do process-compose no Windows, então o `~/.credentials` resolvia para o perfil do sistema em vez do meu - o `WAXUM_WEBHOOK_SECRET` nunca era encontrado, e o handler rejeitava as entregas com razão. Segundo, o `mymessages.exe` instalado estava velho: uma cópia por SMB tinha falhado silenciosamente com o executável em uso, e o watchdog antigo continuava matando o serviço a cada cinco minutos.
 
@@ -111,7 +113,7 @@ O process-compose mostrava o waxum rodando. A readiness probe estava verde. Verd
 
 ## Próximos passos
 
-Do lado do waxum, a mesma história de SSRF do post do Telegram está sendo estreitada para uma allowlist de CIDRs só para webhooks ([#210](https://github.com/imtaqin/waxum/pull/210)), e o build de Android agora faz parte do CI oficial ([#209](https://github.com/imtaqin/waxum/pull/209)) - o que significa que o submodule na minha máquina pode virar um download de release.
+Do lado do waxum, os dois PRs já estão mergeados - a allowlist de CIDRs só para webhooks ([#210](https://github.com/imtaqin/waxum/pull/210)) e o build de Android no CI oficial ([#209](https://github.com/imtaqin/waxum/pull/209)) - o que significa que o submodule na minha máquina pode virar um download de release.
 
 No grupo, o próximo passo é chato: mais probes, menos falhas silenciosas. Um bot só é tão bom quanto a resposta que ele dá quando algo está errado.
 
