@@ -112,3 +112,5 @@ The same problem exists on the WhatsApp side. My [waxum PR #210](https://github.
 On the phone, the next step is boring: update the Termux clone to v3.5.17 and set `TELEGRAM_ALLOW_PRIVATE_WEBHOOKS=1` so Telegram push events finally reach the vault.
 
 The contribution is listed in my [resume](/resume.html), and the PR is [chigwell/telegram-mcp#615](https://github.com/chigwell/telegram-mcp/pull/615).
+
+The next chapter is [The Night My Homelab Bots Talked to Other Bots](posts-bots-talking-to-bots.html) - what happened once the messages started flowing.

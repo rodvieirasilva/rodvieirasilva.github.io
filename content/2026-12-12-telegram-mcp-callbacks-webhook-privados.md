@@ -113,3 +113,5 @@ O mesmo problema existe no lado do WhatsApp. Meu [PR #210 no waxum](https://gith
 No celular, o próximo passo é chato: atualizar o clone do Termux para a v3.5.17 e definir `TELEGRAM_ALLOW_PRIVATE_WEBHOOKS=1` para os eventos de push do Telegram finalmente chegarem ao cofre.
 
 A contribuição está listada no meu [currículo](/resume-pt.html), e o PR é o [chigwell/telegram-mcp#615](https://github.com/chigwell/telegram-mcp/pull/615).
+
+O próximo capítulo é [A Noite em que Meus Bots do Homelab Conversaram com Outros Bots](posts-bots-conversando-com-bots.html) - o que aconteceu quando as mensagens começaram a fluir.
