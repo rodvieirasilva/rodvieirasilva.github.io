@@ -32,3 +32,4 @@ extra:
 ## Related Writing
 
 - [Customizing Every Screen on Omarchy 4.6: Boot, Login, Shutdown & Monitor Toggles](posts-omarchy-4-6-customizing-every-screen.html)
+- [How I Replaced Paid Music Streaming on Alexa with an 11 MB Rust Server in My Homelab](posts-alexa-youtube-music-homelab-rust.html) — running [rj-home-skill](projects-rj-home-skill.html) on this ASUS workstation.

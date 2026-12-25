@@ -33,3 +33,4 @@ extra:
 ## Artigo Relacionado
 
 - [Personalizando Cada Tela no Omarchy 4.6: Boot, Login, Desligamento e Toggle de Monitores](posts-omarchy-4-6-personalizando-cada-tela.html)
+- [Como Troquei o Streaming Pago na Alexa por um Servidor Rust de 11 MB no Meu Homelab](posts-alexa-musica-youtube-homelab-rust.html) — rodando o [rj-home-skill](projects-rj-home-skill-pt.html) neste notebook ASUS.
