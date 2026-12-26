@@ -34,3 +34,4 @@ extra:
 
 - [Ingestão Quase Instantânea: WhatsApp e Telegram no Mesmo Cofre SQLite](posts-mymessages-ingestao-quase-instantanea.html) - como funcionam o webhook, a consulta periódica limitada, a ingestão idempotente e os metadados de captura.
 - [Deixei a IA Ler Anos das Minhas Conversas para Aprender Meu Jeito - e Tive que Apagar Quase Tudo](posts-blog-writer-mymessages-ai-utils-pt.html) - usar o MCP somente-leitura para aprender meu estilo de escrita sem publicar nada privado.
+- [Meu Bot Resumiu 12 Mil Mensagens de um Grupo em 30 Segundos — e Mudou Como Eu Vejo Conversas Privadas](posts-conversas-privadas-sao-uma-rede-social.html) - por que aplicativos de mensagem também são rede social, o que muda quando se conecta uma IA ao arquivo e por que a maior parte do `mymessages` pertence a outras pessoas.

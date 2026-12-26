@@ -79,3 +79,5 @@ O cofre alimenta o *entendimento*, o skill guarda só os *traços*, e a regra ma
 O skill blog-writer agora descreve a voz sem uma única linha privada, e todo skill do ai-utils passa pela mesma regra de repositório público antes de sair. O próximo passo é uma verificação pequena no `mise run lint` que sinalize padrões suspeitos - telefones, chat ids, ids `@lid` - em Markdown, para o `grep` ser automático em vez de algo que eu preciso lembrar.
 
 O código fica no [ai-utils](https://github.com/rodvieirasilva/ai-utils) e o cofre no [mymessages](https://github.com/rodvieirasilva/mymessages); as páginas de projeto são [ai-utils](projects-ai-utils-pt.html) e [mymessages](projects-mymessages-pt.html).
+
+A continuação dessa reflexão está em [Meu Bot Resumiu 12 Mil Mensagens de um Grupo em 30 Segundos — e Mudou Como Eu Vejo Conversas Privadas](posts-conversas-privadas-sao-uma-rede-social.html), depois de ver o quão rápido um agente no celular consegue traçar o perfil de grupos inteiros a partir do mesmo cofre.

@@ -78,3 +78,5 @@ The vault feeds the *understanding*, the skill keeps only the *traits*, and the 
 The blog-writer skill now describes the voice without a single private line in it, and every skill in ai-utils goes through the same public-repo rule before it ships. Next I want a tiny check in `mise run lint` that flags suspicious patterns - phone numbers, chat ids, `@lid` ids - in Markdown, so the grep is automatic instead of something I have to remember.
 
 The code lives in [ai-utils](https://github.com/rodvieirasilva/ai-utils) and the vault in [mymessages](https://github.com/rodvieirasilva/mymessages); the project pages are [ai-utils](projects-ai-utils.html) and [mymessages](projects-mymessages.html).
+
+The follow-up reflection is [My Bot Summarized 12,000 Group Messages in 30 Seconds — and Changed How I See Private Chats](posts-private-chats-are-a-social-network.html), after I saw how fast an agent on my phone could profile entire group chats from the same vault.

@@ -33,3 +33,4 @@ extra:
 
 - [Near-Instant Ingestion: WhatsApp and Telegram into One Local Vault](posts-mymessages-instant-ingestion.html) - how webhook plus bounded polling, idempotent ingestion and capture metadata work.
 - [I Let My AI Read Years of My Chats to Learn My Voice - Then Had to Delete Almost All of It](posts-blog-writer-mymessages-ai-utils.html) - using the read-only MCP to learn my writing style without publishing anything private.
+- [My Bot Summarized 12,000 Group Messages in 30 Seconds — and Changed How I See Private Chats](posts-private-chats-are-a-social-network.html) - why messaging apps are a social network, what AI changes when plugged into an archive, and why most rows in `mymessages` belong to other people.
