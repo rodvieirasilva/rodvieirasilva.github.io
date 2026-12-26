@@ -30,7 +30,7 @@ Pelo menos era o que eu achava.
 
 No papel, a arquitetura batia: `arm64-v8a`, `aarch64`, kernel Linux `4.14`. No aparelho, rodar o binário oficial `linux-aarch64` devolvia uma das mensagens de erro mais enganosas do Linux:
 
-```console
+```bash
 $ ./ai-memory-linux-aarch64 --version
 bash: ./ai-memory-linux-aarch64: No such file or directory
 exit code: 1
@@ -43,7 +43,7 @@ O arquivo obviamente estava lá. O que não existia era o interpretador dinâmic
 
 No notebook, a saída foi direta: apontar o Cargo para o linker `aarch64-linux-android30-clang` do Android NDK e fazer o cross-compile de `-p ai-memory-cli --target aarch64-linux-android`. Compilou limpo, subiu no Moto G8 Power e estabilizou em cerca de 143 MB de RSS já com o modelo local MiniLM de 384 dimensões carregado.
 
-Por uns dois dias eu mantive um submódulo git, um script de 57 linhas para cross-compile e o binário de 57,8 MB commitado no `setup-motog8power` ([`59af7e1`](https://github.com/rodvieirasilva/setup-motog8power/commit/59af7e1aad2d775e78cb964499e2dda2fe11951b)). Funciona uma vez, mas vira trabalho braçal a cada nova versão. Como os runners `ubuntu-latest` do GitHub já vêm com o Android NDK instalado, validei um workflow de release no meu fork primeiro e abri o [PR #3009](https://github.com/akitaonrails/ai-memory/pull/3009) mirando a branch `release/3.8`.
+Por uns dois dias eu mantive um submódulo git, um script de 57 linhas para cross-compile e o binário de 57,8 MB commitado no [setup-motog8power](projects-homelab-motog8power-pt.html) ([`59af7e1`](https://github.com/rodvieirasilva/setup-motog8power/commit/59af7e1aad2d775e78cb964499e2dda2fe11951b)). Funciona uma vez, mas vira trabalho braçal a cada nova versão. Como os runners `ubuntu-latest` do GitHub já vêm com o Android NDK instalado, validei um workflow de release no meu fork primeiro e abri o [PR #3009](https://github.com/akitaonrails/ai-memory/pull/3009) mirando a branch `release/3.8`.
 
 ### A revisão que pegou uma corrida de 22 minutos
 
@@ -79,7 +79,7 @@ Com o `ai-memory` de pé no celular, rodei o `ai-memory backfill` sobre o histó
 
 Aí liguei o consolidador e o bootstrap com LLM apontando para o SubQ, um provedor compatível com a API da OpenAI, reiniciei o servidor e dei de cara com o segundo muro:
 
-```text
+```
 Unsupported value: 'temperature' must be 1.
 ```
 
@@ -136,7 +136,7 @@ flowchart LR
 
 Em 22 de dezembro de 2026 saiu o **[ai-memory `v3.8.0`](https://github.com/akitaonrails/ai-memory/releases/tag/v3.8.0)** — 51 adições, 4 mudanças e 58 correções, resumidos no [changelog oficial da v3.8.0](https://aimemory.sh/pt-br/download/#changelog). Ver o card de build Android arm64 para Termux em destaque na página da versão, junto do `llm_temperature` no changelog completo, deu um baita orgulho.
 
-E o melhor commit da semana inteira foi um commit de remoção. No `setup-motog8power` [`396f326`](https://github.com/rodvieirasilva/setup-motog8power/commit/396f326fe166e3a6756a07d2dd7eec42a0a6499a), eu removi `submodules/ai-memory`, apaguei o binário de 57,8 MB em `artifacts/ai-memory/` e joguei fora o script `build-ai-memory.sh` de 57 linhas. Agora o atualizador `ua` do próprio celular baixa `ai-memory-android-aarch64.tar.gz` e seu `.sha256` direto das Releases do GitHub, valida o checksum, troca o binário e reinicia o `ai-memory` pelo `process-compose`. No lado do notebook e do PicoClaw, o [ai-utils](projects-ai-utils-pt.html) [`8d80ae7`](https://github.com/rodvieirasilva/ai-utils/commit/8d80ae721e1f9d175f40a91727a6ada8eada9004) configura o endpoint MCP remoto, os hooks e as skills com um comando.
+E o melhor commit da semana inteira foi um commit de remoção. No [setup-motog8power](projects-homelab-motog8power-pt.html) [`396f326`](https://github.com/rodvieirasilva/setup-motog8power/commit/396f326fe166e3a6756a07d2dd7eec42a0a6499a), eu removi `submodules/ai-memory`, apaguei o binário de 57,8 MB em `artifacts/ai-memory/` e joguei fora o script `build-ai-memory.sh` de 57 linhas. Agora o atualizador `ua` do próprio celular baixa `ai-memory-android-aarch64.tar.gz` e seu `.sha256` direto das Releases do GitHub, valida o checksum, troca o binário e reinicia o `ai-memory` pelo `process-compose`. No lado do notebook e do PicoClaw, o [ai-utils](projects-ai-utils-pt.html) [`8d80ae7`](https://github.com/rodvieirasilva/ai-utils/commit/8d80ae721e1f9d175f40a91727a6ada8eada9004) configura o endpoint MCP remoto, os hooks e as skills com um comando.
 
 ## O que aprendi
 

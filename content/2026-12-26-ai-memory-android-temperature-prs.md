@@ -29,7 +29,7 @@ Or so I thought.
 
 On paper, the CPU matched: `arm64-v8a`, `aarch64`, Linux kernel `4.14`. On the device, running the official `linux-aarch64` binary produced one of Linux's most misleading error messages:
 
-```console
+```bash
 $ ./ai-memory-linux-aarch64 --version
 bash: ./ai-memory-linux-aarch64: No such file or directory
 exit code: 1
@@ -42,7 +42,7 @@ The file was obviously there. What did not exist was the ELF dynamic interpreter
 
 The fix on my laptop was straightforward: point Cargo at the Android NDK's `aarch64-linux-android30-clang` linker and cross-compile `-p ai-memory-cli --target aarch64-linux-android`. It built cleanly, booted on the Moto G8 Power, and settled at around 143 MB RSS with the local 384-dimensional MiniLM embedder loaded.
 
-For a couple of days I tracked a git submodule, a 57-line cross-compilation script, and the 57.8 MB compiled binary in `setup-motog8power` ([`59af7e1`](https://github.com/rodvieirasilva/setup-motog8power/commit/59af7e1aad2d775e78cb964499e2dda2fe11951b)). That works once, and turns into a chore on every release. Since GitHub's `ubuntu-latest` runners already ship the Android NDK, I tested a release workflow in my fork first and opened [PR #3009](https://github.com/akitaonrails/ai-memory/pull/3009) against `release/3.8`.
+For a couple of days I tracked a git submodule, a 57-line cross-compilation script, and the 57.8 MB compiled binary in [setup-motog8power](projects-homelab-motog8power.html) ([`59af7e1`](https://github.com/rodvieirasilva/setup-motog8power/commit/59af7e1aad2d775e78cb964499e2dda2fe11951b)). That works once, and turns into a chore on every release. Since GitHub's `ubuntu-latest` runners already ship the Android NDK, I tested a release workflow in my fork first and opened [PR #3009](https://github.com/akitaonrails/ai-memory/pull/3009) against `release/3.8`.
 
 ### The review that caught a 22-minute race
 
@@ -78,7 +78,7 @@ With `ai-memory` alive on the phone, I ran `ai-memory backfill` across my existi
 
 Then I wired the optional LLM consolidator and bootstrapper to SubQ, an OpenAI-compatible provider, restarted the server, and hit wall number two:
 
-```text
+```
 Unsupported value: 'temperature' must be 1.
 ```
 
@@ -135,7 +135,7 @@ flowchart LR
 
 On December 22, 2026, **[ai-memory `v3.8.0`](https://github.com/akitaonrails/ai-memory/releases/tag/v3.8.0)** went out — 51 additions, 4 changes, and 58 fixes, summarized on the official [ai-memory `v3.8.0` changelog](https://aimemory.sh/download/#changelog). Seeing the Android arm64 build for Termux right there on the release page card alongside `llm_temperature` in the full changelog was a great feeling.
 
-And the best commit of the whole week was a deletion commit. In `setup-motog8power` [`396f326`](https://github.com/rodvieirasilva/setup-motog8power/commit/396f326fe166e3a6756a07d2dd7eec42a0a6499a), I removed `submodules/ai-memory`, deleted the 57.8 MB committed binary under `artifacts/ai-memory/`, and deleted the 57-line `build-ai-memory.sh` cross-compile script. Now the phone's `ua` updater pulls `ai-memory-android-aarch64.tar.gz` and its `.sha256` directly from GitHub Releases, verifies the checksum, swaps the binary, and restarts `ai-memory` under `process-compose`. On the workstation and PicoClaw side, [ai-utils](projects-ai-utils.html) [`8d80ae7`](https://github.com/rodvieirasilva/ai-utils/commit/8d80ae721e1f9d175f40a91727a6ada8eada9004) wires the remote MCP endpoint, hooks, and skills in one command.
+And the best commit of the whole week was a deletion commit. In [setup-motog8power](projects-homelab-motog8power.html) [`396f326`](https://github.com/rodvieirasilva/setup-motog8power/commit/396f326fe166e3a6756a07d2dd7eec42a0a6499a), I removed `submodules/ai-memory`, deleted the 57.8 MB committed binary under `artifacts/ai-memory/`, and deleted the 57-line `build-ai-memory.sh` cross-compile script. Now the phone's `ua` updater pulls `ai-memory-android-aarch64.tar.gz` and its `.sha256` directly from GitHub Releases, verifies the checksum, swaps the binary, and restarts `ai-memory` under `process-compose`. On the workstation and PicoClaw side, [ai-utils](projects-ai-utils.html) [`8d80ae7`](https://github.com/rodvieirasilva/ai-utils/commit/8d80ae721e1f9d175f40a91727a6ada8eada9004) wires the remote MCP endpoint, hooks, and skills in one command.
 
 ## What I learned
 

@@ -32,3 +32,4 @@ extra:
 - [Construindo o ai-utils: Checklists de Engenharia Agnósticos de Tecnologia para Agentes de IA](posts-ai-utils-checklists-de-engenharia.html)
 - [Deixei a IA Ler Anos das Minhas Conversas para Aprender Meu Jeito - e Tive que Apagar Quase Tudo](posts-blog-writer-mymessages-ai-utils-pt.html)
 - [Como Troquei o Streaming Pago na Alexa por um Servidor Rust de 11 MB no Meu Homelab](posts-alexa-musica-youtube-homelab-rust.html) — construído de ponta a ponta com os checklists de backend e CLI ([rj-home-skill](projects-rj-home-skill-pt.html)).
+- [Como Coloquei o ai-memory no Meu Homelab de Celular — e Mandei os Dois PRs para a v3.8.0](posts-ai-memory-android-temperatura-prs.html) — configurando MCP remoto, hooks e skills do `ai-memory` no OpenCode, Antigravity e PicoClaw.
