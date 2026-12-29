@@ -89,6 +89,7 @@ Instead of mandating an automatic migration, MEAD defines **four re-evaluation t
 
 ## Related Pages
 
+- The fault-tolerant Rust virtual webcam I built to present this thesis live: [I Built a Fault-Tolerant Linux Webcam in Rust So My MBA Defense Wouldn't Drop](posts-phonecam-virtual-webcam-rust.html) ([phonecam project](projects-phonecam.html)).
 - Full academic & career background on my [Resume](resume.html) and [About](about.html) pages.
 - My undergraduate Computer Engineering thesis at FACENS: [Compiler With Fuzzy](projects-compiler-with-fuzzy.html).
 - Behind the scenes of this site: [Welcome to My New Home on the Web](posts-welcome-to-my-new-home-on-the-web.html).

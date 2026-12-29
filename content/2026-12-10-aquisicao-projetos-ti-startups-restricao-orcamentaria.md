@@ -90,6 +90,7 @@ Em vez de impor migrações automáticas, o MEAD sugere **quatro gatilhos de rea
 
 ## Páginas Relacionadas
 
+- A webcam virtual em Rust que construí para apresentar este TCC ao vivo sem risco de queda: [Criei uma Webcam Virtual em Rust à Prova de Falhas Para Não Cair na Banca do Meu TCC](posts-phonecam-webcam-virtual-rust.html) ([projeto phonecam](projects-phonecam-pt.html)).
 - Formação completa e experiência no meu [Currículo](resume-pt.html) e na página [Sobre](about-pt.html).
 - Meu TCC da graduação em Engenharia da Computação na FACENS: [Compiler With Fuzzy](projects-compiler-with-fuzzy-pt.html).
 - Bastidores técnicos deste site: [Bem-vindo à Minha Nova Casa na Web](posts-bem-vindo-ao-meu-novo-site.html).
