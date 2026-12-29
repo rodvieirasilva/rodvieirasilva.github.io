@@ -21,7 +21,7 @@ extra:
 - **Custom Omarchy Shell & Quickshell Plugins:**
   - **`rvs.monitor`** (cloned from `omarchy.monitor`): restores per-display on/off toggles at the top of the Display panel (`DISPLAYS`) plus a **Disable display** right-click action on the Layout map, backed by `omarchy-hyprland-monitor-internal` and Hyprland toggle state files (with a safety guard against disabling the last active screen).
   - **`rvs.asus-fan`** ([`omarchy-asus-fan`](https://github.com/rodvieirasilva/omarchy-asus-fan)) + udev rule (`99-asus-fan-pwm.rules`): grants `wheel` passwordless control over `asus-nb-wmi` `pwm1_enable` (`0` = Full Speed, `2` = BIOS Auto).
-  - **`rvs.lock`** (cloned from `omarchy.lock`) and curated top-bar `shell.json` layout (`dc.ai-usage`, `soundthis`, Google Drive, weather, world clock).
+  - **`rvs.lock`** (cloned from `omarchy.lock`) and curated top-bar `shell.json` layout (`dc.ai-usage`, [SoundThis](projects-soundthis.html), Google Drive, weather, world clock).
 - **End-to-End Update-Safe Branding (Omarchy 4.6):** Centered blue `R ♥ J` calligraphy theme across every stage without ever modifying `/usr/share/omarchy/` — Limine bootloader (`5s` timeout, transparent terminal backdrop), `rj-splash` `mkinitcpio` hook for `omarchy-splash` boot/LUKS unlock (8-bit PNG for Qt's software renderer), `greetd` login wrapper (`/usr/local/share/rj-splash/ui/` with real QML copies), `/usr/local/bin/omarchy-launch-shell` wrapper for seamless `startup-cover.qml`, lock screen, ASCII screensaver, and 8-bit `shutdown.png` for `ShutdownCover.qml` + Plymouth.
 - **Storage, Networking & Peripherals:**
   - **Ryzen NAS SMB auto-mount** (`~/NAS`) via `mount-nas.sh`, `systemd` user service + retry timer, and GNOME Keyring registration for passwordless Flea/GVFS access.
@@ -32,4 +32,5 @@ extra:
 ## Related Writing
 
 - [Customizing Every Screen on Omarchy 4.6: Boot, Login, Shutdown & Monitor Toggles](posts-omarchy-4-6-customizing-every-screen.html)
+- [One Headset for Two Laptops: Pairing SoundThis and lan-mouse Every Day](posts-soundthis-desktop-audio-streaming.html) — pairing `lan-mouse` with [SoundThis](projects-soundthis.html) across my multi-laptop desk.
 - [How I Replaced Paid Music Streaming on Alexa with an 11 MB Rust Server in My Homelab](posts-alexa-youtube-music-homelab-rust.html) — running [rj-home-skill](projects-rj-home-skill.html) on this ASUS workstation.

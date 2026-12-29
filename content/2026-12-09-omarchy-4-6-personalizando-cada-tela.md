@@ -65,5 +65,6 @@ Para fechar o script de provisionamento:
 ## Páginas Relacionadas
 
 - Projeto: [Setup ASUS](projects-setup-asus-pt.html)
+- Áudio combinado com `lan-mouse` na mesma mesa: [Um Fone Para Dois Notebooks: Como Uso o SoundThis com o lan-mouse Todo Dia](posts-soundthis-streaming-de-audio-rust.html) ([SoundThis](projects-soundthis-pt.html))
 - O plugin de controle da ventoinha na barra superior: [omarchy-asus-fan](projects-omarchy-asus-fan-pt.html)
 - [Meu currículo](resume-pt.html)

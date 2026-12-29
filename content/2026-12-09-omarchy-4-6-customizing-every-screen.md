@@ -64,5 +64,6 @@ Rounding out the provisioning script:
 ## Related Pages
 
 - Project: [Setup ASUS](projects-setup-asus.html)
+- Audio pairing with `lan-mouse` on the same desk: [One Headset for Two Laptops: Pairing SoundThis and lan-mouse Every Day](posts-soundthis-desktop-audio-streaming.html) ([SoundThis](projects-soundthis.html))
 - The fan-control plugin from the top bar: [omarchy-asus-fan](projects-omarchy-asus-fan.html)
 - [My resume](resume.html)

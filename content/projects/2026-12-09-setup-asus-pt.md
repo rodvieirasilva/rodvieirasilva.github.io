@@ -22,7 +22,7 @@ extra:
 - **Omarchy Shell e Plugins Quickshell Customizados:**
   - **`rvs.monitor`** (clone de `omarchy.monitor`): devolve o toggle individual de monitores no topo do painel (`DISPLAYS`) e a opção **Disable display** no clique direito do mapa de layout, usando `omarchy-hyprland-monitor-internal` e arquivos de estado do Hyprland (com trava de segurança para nunca desativar a última tela ativa).
   - **`rvs.asus-fan`** ([`omarchy-asus-fan`](https://github.com/rodvieirasilva/omarchy-asus-fan)) + regra udev (`99-asus-fan-pwm.rules`): libera controle de `pwm1_enable` (`asus-nb-wmi`) sem senha para o grupo `wheel` (`0` = Velocidade Máxima, `2` = Automático da BIOS).
-  - **`rvs.lock`** (clone de `omarchy.lock`) e layout personalizado da barra em `shell.json` (`dc.ai-usage`, `soundthis`, Google Drive, clima e relógios mundiais).
+  - **`rvs.lock`** (clone de `omarchy.lock`) e layout personalizado da barra em `shell.json` (`dc.ai-usage`, [SoundThis](projects-soundthis-pt.html), Google Drive, clima e relógios mundiais).
 - **Branding Completo e à Prova de Atualizações (Omarchy 4.6):** Tema caligráfico azul `R ♥ J` em todas as etapas sem tocar em `/usr/share/omarchy/` — bootloader Limine centralizado (`5s`, fundo transparente), hook `rj-splash` no `mkinitcpio` para o `omarchy-splash` de boot/LUKS (PNG 8 bits para o renderizador por software do Qt), wrapper do `greetd` (`/usr/local/share/rj-splash/ui/` com cópias reais dos QMLs), wrapper `/usr/local/bin/omarchy-launch-shell` para o `startup-cover.qml`, tela de bloqueio, screensaver ASCII e `shutdown.png` de 8 bits para `ShutdownCover.qml` + Plymouth.
 - **Armazenamento, Rede e Periféricos:**
   - **Montagem automática do NAS Ryzen via SMB** (`~/NAS`) com `mount-nas.sh`, serviço + timer `systemd` com retry de rede e credenciais no GNOME Keyring para acesso sem senha no Flea/GVFS.
@@ -33,4 +33,5 @@ extra:
 ## Artigo Relacionado
 
 - [Personalizando Cada Tela no Omarchy 4.6: Boot, Login, Desligamento e Toggle de Monitores](posts-omarchy-4-6-personalizando-cada-tela.html)
+- [Um Fone Para Dois Notebooks: Como Uso o SoundThis com o lan-mouse Todo Dia](posts-soundthis-streaming-de-audio-rust.html) — combinando `lan-mouse` e [SoundThis](projects-soundthis-pt.html) na minha mesa com dois notebooks.
 - [Como Troquei o Streaming Pago na Alexa por um Servidor Rust de 11 MB no Meu Homelab](posts-alexa-musica-youtube-homelab-rust.html) — rodando o [rj-home-skill](projects-rj-home-skill-pt.html) neste notebook ASUS.
