@@ -107,4 +107,4 @@ I also ran the Bash and build-hygiene checklists from [ai-utils](projects-ai-uti
 
 The Mi Box 4 is finally quiet, snappy, and pleasant to turn on every evening. If I ever upgrade to Android `12`, the SDK guards in `tune.sh` are ready — until then, `PI.3933` at `61%` disk with a clean navy home screen and working voice search needs nothing else.
 
-Explore the [setup-mibox4 project page](projects-setup-mibox4.html), [RJ Files](projects-rj-files.html) ([full story](posts-rj-files-android-tv-folder-picker.html)), [setup-motog8power](projects-homelab-motog8power.html), and [rj-home-skill](projects-rj-home-skill.html).
+Explore the [setup-mibox4 project page](projects-setup-mibox4.html), the follow-up [RJ Super Launcher](projects-rj-launcher.html) ([AI-first REST & MCP TV launcher post](posts-rj-launcher-ai-first-android-tv-api-mcp.html)), [RJ Files](projects-rj-files.html) ([full story](posts-rj-files-android-tv-folder-picker.html)), [setup-motog8power](projects-homelab-motog8power.html), and [rj-home-skill](projects-rj-home-skill.html).

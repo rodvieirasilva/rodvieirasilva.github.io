@@ -108,4 +108,4 @@ Também apliquei os checklists de Bash e higiene de build do [ai-utils](projects
 
 O Mi Box 4 finalmente ficou silencioso, rápido e gostoso de usar toda noite. Se algum dia eu atualizar para o Android `12`, as checagens de SDK no `tune.sh` já estão prontas — até lá, `PI.3933` com `61%` de disco, tela azul-marinho limpa e busca por voz funcionando não pede mais nada.
 
-Veja a [página do projeto setup-mibox4](projects-setup-mibox4-pt.html), o [RJ Files](projects-rj-files-pt.html) ([história completa](posts-rj-files-seletor-pastas-android-tv.html)), o [setup-motog8power](projects-homelab-motog8power-pt.html) e o [rj-home-skill](projects-rj-home-skill-pt.html).
+Veja a [página do projeto setup-mibox4](projects-setup-mibox4-pt.html), a continuação no [RJ Super Launcher](projects-rj-launcher-pt.html) ([artigo sobre o launcher com API e MCP para IA](posts-rj-launcher-android-tv-ia-api-mcp.html)), o [RJ Files](projects-rj-files-pt.html) ([história completa](posts-rj-files-seletor-pastas-android-tv.html)), o [setup-motog8power](projects-homelab-motog8power-pt.html) e o [rj-home-skill](projects-rj-home-skill-pt.html).
