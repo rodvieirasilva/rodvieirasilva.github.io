@@ -54,6 +54,8 @@ flowchart LR
 
 The scale is not a demo: 6.6 GB of agent data on this machine - 4.3 GB of managed accounts, 958 MB of session transcripts, a 367 MB session database. That is what a workflow looks like after months of daily use, not after a weekend experiment.
 
+![Orca in my agent workflow: 21 projects, 22 worktrees, 106 sessions, 25 skills, 2 automations, 464 commands, 6.6 GB of agent data](/static/posts/covers/posts-orca-agent-workspace.png)
+
 And the machine question: Orca reaches machines through its own paired hosts and environments instead of my SSH config. Where I used to need an interactive SSH session to get a pane on a remote box, the workspace handles it.
 
 ## The phone in the loop

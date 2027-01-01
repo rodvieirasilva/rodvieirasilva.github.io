@@ -55,6 +55,8 @@ flowchart LR
 
 A escala não é demonstração: 6,6 GB de dados de agente nesta máquina - 4,3 GB de contas gerenciadas, 958 MB de transcrições de sessão, um banco de sessões de 367 MB. É a cara de um fluxo de trabalho depois de meses de uso diário, não de um experimento de fim de semana.
 
+![Orca no meu fluxo de agentes: 21 projetos, 22 worktrees, 106 sessões, 25 skills, 2 automações, 464 comandos, 6,6 GB de dados de agente](/static/posts/covers/posts-orca-workspace-de-agentes.png)
+
 E a questão das máquinas: o Orca chega nas máquinas pelos próprios hosts e ambientes emparelhados, em vez da minha config de SSH. Onde antes eu precisava de uma sessão SSH interativa para ter um painel numa máquina remota, o workspace resolve.
 
 ## O celular no meio
