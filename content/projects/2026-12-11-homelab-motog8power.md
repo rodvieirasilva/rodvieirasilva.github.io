@@ -22,12 +22,14 @@ What runs on it:
 - **waxum** - the Rust WhatsApp API gateway, cross-compiled for Android (static musl via Zig, and the Android NDK)
 - **telegram-mcp** - a Telegram MCP server for coding agents
 - **ai-memory** - shared long-term memory server for coding agents over HTTP MCP (`memory.home.arpa`), running the official Android `aarch64` release binary from [`v3.8.0`](https://github.com/akitaonrails/ai-memory/releases/tag/v3.8.0)
+- **OpenObserve** + vmagent + a minimal OpenTelemetry Collector - logs, metrics and traces for every service on the phone, with six dashboards served through Glance
 - A fixed adb port (`5555`), Magisk boot scripts, and a reversible debloat of Motorola/Google apps
 
 Everything is reproducible from the [setup-motog8power](https://github.com/rodvieirasilva/setup-motog8power) repository: install, configure, check and test scripts plus the documentation.
 
 ## Related Post
 
+- [My Homelab Finally Tells Me Why It Broke](posts-openobserve-homelab-observability.html) - logs, metrics and traces for every service in one OpenObserve instance on this phone.
 - [From DragonBoard to Moto G8 Power: A New Home for the Homelab](posts-homelab-from-dragonboard-to-motog8power.html)
 - [How My Phone Learned to Check Its Own Updates](posts-phone-status-update-checker.html) - the stats/dashboard helper that runs on this phone.
 - [How I Back Up My Phone Homelab: 150k Emails in 5 GB](posts-mail-archive-on-the-phone.html) - the mail archive: mbsync built on the phone, moved into root space and deduplicated with hardlinks.
