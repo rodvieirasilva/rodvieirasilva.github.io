@@ -1,7 +1,7 @@
 ---
 language: pt
 stream: posts
-title: "SSH no Windows Não Funcionou - Então Mudei Todo o Meu Fluxo de Agentes para o Orca"
+title: "Como Integrei o Orca no Meu Fluxo de Trabalho com Agentes de IA"
 slug: orca-workspace-de-agentes
 date: 2027-01-01
 translates: posts-orca-agent-workspace

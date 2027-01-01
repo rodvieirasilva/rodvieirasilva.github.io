@@ -1,7 +1,7 @@
 ---
 language: en
 stream: posts
-title: "SSH Into Windows Didn't Work - So I Moved My Whole Agent Workflow to Orca"
+title: "How I Integrated Orca Into My AI Agent Workflow"
 slug: orca-agent-workspace
 date: 2027-01-01
 extra:
