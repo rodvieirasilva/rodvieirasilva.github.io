@@ -10,11 +10,11 @@ run = "npm install"
 
 [tasks.build]
 description = "Stamp release metadata, build the static site with Marmite, copy SEO files, and generate resume PDF/MD exports"
-run = "node scripts/stamp-release.mjs && rm -rf site && marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/ && node scripts/generate-resume-exports.mjs"
+run = "node scripts/stamp-release.mjs && node scripts/stamp-observability.mjs && rm -rf site && marmite . site --force --check-internal-links true && cp seo/robots.txt seo/favicon.ico seo/llms.txt seo/site.webmanifest site/ && node scripts/generate-resume-exports.mjs"
 
 [tasks.dev]
 description = "Stamp release metadata, then build, watch, and serve locally with Marmite"
-run = "node scripts/stamp-release.mjs && marmite . site --serve --watch --bind 127.0.0.1:8000"
+run = "node scripts/stamp-release.mjs && node scripts/stamp-observability.mjs && marmite . site --serve --watch --bind 127.0.0.1:8000"
 
 [tasks."test:unit"]
 description = "Run build and content integrity tests"

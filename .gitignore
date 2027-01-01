@@ -1,6 +1,9 @@
 node_modules/
 site/
 templates/_build_info.html
+templates/_observability.html
+.env
+.env.local
 .DS_Store
 test-results/
 playwright-report/

@@ -12,4 +12,6 @@ paths = [
   '''docs/.*\.(png|gif)''',
   '''static/.*\.(jpg|png|ico|svg)''',
   '''seo/.*\.ico''',
+  '''^\.env(\.local)?$''',
+  '''^templates/_observability\.html$''',
 ]
