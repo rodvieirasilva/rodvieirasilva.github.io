@@ -49,6 +49,7 @@ test("observability is enabled when a RUM token is configured and disabled witho
   assert.equal(off.enabled, false);
   assert.equal(off.clientToken, "");
   assert.equal(off.site, "observe.home.arpa");
+  assert.equal(off.httpsSite, "motog8power.bicolor-goanna.ts.net:9465");
   assert.equal(off.service, "rodvieirasilva.github.io");
   assert.equal(off.env, "homelab");
 

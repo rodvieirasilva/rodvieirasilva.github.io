@@ -67,6 +67,7 @@ export function resolveObservabilityConfig(env = loadEnv(), meta = {}) {
     enabled,
     clientToken: enabled ? token : "",
     site: String(env.OBSERVABILITY_SITE || "observe.home.arpa").trim(),
+    httpsSite: String(env.OBSERVABILITY_HTTPS_SITE || "motog8power.bicolor-goanna.ts.net:9465").trim(),
     organization: String(env.OBSERVABILITY_ORG || "default").trim(),
     service: String(env.OBSERVABILITY_SERVICE || "rodvieirasilva.github.io").trim(),
     env: String(env.OBSERVABILITY_ENV || "homelab").trim(),

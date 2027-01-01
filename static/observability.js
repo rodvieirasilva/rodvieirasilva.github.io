@@ -1,13 +1,15 @@
 // Optional OpenObserve RUM + browser logs loader for the blog.
 //
 // Config comes from window.__OO_RUM_CONFIG__, generated at build time by
-// scripts/stamp-observability.mjs from .env/.env.local/env. By default
-// observability is disabled and this script does nothing at all (no network
-// requests, no console output), so the public GitHub Pages build is unaffected.
+// scripts/stamp-observability.mjs from OBSERVABILITY_* env/.env/.env.local.
+// Without a RUM token this script does nothing at all (no network requests,
+// no console output), so builds without a token are unaffected.
 //
-// When enabled (local builds running on the homelab LAN), it probes the
-// OpenObserve endpoint first and only loads the SDK if the server answers.
-// Every path is guarded: telemetry can never break the page.
+// When enabled it probes the OpenObserve /healthz endpoint and only loads the
+// SDK if the server answers. Browsers block mixed content, so an HTTPS page
+// only probes HTTPS candidates (the LAN HTTPS endpoint); an HTTP page probes
+// the plain HTTP one first. Every path is guarded: telemetry can never break
+// the page.
 (function () {
   "use strict";
   try {
@@ -15,7 +17,11 @@
     if (!cfg || cfg.enabled !== true || !cfg.clientToken) return;
     // Only run from origins that are allowed by OpenObserve CORS; anything
     // else (e.g. a random local test server) stays silent.
-    if (Array.isArray(cfg.allowedOrigins) && cfg.allowedOrigins.length > 0 && cfg.allowedOrigins.indexOf(location.origin) === -1) {
+    if (
+      Array.isArray(cfg.allowedOrigins) &&
+      cfg.allowedOrigins.length > 0 &&
+      cfg.allowedOrigins.indexOf(location.origin) === -1
+    ) {
       return;
     }
 
@@ -23,8 +29,21 @@
     var vendorBase = scriptEl
       ? new URL("vendor/", scriptEl.src)
       : new URL("/static/vendor/", location.href);
-    var scheme = cfg.insecureHTTP ? "http://" : "https://";
-    var base = scheme + cfg.site;
+
+    function buildCandidates() {
+      var pageHttps = location.protocol === "https:";
+      var list = [];
+      function add(site, insecureHTTP) {
+        if (!site) return;
+        if (pageHttps && insecureHTTP) return; // mixed content would be blocked
+        list.push({ site: site, insecureHTTP: !!insecureHTTP });
+      }
+      add(cfg.site, cfg.insecureHTTP);
+      add(cfg.httpsSite, false);
+      return list;
+    }
+
+    var candidates = buildCandidates();
     var ready = false;
 
     function loadScript(url, onload) {
@@ -44,19 +63,19 @@
       document.head.appendChild(el);
     }
 
-    function initSdks() {
+    function initSdks(choice) {
       if (ready || !window.O2_RUM || !window.O2_LOGS) return;
       ready = true;
       var org = cfg.organization || "default";
       var common = {
         clientToken: cfg.clientToken,
-        site: cfg.site,
+        site: choice.site,
         organizationIdentifier: org,
         service: cfg.service,
         env: cfg.env,
         version: cfg.version,
         apiVersion: cfg.apiVersion || "v1",
-        insecureHTTP: !!cfg.insecureHTTP,
+        insecureHTTP: !!choice.insecureHTTP,
       };
       window.O2_RUM.onReady(function () {
         try {
@@ -105,27 +124,32 @@
       });
     }
 
-    function probeAndLoad() {
+    function probe(index) {
+      if (index >= candidates.length) return;
+      var choice = candidates[index];
       var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       var timer = setTimeout(function () {
         if (controller) controller.abort();
       }, cfg.probeTimeoutMs || 1500);
       var options = { method: "GET", mode: "no-cors", cache: "no-store" };
       if (controller) options.signal = controller.signal;
+      var base = (choice.insecureHTTP ? "http://" : "https://") + choice.site;
       fetch(base + "/healthz", options)
         .then(function () {
           clearTimeout(timer);
           loadScript(new URL("openobserve-rum.js", vendorBase).href, function () {
-            loadScript(new URL("openobserve-logs.js", vendorBase).href, initSdks);
+            loadScript(new URL("openobserve-logs.js", vendorBase).href, function () {
+              initSdks(choice);
+            });
           });
         })
         .catch(function () {
           clearTimeout(timer);
-          /* OpenObserve not reachable (e.g. off the homelab LAN): stay silent */
+          probe(index + 1);
         });
     }
 
-    probeAndLoad();
+    probe(0);
   } catch (e) {
     /* never break the page */
   }

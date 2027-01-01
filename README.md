@@ -61,7 +61,7 @@ The deployed GitHub Pages build receives the RUM token from the `OBSERVABILITY_R
 
 How it works:
 - `scripts/stamp-observability.mjs` reads `OBSERVABILITY_*` from the environment, `.env` and `.env.local`, and writes the gitignored `templates/_observability.html` with `window.__OO_RUM_CONFIG__`.
-- `static/observability.js` returns immediately unless a RUM token is configured and enabled; when enabled it first probes `http(s)://<OBSERVABILITY_SITE>/healthz` with a short timeout. Only if OpenObserve answers does it load the vendored SDKs (`static/vendor/openobserve-rum.js` and `openobserve-logs.js`, v0.4.4) and start sending events to `_rumdata` / `_rumlog`. Any failure is swallowed — telemetry can never break the page.
+- `static/observability.js` returns immediately unless a RUM token is configured and enabled; when enabled it first probes `http(s)://<OBSERVABILITY_SITE>/healthz` (or the HTTPS candidate `OBSERVABILITY_HTTPS_SITE` when the page itself is HTTPS, since browsers block mixed content) with a short timeout. Only if OpenObserve answers does it load the vendored SDKs (`static/vendor/openobserve-rum.js` and `openobserve-logs.js`, v0.4.4) and start sending events to `_rumdata` / `_rumlog`. Any failure is swallowed — telemetry can never break the page.
 - It only runs from origins listed in `OBSERVABILITY_ALLOWED_ORIGINS` (default `http://127.0.0.1:8000,http://localhost:8000,https://rodvieirasilva.github.io`), which must also be allowed in OpenObserve's `ZO_CORS_ALLOWED_ORIGINS`.
 - Custom events: `blog:view`, `blog:theme_toggle`, `blog:lang_toggle`, `blog:search_toggle`; context: `app`, `git_sha`, `release_datetime`, plus `service`/`env`/`version` on every event.
 
