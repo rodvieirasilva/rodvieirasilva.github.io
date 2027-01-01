@@ -44,7 +44,7 @@ test("loadEnv: .env.local overrides .env, process env overrides both", () => {
   }
 });
 
-test("observability is disabled by default and requires both enabled=true and a token", () => {
+test("observability is enabled when a RUM token is configured and disabled without one", () => {
   const off = resolveObservabilityConfig({}, {});
   assert.equal(off.enabled, false);
   assert.equal(off.clientToken, "");
@@ -52,25 +52,34 @@ test("observability is disabled by default and requires both enabled=true and a 
   assert.equal(off.service, "rodvieirasilva.github.io");
   assert.equal(off.env, "homelab");
 
-  const noToken = resolveObservabilityConfig({ OBSERVABILITY_ENABLED: "true" }, {});
-  assert.equal(noToken.enabled, false);
+  const on = resolveObservabilityConfig({ OBSERVABILITY_RUM_TOKEN: "rum-x" }, {});
+  assert.equal(on.enabled, true);
+  assert.equal(on.clientToken, "rum-x");
 
-  const noFlag = resolveObservabilityConfig({ OBSERVABILITY_RUM_TOKEN: "rum-x" }, {});
-  assert.equal(noFlag.enabled, false);
+  const forcedOff = resolveObservabilityConfig(
+    { OBSERVABILITY_ENABLED: "false", OBSERVABILITY_RUM_TOKEN: "rum-x" },
+    {}
+  );
+  assert.equal(forcedOff.enabled, false);
+  assert.equal(forcedOff.clientToken, "");
 
-  const on = resolveObservabilityConfig(
+  const tuned = resolveObservabilityConfig(
     {
-      OBSERVABILITY_ENABLED: "true",
       OBSERVABILITY_RUM_TOKEN: "rum-x",
       OBSERVABILITY_VERSION: "v1.7.1",
       OBSERVABILITY_SESSION_SAMPLE_RATE: "50",
     },
     {}
   );
-  assert.equal(on.enabled, true);
-  assert.equal(on.clientToken, "rum-x");
-  assert.equal(on.version, "v1.7.1");
-  assert.equal(on.sessionSampleRate, 50);
+  assert.equal(tuned.enabled, true);
+  assert.equal(tuned.clientToken, "rum-x");
+  assert.equal(tuned.version, "v1.7.1");
+  assert.equal(tuned.sessionSampleRate, 50);
+  assert.deepEqual(tuned.allowedOrigins, [
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "https://rodvieirasilva.github.io",
+  ]);
 });
 
 test("jsonForTemplate escapes dots inside strings so Marmite does not rewrite versions", () => {
@@ -88,9 +97,7 @@ test("renderObservabilityHtml references the loader and embeds the disabled conf
   assert.ok(html.includes("static/observability.js"));
 });
 
-test("built site ships a disabled observability config by default (no LAN probe on GitHub Pages)", () => {
-  // A local .env.local intentionally enables observability for `mise run dev`.
-  if (fs.existsSync(path.resolve(__dirname, "../../.env.local"))) return;
+test("built site embeds a parseable observability config and never enables without a token", () => {
   const indexPath = path.join(SITE_DIR, "index.html");
   if (!fs.existsSync(indexPath)) return; // build not present, unit run before build
   const html = fs.readFileSync(indexPath, "utf8");
@@ -98,6 +105,8 @@ test("built site ships a disabled observability config by default (no LAN probe 
   const m = html.match(/window\.__OO_RUM_CONFIG__\s*=\s*(\{.*?\});/);
   assert.ok(m, "config script must be a single-line JSON object");
   const cfg = JSON.parse(m[1]);
-  assert.equal(cfg.enabled, false, "the committed build must not enable local observability");
-  assert.equal(cfg.clientToken, "");
+  assert.ok(Array.isArray(cfg.allowedOrigins) && cfg.allowedOrigins.length > 0);
+  assert.equal(cfg.service, "rodvieirasilva.github.io");
+  assert.equal(cfg.env, "homelab");
+  if (!cfg.enabled) assert.equal(cfg.clientToken, "");
 });

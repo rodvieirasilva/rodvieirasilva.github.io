@@ -54,6 +54,7 @@ jobs:
       - name: Build site with Marmite
         env:
           RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+          OBSERVABILITY_RUM_TOKEN: ${{ secrets.OBSERVABILITY_RUM_TOKEN }}
         run: mise run build
 
       - name: Run unit/content tests

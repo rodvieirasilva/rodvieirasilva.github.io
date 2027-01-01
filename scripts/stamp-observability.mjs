@@ -59,7 +59,9 @@ const num = (v, fallback) => (v === undefined || v === "" || Number.isNaN(Number
 /** Resolve the runtime config. Exported for unit tests. */
 export function resolveObservabilityConfig(env = loadEnv(), meta = {}) {
   const token = String(env.OBSERVABILITY_RUM_TOKEN || "").trim();
-  const requested = bool(env.OBSERVABILITY_ENABLED, false);
+  // Enabled by default whenever a RUM token is configured: the runtime probe
+  // still gates on OpenObserve being reachable, so off-LAN visits are silent.
+  const requested = bool(env.OBSERVABILITY_ENABLED, true);
   const enabled = requested && token.length > 0;
   return {
     enabled,
@@ -74,7 +76,10 @@ export function resolveObservabilityConfig(env = loadEnv(), meta = {}) {
     apiVersion: String(env.OBSERVABILITY_API_VERSION || "v1").trim(),
     insecureHTTP: bool(env.OBSERVABILITY_INSECURE_HTTP, true),
     applicationId: String(env.OBSERVABILITY_APPLICATION_ID || env.OBSERVABILITY_SERVICE || "rodvieirasilva.github.io").trim(),
-    allowedOrigins: String(env.OBSERVABILITY_ALLOWED_ORIGINS || "http://127.0.0.1:8000,http://localhost:8000")
+    allowedOrigins: String(
+      env.OBSERVABILITY_ALLOWED_ORIGINS ||
+        "http://127.0.0.1:8000,http://localhost:8000,https://rodvieirasilva.github.io"
+    )
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean),

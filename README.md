@@ -49,18 +49,20 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
 
 ## Optional local OpenObserve telemetry
 
-The site can send real-user monitoring (RUM) and browser logs to a self-hosted OpenObserve when it is running locally on the homelab LAN. It is **off by default**: the GitHub Pages build has no `.env` file, so nothing is probed or sent there.
+The site can send real-user monitoring (RUM) and browser logs to a self-hosted OpenObserve when it is reachable from the browser (i.e. inside the homelab LAN). On the public internet the endpoint does not resolve, the reachability probe fails quietly and nothing is sent — the page works exactly the same.
 
 ```bash
 cp .env.example .env.local     # gitignored
-# set OBSERVABILITY_ENABLED=true and OBSERVABILITY_RUM_TOKEN (Data -> Data sources -> Real User Monitoring)
+# set OBSERVABILITY_RUM_TOKEN (Data -> Data sources -> Real User Monitoring)
 mise run dev                  # http://127.0.0.1:8000
 ```
 
+The deployed GitHub Pages build receives the RUM token from the `OBSERVABILITY_RUM_TOKEN` GitHub Actions secret, so opening https://rodvieirasilva.github.io from inside the LAN also reports. The token is a browser-visible RUM client token, not a server credential.
+
 How it works:
 - `scripts/stamp-observability.mjs` reads `OBSERVABILITY_*` from the environment, `.env` and `.env.local`, and writes the gitignored `templates/_observability.html` with `window.__OO_RUM_CONFIG__`.
-- `static/observability.js` returns immediately unless enabled; when enabled it first probes `http(s)://<OBSERVABILITY_SITE>/healthz` with a short timeout. Only if OpenObserve answers does it load the vendored SDKs (`static/vendor/openobserve-rum.js` and `openobserve-logs.js`, v0.4.4) and start sending events to `_rumdata` / `_rumlog`. Any failure is swallowed — telemetry can never break the page.
-- It only runs from origins listed in `OBSERVABILITY_ALLOWED_ORIGINS` (default `http://127.0.0.1:8000,http://localhost:8000`), which must also be allowed in OpenObserve's `ZO_CORS_ALLOWED_ORIGINS`.
+- `static/observability.js` returns immediately unless a RUM token is configured and enabled; when enabled it first probes `http(s)://<OBSERVABILITY_SITE>/healthz` with a short timeout. Only if OpenObserve answers does it load the vendored SDKs (`static/vendor/openobserve-rum.js` and `openobserve-logs.js`, v0.4.4) and start sending events to `_rumdata` / `_rumlog`. Any failure is swallowed — telemetry can never break the page.
+- It only runs from origins listed in `OBSERVABILITY_ALLOWED_ORIGINS` (default `http://127.0.0.1:8000,http://localhost:8000,https://rodvieirasilva.github.io`), which must also be allowed in OpenObserve's `ZO_CORS_ALLOWED_ORIGINS`.
 - Custom events: `blog:view`, `blog:theme_toggle`, `blog:lang_toggle`, `blog:search_toggle`; context: `app`, `git_sha`, `release_datetime`, plus `service`/`env`/`version` on every event.
 
 ## Project Structure
